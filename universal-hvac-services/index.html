@@ -120,7 +120,7 @@ body.has-dock{--dock-h:4.6rem}
 .call .g--lo{--g:calc(.12 + var(--p) * .45)}.call .g--hi{--g:calc(.2 + var(--p) * .62)}
 .call h2{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,1.4rem + 2.4vw,3.6rem);line-height:.95;margin-bottom:1.4rem}
 .st{position:relative;min-height:15rem}
-.st__i{position:absolute;inset:0 0 auto;opacity:clamp(0,min(1 - (var(--a) - var(--p)) * 16,(var(--b) - var(--p)) * 16),1);transform:translate3d(0,calc(clamp(0,(var(--a) - var(--p)) * 16,1) * 20px),0)}
+.st__i{position:absolute;inset:0 0 auto;opacity:clamp(0,min((var(--p) - var(--a) - .015) * 22,(var(--b) - .015 - var(--p)) * 22),1);transform:translate3d(0,calc(clamp(0,(var(--a) + .06 - var(--p)) * 16,1) * 20px),0)}
 .st__k{font-family:var(--f-display);font-weight:500;letter-spacing:.06em;color:var(--blue);font-size:1.1rem}
 .st__i h3{font-family:var(--f-display);font-weight:700;font-size:clamp(3.2rem,2rem + 5vw,6.4rem);line-height:.9;margin:.3rem 0 .8rem}
 .st__i p{font-size:1.25rem;color:#c5ccd4;max-width:30ch}
