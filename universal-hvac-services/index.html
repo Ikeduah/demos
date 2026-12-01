@@ -120,7 +120,7 @@ body.has-dock{--dock-h:4.6rem}
 .call .g--lo{--g:calc(.12 + var(--p) * .45)}.call .g--hi{--g:calc(.2 + var(--p) * .62)}
 .call h2{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,1.4rem + 2.4vw,3.6rem);line-height:.95;margin-bottom:1.4rem}
 .st{position:relative;min-height:15rem}
-.st__i{position:absolute;inset:0 0 auto}
+.st__i{position:absolute;inset:0 0 auto;opacity:clamp(0,min(1 - (var(--a) - var(--p)) * 16,(var(--b) - var(--p)) * 16),1);transform:translate3d(0,calc(clamp(0,(var(--a) - var(--p)) * 16,1) * 20px),0)}
 .st__k{font-family:var(--f-display);font-weight:500;letter-spacing:.06em;color:var(--blue);font-size:1.1rem}
 .st__i h3{font-family:var(--f-display);font-weight:700;font-size:clamp(3.2rem,2rem + 5vw,6.4rem);line-height:.9;margin:.3rem 0 .8rem}
 .st__i p{font-size:1.25rem;color:#c5ccd4;max-width:30ch}
@@ -186,7 +186,7 @@ section.blk{padding:clamp(4.5rem,9vw,8rem) 0;border-top:1px solid var(--line)}
 <text x="100" y="140" class="g__lbl">HIGH</text>
 <g class="g__needle"><line x1="100" y1="100" x2="100" y2="22" stroke="#ff4b3e"/><circle cx="100" cy="100" r="8"/></g>
 </svg></div>
-  <div><h2>How a call goes, in customers' words</h2><div class="st"><div class="st__i" data-sc-cue="0 0.200"><span class="st__k">1 of 4</span><h3>Call</h3><p>“Syed came out within 15 minutes on a Sunday.”</p></div><div class="st__i" data-sc-cue="0.230 0.450"><span class="st__k">2 of 4</span><h3>Diagnose</h3><p>“Quickly diagnosed the problem.”</p></div><div class="st__i" data-sc-cue="0.480 0.700"><span class="st__k">3 of 4</span><h3>Fix</h3><p>“Was able to fix it on the same day.”</p></div><div class="st__i" data-sc-cue="0.730"><span class="st__k">4 of 4</span><h3>Explain</h3><p>“Explained every step he was taking.”</p></div></div><p class="call__src">Each line is quoted from a Google review.</p></div>
+  <div><h2>How a call goes, in customers' words</h2><div class="st"><div class="st__i" style="--a:-1.000;--b:0.250"><span class="st__k">1 of 4</span><h3>Call</h3><p>“Syed came out within 15 minutes on a Sunday.”</p></div><div class="st__i" style="--a:0.250;--b:0.500"><span class="st__k">2 of 4</span><h3>Diagnose</h3><p>“Quickly diagnosed the problem.”</p></div><div class="st__i" style="--a:0.500;--b:0.750"><span class="st__k">3 of 4</span><h3>Fix</h3><p>“Was able to fix it on the same day.”</p></div><div class="st__i" style="--a:0.750;--b:2.000"><span class="st__k">4 of 4</span><h3>Explain</h3><p>“Explained every step he was taking.”</p></div></div><p class="call__src">Each line is quoted from a Google review.</p></div>
 </div></div></section>
 
 <section class="blk" id="services"><div class="wrap split">
