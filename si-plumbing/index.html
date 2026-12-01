@@ -78,7 +78,8 @@ a{color:inherit}
 .hs .roof{fill:rgb(255 255 255/.06);stroke:var(--line);stroke-width:3}
 .hs .shingle{stroke:rgb(255 255 255/.14);stroke-width:2}
 .hs .lbl text{font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.14em;fill:var(--dimc)}
-.hs .tag{font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.14em;fill:var(--chalk-soft);opacity:0;transition:opacity .3s}
+.hs .tag{font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.14em;fill:var(--chalk);opacity:0;transition:opacity .3s;paint-order:stroke;stroke:var(--van-2);stroke-width:7px;stroke-linejoin:round}
+.hs .lbl text{paint-order:stroke;stroke:var(--van-2);stroke-width:5px}
 .hs .fix{fill:var(--van-2);stroke:var(--line);stroke-width:3}
 .hs .ln2{fill:none;stroke:var(--line);stroke-width:2.5}
 .hs .pipe{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
@@ -221,7 +222,7 @@ body.has-dock{--dock-h:4.4rem}
 <rect class="ln" x="260" y="560" width="680" height="200" fill="none"/>
 <polygon class="roof" points="226,204 600,58 974,204"/>
 <path class="shingle" d="M300 176 H900 M376 146 H824 M452 116 H748 M528 86 H672"/>
-<g class="lbl"><text x="290" y="226">BEDROOM</text><text x="626" y="226">BATH</text><text x="290" y="406">LIVING</text><text x="626" y="406">KITCHEN</text><text x="290" y="586">BASEMENT</text></g>
+<g class="lbl"><text x="290" y="226">BEDROOM</text><text x="626" y="226">BATH</text><text x="290" y="406">LIVING</text><text x="626" y="406">KITCHEN</text><text x="620" y="586">BASEMENT</text></g>
 
 <path class="pipe cold flow" d="M-200 700 H300 V640 H440 V450 H648 M440 380 V300 H812 V340"/>
 <path class="pipe hot flow" d="M398 620 H470 V470 H668 M470 380 V320 H640 V340"/>
