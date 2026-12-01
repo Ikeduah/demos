@@ -4,262 +4,339 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#121518">
+<meta name="theme-color" content="#111417">
 <title>Universal HVAC Services | Heating and cooling in Jersey City, NJ</title>
-<meta name="description" content="Website preview for Universal HVAC Services, heating and cooling in Jersey City, New Jersey.">
+<meta name="description" content="Website preview for Universal HVAC Services.">
 <link rel="preload" href="../_assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../_assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../_assets/scrollcraft.css">
 <style>@font-face{font-family:"Barlow Condensed";src:url(../_assets/fonts/barlow-condensed-700.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Barlow Condensed";src:url(../_assets/fonts/barlow-condensed-500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:"Barlow";src:url(../_assets/fonts/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Barlow";src:url(../_assets/fonts/barlow-600.woff2) format("woff2");font-weight:600;font-display:swap}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:5rem;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-text);font-size:clamp(1rem,.96rem + .2vw,1.1rem);line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,figure,blockquote,ul,ol,fieldset{margin:0}
-ul,ol{padding:0;list-style:none}
-fieldset{border:0;padding:0;min-width:0}
-a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
-img{display:block;max-width:100%}
-::selection{background:var(--accent);color:var(--accent-ink)}
-:root{caret-color:var(--accent);accent-color:var(--accent)}
-:focus-visible{outline:3px solid var(--focus,var(--accent));outline-offset:3px;border-radius:3px}
-.wrap{width:100%;max-width:78rem;margin:0 auto;padding:0 clamp(1.25rem,5vw,4rem)}
-.ic{width:1.1em;height:1.1em;flex:none;fill:currentColor}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pv{margin:0;padding:.45rem clamp(1.25rem,5vw,4rem);font-size:.78rem;line-height:1.4;background:var(--pv-bg,#0c0d0f);color:var(--pv-ink,#d7d9dc)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:3.1rem;padding:.8rem 1.4rem;border:2px solid var(--btn,var(--accent));background:var(--btn,var(--accent));color:var(--btn-ink,var(--accent-ink));font:inherit;font-weight:700;line-height:1.1;text-decoration:none;border-radius:var(--r,6px);cursor:pointer;white-space:nowrap;transition:transform .12s,filter .16s}
-.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
-.btn--ghost{background:transparent;color:var(--ghost-ink,var(--ink));border-color:currentColor}
-.stars{display:inline-flex;gap:.08rem;color:var(--star,currentColor)}.stars .ic{width:1em;height:1em}
-/* tags */
-.tg{display:grid;gap:.15rem}
-.tg li{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr 2.5rem;align-items:center;gap:1rem;padding:.55rem 0}
-.tg__l{font-weight:600}
-.tg__bar{height:10px;background:var(--tg-track,color-mix(in oklab,var(--ink) 10%,transparent));border-radius:99px;overflow:hidden}
-.tg__bar i{display:block;height:100%;background:var(--tg-fill,var(--accent));border-radius:inherit;transform-origin:left;transform:scaleX(var(--w));transition:transform .9s cubic-bezier(.16,1,.3,1)}
-.tg:not(.sc-in) li:not(.sc-in) .tg__bar i{transform:scaleX(0)}
-.tg__n{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
-.tg__src{margin-top:1rem;font-size:.85rem;color:var(--soft)}
-@media(max-width:560px){.tg li{grid-template-columns:1fr 2.2rem;gap:.3rem .8rem}.tg__bar{grid-column:1/-1;grid-row:2}}
-/* hours */
-.hrs__status{display:flex;align-items:center;gap:.6rem;font-weight:700;margin-bottom:1.2rem}
-.hrs__dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--closed,#b8bcc4);flex:none}
-.hrs.is-open .hrs__dot{background:var(--open,#1fae5b);box-shadow:0 0 0 4px color-mix(in oklab,var(--open,#1fae5b) 25%,transparent)}
-.hrs__list li{display:grid;grid-template-columns:2.6rem 1fr 9.5rem;gap:1rem;align-items:center;padding:.35rem 0;font-size:.95rem}
-.hrs__list li.is-today{font-weight:700}
-.hrs__t{position:relative;height:12px;border-radius:99px;background:var(--h-track,color-mix(in oklab,var(--ink) 9%,transparent))}
-.hrs__t i{position:absolute;top:0;bottom:0;left:calc(var(--a)*100%);width:calc((var(--b) - var(--a))*100%);background:var(--h-fill,var(--accent));border-radius:99px}
-.hrs__now{display:none;position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:2px}
-.is-today .hrs__now{display:block}
-.hrs__axis{display:flex;justify-content:space-between;margin:.4rem 10.5rem 0 3.6rem;font-size:.72rem;color:var(--soft)}
-.hrs__note{margin-top:1rem;font-size:.82rem;color:var(--soft)}
-@media(max-width:560px){.hrs__list li{grid-template-columns:2.4rem 1fr;}.hrs__l{grid-column:2;font-size:.85rem;color:var(--soft);margin-top:-.2rem}.hrs__axis{margin-right:0;margin-left:3.4rem}}
-/* rail */
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,26rem);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-color:var(--accent) transparent}
-.rail figure{scroll-snap-align:start;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-img,10px);background:color-mix(in oklab,var(--ink) 8%,transparent)}
-.rail img{width:100%;height:100%;object-fit:cover}
-.map{display:block;width:100%;height:100%;min-height:20rem;border:0;border-radius:var(--r-img,10px);filter:var(--map-filter,none)}
-/* form */
-.q{display:grid;gap:1.2rem}
-.q legend{font-weight:700;margin-bottom:.6rem}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem}
-.chip{position:relative;cursor:pointer}
-.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.chip span{display:inline-block;padding:.55rem 1rem;border:1.5px solid var(--chip-line,color-mix(in oklab,currentColor 35%,transparent));border-radius:99px;font-weight:600;font-size:.95rem;transition:background-color .15s,color .15s,border-color .15s}
-.chip input:checked + span{background:var(--chip-on,var(--accent));color:var(--chip-on-ink,var(--accent-ink));border-color:var(--chip-on,var(--accent))}
-.chip input:focus-visible + span{outline:3px solid var(--focus,var(--accent));outline-offset:2px}
-.q__row{display:grid;gap:1rem}
-@media(min-width:560px){.q__row{grid-template-columns:1fr 1fr}}
-.f label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.35rem}
-.opt{font-weight:400;opacity:.75}
-.f input,.f textarea{width:100%;font:inherit;color:inherit;background:var(--in-bg,transparent);border:1.5px solid var(--in-line,color-mix(in oklab,currentColor 30%,transparent));border-radius:var(--r,6px);padding:.75rem .85rem;min-height:3rem}
-.f input:focus,.f textarea:focus{outline:none;border-color:var(--focus,var(--accent));box-shadow:0 0 0 3px color-mix(in oklab,var(--focus,var(--accent)) 30%,transparent)}
+html{scroll-padding-top:4.6rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sc-canvas);color:var(--sc-ink);font-family:"Barlow",system-ui,sans-serif;font-size:1.06rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw,800);margin:0;line-height:.92;text-transform:uppercase;letter-spacing:var(--dt,.01em);font-stretch:var(--ds,100%)}
+p{margin:0}
+a{color:inherit}
+::selection{background:var(--sc-accent);color:var(--sc-accent-ink)}
+:focus-visible{outline:3px solid var(--sc-accent);outline-offset:3px}
+.lab{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase}
+.wrap{max-width:80rem;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+@media(min-width:1024px){.wrap{padding-inline:3rem}}
+.panel{background:var(--van);color:var(--chalk);--sc-ink:var(--chalk);--sc-ink-soft:var(--chalk-soft);--rule:rgb(255 255 255/.16)}
+.ic{width:1.1em;height:1.1em;fill:currentColor;flex:none}
+.pv{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;padding:.3rem 1rem;font:500 .72rem/1.3 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center;background:var(--van);color:var(--chalk-soft);display:none}
+.bar{position:fixed;top:0;left:0;right:0;z-index:65;background:var(--van);color:var(--chalk);border-bottom:3px solid var(--sc-accent)}
+.bar .wrap{display:flex;align-items:center;gap:1.2rem;height:3.8rem}
+.mark{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.mark b{font-family:var(--display);font-weight:var(--dw,800);font-stretch:var(--ds,100%);font-size:1.3rem;letter-spacing:var(--markt,.2em);text-transform:uppercase;white-space:nowrap}
+.demo{font-family:"Barlow Condensed",sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--chalk-soft);border:1px solid rgb(255 255 255/.25);padding:.2rem .55rem;white-space:nowrap}
+.bar nav{margin-left:auto;display:flex;align-items:center;gap:1.4rem}
+.bar nav a.l{color:var(--chalk-soft);text-decoration:none;font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.86rem}
+.bar nav a.l:hover{color:var(--chalk)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;white-space:nowrap;background:var(--sc-accent);color:var(--sc-accent-ink);text-decoration:none;border:0;cursor:pointer;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;padding:.85rem 1.3rem;border-radius:var(--r,0);transition:transform .16s,filter .16s}
+.btn:hover{filter:brightness(.92)}.btn:active{transform:translateY(1px) scale(.98)}
+.btn--line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+@media(max-width:820px){.bar nav a.l,.demo{display:none}.bar .btn{padding:.6rem .9rem;font-size:.86rem}}
+/* hero */
+.hero{min-height:100dvh;padding-top:3.8rem;display:grid;grid-template-rows:1fr auto auto;position:relative;overflow:hidden}
+.hero__top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem;padding-block:clamp(2.5rem,7vh,5rem) 2rem;position:relative;z-index:1}
+.status{display:inline-flex;align-items:center;gap:.55rem;color:var(--chalk-soft);margin-bottom:1.6rem}
+.status i{width:.6rem;height:.6rem;background:var(--chalk-soft)}
+.status.on i{background:var(--ok,#3ad07a);box-shadow:0 0 0 4px rgb(58 208 122/.3)}
+.hero h1{font-size:var(--h1,clamp(4rem,1rem + 12vw,13rem));letter-spacing:var(--h1t,.06em);line-height:.86}
+.hero .sub{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.42em;text-transform:uppercase;font-size:clamp(.8rem,.5rem + 1vw,1.15rem);margin-top:1rem}
+.hero__aside{max-width:24rem;padding-bottom:.6rem}
+.hero__aside p{color:var(--chalk-soft);font-size:1.12rem;line-height:1.55;margin:0 0 1.6rem}
+.hero__aside .row{display:flex;flex-wrap:wrap;gap:.8rem}
+.band{background:var(--sc-accent);color:var(--sc-accent-ink);padding-block:clamp(.8rem,2vw,1.4rem);position:relative;z-index:1}
+.band .num{font-family:var(--display);font-weight:var(--dw,800);font-stretch:var(--ds,100%);font-size:min(clamp(2.6rem,1rem + 7.4vw,8rem),var(--bandvw,12vw));line-height:1;letter-spacing:.04em;white-space:nowrap;text-decoration:none}
+.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap}
+.trades{padding-block:1.1rem 1.5rem;color:var(--chalk-soft);display:flex;flex-wrap:wrap;gap:.4rem 2.2rem;position:relative;z-index:1}
+.hero__art{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.12}
+@media(max-width:860px){.hero__top{grid-template-columns:1fr}.hero .sub{letter-spacing:.24em}}
+/* the house */
+.house .sc-stage{display:grid;grid-template-columns:minmax(16rem,.75fr) 1.6fr;align-items:center;gap:clamp(1rem,3vw,3rem);padding:4.6rem max(16px,3vw) 1.4rem}
+.copy{display:grid;align-self:center}
+.copy>div{grid-area:1/1}
+.copy .lab{color:var(--sc-accent)}
+.copy h2{font-size:var(--ch2,clamp(2.3rem,1.2rem + 3.4vw,4.4rem));margin-top:.8rem}
+.copy p{color:var(--chalk-soft);font-size:1.08rem;line-height:1.55;max-width:32ch;margin-top:1rem}
+.copy blockquote{margin:1.1rem 0 0;padding-left:1rem;border-left:3px solid var(--sc-accent);font-size:1.08rem;line-height:1.5;max-width:34ch;color:var(--chalk)}
+.copy cite{display:block;margin-top:.5rem;font-style:normal;color:var(--chalk-soft)}
+.copy .num{font-family:var(--display);font-weight:800;font-stretch:var(--ds,100%);font-size:clamp(1.8rem,1rem + 2vw,2.6rem);letter-spacing:.04em;display:block;margin-top:1.2rem;text-decoration:none;color:var(--chalk)}
+.view{position:relative;border:2px solid rgb(255 255 255/.18);background:linear-gradient(rgb(255 255 255/.04) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgb(255 255 255/.04) 1px,transparent 1px) 0 0/40px 40px,var(--van-2)}
+.view svg{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.view__tag{position:absolute;left:0;top:0;background:var(--sc-accent);color:var(--sc-accent-ink);padding:.35rem .7rem;z-index:1}
+.ticks{display:grid;grid-template-columns:repeat(var(--n),1fr);border-top:2px solid rgb(255 255 255/.18)}
+.ticks span{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--chalk-soft);padding:.55rem .5rem;border-right:1px solid rgb(255 255 255/.1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .2s,color .2s}
+.ticks span.on{background:var(--chalk);color:var(--van)}
+@media(max-width:860px){.house .sc-stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;gap:1.1rem;padding-top:4.4rem}.house .view{order:-1}.copy h2{font-size:2rem}.copy p,.copy blockquote{font-size:.96rem}.ticks span{font-size:.58rem;letter-spacing:.04em;padding:.45rem .2rem}}
+/* svg */
+.hs{--line:var(--chalk);--dimc:rgb(255 255 255/.28)}
+.hs .sky{fill:transparent}.hs .dirt{fill:rgb(255 255 255/.03)}.hs .cellar{fill:rgb(0 0 0/.18)}.hs .wall{fill:rgb(255 255 255/.035)}
+.hs .ln{fill:none;stroke:var(--line);stroke-width:3}
+.hs .dim{stroke:var(--dimc);stroke-width:2}
+.hs .roof{fill:rgb(255 255 255/.06);stroke:var(--line);stroke-width:3}
+.hs .shingle{stroke:rgb(255 255 255/.14);stroke-width:2}
+.hs .lbl text{font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.14em;fill:var(--dimc)}
+.hs .tag{font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.14em;fill:var(--chalk-soft);opacity:0;transition:opacity .3s}
+.hs .fix{fill:var(--van-2);stroke:var(--line);stroke-width:3}
+.hs .ln2{fill:none;stroke:var(--line);stroke-width:2.5}
+.hs .pipe{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.hs .cold{stroke:#5aa9ff}.hs .hot{stroke:#ff6a4d}
+.hs .drain,.hs .stack{stroke:#8d939c;stroke-width:9}
+.hs .lineset{stroke:#c9ced6;stroke-width:4}
+.hs .valve{fill:var(--van-2);stroke:var(--line);stroke-width:3}
+.hs .glow{fill:var(--dimc);transition:fill .4s}
+.hs .drip circle{fill:#5aa9ff}.hs .drip .pud{fill:none;stroke:#5aa9ff;stroke-width:3}
+.hs .drip{transition:opacity .4s}
+.hs .clog{fill:#5b4a32;stroke:#2c2417;stroke-width:3;transition:transform .5s,opacity .5s;transform-box:fill-box;transform-origin:center}
+.hs .water{stroke:#5aa9ff;stroke-width:4;fill:none;opacity:0;transition:opacity .4s}
+.hs .flow{stroke-dasharray:14 12;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-26}}
+.hs .duct{fill:none;stroke:#aeb4bd;stroke-width:16;stroke-linejoin:round}
+.hs .air{fill:none;stroke:var(--air,#ff8a5b);stroke-width:4;opacity:.25;transition:opacity .4s}
+.hs .room{fill:var(--air,#ff8a5b);opacity:0;transition:opacity .6s}
+.hs .pad{fill:#6b7078}
+.hs .fan{transform-box:fill-box;transform-origin:center}
+.hs .k.on .tag,.hs .k.done .tag{opacity:1}
+.hs .k.on .fix,.hs .k.on .ln2{stroke:var(--sc-accent)}
+.hs .k-sink.done .drip,.hs .k-sink.fixed .drip{opacity:0}
+.hs.s-sewer .clog,.hs.past-sewer .clog{transform:scale(0);opacity:0}
+.hs.s-sewer .water,.hs.past-sewer .water{opacity:.9}
+.hs.heat .glow{fill:#ff9a3c}
+.hs.heat .air{opacity:1}
+.hs.heat .room{opacity:.12}
+.hs.cool{--air:#5aa9ff}
+.hs.cool .fan{animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.hs .flow,.hs.cool .fan{animation:none}}
+/* work order */
+.work{padding-block:clamp(4.5rem,10vw,8rem)}
+.work__head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:1rem 3rem;margin-bottom:2.4rem}
+.work__head h2{font-size:clamp(3rem,1.4rem + 6vw,7rem)}
+.work__head p{color:var(--sc-ink-soft);max-width:30ch}
+.order{border-top:3px solid var(--sc-ink)}
+.row{display:grid;grid-template-columns:4.5rem minmax(0,1fr) minmax(0,1.1fr);gap:.4rem 1.6rem;align-items:baseline;padding-block:1.1rem;border-bottom:1px solid var(--rule)}
+.row .n{font-family:var(--display);font-weight:800;font-stretch:var(--ds,100%);font-size:2.1rem;color:var(--sc-accent);line-height:1}
+.row h3{font-size:clamp(1.5rem,1rem + 1.6vw,2.3rem)}
+.row p{color:var(--sc-ink-soft)}
+.row small{display:block;margin-top:.2rem;font-size:.82rem;color:var(--sc-ink-soft);opacity:.85}
+@media(max-width:760px){.work__head{grid-template-columns:1fr}.row{grid-template-columns:3rem 1fr}.row p{grid-column:2}.row .n{font-size:1.6rem}}
+/* ticker */
+.ticker{background:var(--sc-accent);color:var(--sc-accent-ink);overflow:hidden;border-block:3px solid var(--van)}
+.ticker__in{display:flex;gap:3rem;width:max-content;padding-block:1.1rem;will-change:transform}
+.ticker span{font-family:var(--display);font-weight:800;font-stretch:var(--ds,100%);font-size:clamp(1.7rem,1rem + 2.8vw,3.2rem);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;display:inline-flex;align-items:center;gap:3rem}
+.ticker span::after{content:"";width:.55em;height:.55em;border:3px solid currentColor;transform:rotate(45deg)}
+/* rails */
+.rail{gap:clamp(1rem,2vw,1.6rem);align-items:center;height:100%;padding:4.6rem max(16px,3vw) 2rem}
+.rail>*{flex:0 0 auto}
+.rail__lead{width:min(86vw,26rem)}
+.rail__lead h2{font-size:clamp(2.8rem,1.4rem + 4vw,5rem);margin-top:.9rem}
+.score{display:flex;align-items:center;gap:1rem;margin-top:1.6rem}
+.score b{font-family:var(--display);font-weight:900;font-stretch:var(--ds,100%);font-size:clamp(4rem,2rem + 5vw,6.4rem);color:var(--sc-accent);line-height:.85}
+.score span{color:var(--chalk-soft);line-height:1.4;max-width:16ch}
+.qc{width:min(80vw,22rem);min-height:20rem;border:2px solid rgb(255 255 255/.22);padding:1.6rem;display:grid;align-content:space-between;gap:1.4rem;background:var(--van-2)}
+.qc p{font-family:var(--display);font-weight:var(--qw,700);font-stretch:var(--ds,100%);font-size:var(--qs,1.7rem);line-height:1.05;text-transform:uppercase}
+.qc .lab{color:var(--chalk-soft)}
+.qc--hot{background:var(--sc-accent);border-color:var(--sc-accent);color:var(--sc-accent-ink)}
+.qc--hot .lab{color:inherit;opacity:.85}
+.ph{width:min(84vw,30rem)}
+.ph figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--van-2);border:2px solid rgb(255 255 255/.15)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .lab{display:block;margin-top:.7rem;color:var(--chalk-soft)}
+.said .sc-stage,.photos .sc-stage{background:var(--van);color:var(--chalk)}
+/* statement */
+.state{padding-block:clamp(5rem,12vw,10rem)}
+.state h2{font-size:clamp(3rem,1.2rem + 7vw,8.4rem);max-width:14ch}
+.state h2 em{font-style:normal;color:var(--sc-accent)}
+.state p{margin-top:1.4rem;color:var(--chalk-soft);max-width:40ch;font-size:1.1rem}
+/* estimate */
+.est{padding-block:clamp(4.5rem,10vw,8rem) clamp(3rem,6vw,5rem)}
+.est__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.est h2{font-size:clamp(3rem,1.4rem + 6vw,7rem)}
+.est .lead{color:var(--sc-ink-soft);font-size:1.1rem;line-height:1.55;max-width:32ch;margin:1.2rem 0 2rem}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--sc-ink);margin:0}
+.facts div{padding:1rem 1rem 1rem 0;border-bottom:1px solid var(--rule)}
+.facts dt{color:var(--sc-ink-soft)}
+.facts dd{margin:.35rem 0 0;font-size:1.06rem;line-height:1.45}
+.facts .today{color:var(--sc-accent);font-weight:700}
+form.f{background:var(--van);color:var(--chalk);padding:clamp(1.4rem,3vw,2.4rem);display:grid;gap:1rem;border-top:6px solid var(--sc-accent)}
+.f label{display:grid;gap:.4rem}
+.f .lab{color:var(--chalk-soft)}
+.f input,.f select,.f textarea{font:400 1.04rem "Barlow",sans-serif;color:var(--chalk);background:var(--van-2);border:1px solid rgb(255 255 255/.25);border-radius:0;padding:.8rem .9rem;width:100%}
+.f select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--chalk) 50%),linear-gradient(135deg,var(--chalk) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--sc-accent);outline-offset:0}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.f .note{font-size:.88rem;color:var(--chalk-soft)}
+.f .ok{display:flex;gap:.5rem;align-items:center;font-weight:600;padding:.8rem 1rem;background:var(--sc-accent);color:var(--sc-accent-ink)}
+.f .ok[hidden]{display:none}
 .hp{position:absolute;left:-9999px}
-.q__go{width:100%}
-.q__call{font-weight:600}
-.q__fine{font-size:.82rem;opacity:.75}
-.q__ok{display:flex;gap:.5rem;align-items:center;font-weight:700;padding:.8rem 1rem;border:2px solid currentColor;border-radius:var(--r,6px)}
-.q__ok[hidden]{display:none}
-/* footer + dock */
-.foot{padding:2rem 0 calc(2rem + var(--dock-h,0px));font-size:.9rem;background:var(--ft-bg,#0c0d0f);color:var(--ft-ink,#b7bcc4)}
-.foot a{color:var(--ft-a,#fff);font-weight:700}
-.dock{position:fixed;inset:auto 0 0 0;z-index:80;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));background:var(--dock-bg,var(--bg));box-shadow:0 -10px 24px -16px rgb(0 0 0/.45)}
-.dock .btn{min-height:3.1rem;padding:.6rem}
-body.has-dock{--dock-h:4.6rem}
+@media(max-width:860px){.est__grid{grid-template-columns:1fr}.f .two{grid-template-columns:1fr}}
+.foot{background:var(--van);color:var(--chalk-soft);padding-bottom:var(--dock-h,0px)}
+.foot .small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;padding-block:1.3rem calc(1.3rem + env(safe-area-inset-bottom,0px));font-size:.86rem}
+.foot a{color:var(--chalk);font-weight:600}
+.dock{position:fixed;inset:auto 0 0 0;z-index:80;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:var(--van);border-top:3px solid var(--sc-accent)}
+.dock .btn{justify-content:center;padding:.8rem .6rem}
+.dock .btn--line{color:var(--chalk)}
+body.has-dock{--dock-h:4.4rem}
 @media(min-width:880px){.dock{display:none}body.has-dock{--dock-h:0px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}.tg__bar i{transition:none}}
-:root{--bg:#121518;--ink:#eef1f4;--soft:#9aa4af;--accent:#3d8bff;--accent-ink:#06111f;--sc-canvas:#121518;--sc-surface:#121518;--sc-ink:#eef1f4;--sc-ink-soft:#9aa4af;--sc-accent:#3d8bff;--sc-accent-ink:#06111f}
-:root{--f-display:"Barlow Condensed",sans-serif;--f-text:"Barlow",sans-serif;--r:4px;--red:#ff4b3e;--blue:#3d8bff;--steel:#1b1f24;--line:rgb(238 241 244/.12);--star:#ffd166;--dock-bg:#121518;--ghost-ink:#eef1f4;--pv-bg:#000;--ft-bg:#08090b;--map-filter:grayscale(.4) contrast(1.05)}
-.top{position:sticky;top:0;z-index:60;background:rgb(18 21 24/.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:4rem;gap:1rem}
-.top b{font-family:var(--f-display);font-weight:700;font-size:1.35rem;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top a{font-family:var(--f-display);font-weight:700;font-size:1.35rem;color:var(--blue);text-decoration:none;white-space:nowrap}
-.hero{padding:clamp(3rem,7vw,6rem) 0;border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;gap:3rem;align-items:center}
-@media(min-width:960px){.hero .wrap{grid-template-columns:1.2fr 1fr}}
-.hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(3rem,1.4rem + 6.6vw,7.6rem);line-height:.86;letter-spacing:-.01em;text-transform:none}
-.hero h1 span{display:block;color:var(--blue)}
-.hero__lede{margin-top:1.4rem;font-size:clamp(1.1rem,1rem + .5vw,1.35rem);max-width:34ch;color:#c5ccd4}
-.hero__cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
-.hero__facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2.2rem;margin-top:2.6rem}
-.hero__facts b{display:block;font-family:var(--f-display);font-size:2.4rem;line-height:1;font-weight:700}
-.hero__facts span{font-size:.85rem;color:var(--soft)}
-.gauges{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:32rem;justify-self:center;width:100%}
-.g{width:100%;height:auto;overflow:visible}
-.g__bezel{fill:#2a3038}.g__face{fill:#f4f6f8}
-.g__ticks line{stroke:#1b1f24;stroke-width:1.6}
-.g__arc{fill:none;stroke-width:6;opacity:.9}
-.g__lbl{font:700 15px "Barlow Condensed",sans-serif;fill:#1b1f24;text-anchor:middle;letter-spacing:.06em}
-.g__needle{transform-origin:100px 100px;transform:rotate(calc(-135deg + 270deg * var(--g,0)));transition:transform .1s linear}
-.g__needle line{stroke-width:4;stroke-linecap:round}.g__needle circle{fill:#1b1f24}
-.hero .g--lo{--g:.32}.hero .g--hi{--g:.58}
-.hero .gauges{animation:breathe 4s ease-in-out infinite alternate}
-@keyframes breathe{to{transform:translateY(-4px)}}
-.call{--p:var(--sc-p,1);background:var(--steel)}
-.call .sc-stage{min-height:100svh;display:flex;align-items:center;padding:5rem 0 3rem}
-.call .wrap{display:grid;gap:2rem;align-items:center}
-@media(min-width:960px){.call .wrap{grid-template-columns:1fr 1fr;gap:5rem}}
-.call .g--lo{--g:calc(.12 + var(--p) * .45)}.call .g--hi{--g:calc(.2 + var(--p) * .62)}
-.call h2{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,1.4rem + 2.4vw,3.6rem);line-height:.95;margin-bottom:1.4rem}
-.st{position:relative;min-height:15rem}
-.st__i{position:absolute;inset:0 0 auto;opacity:clamp(0,min((var(--p) - var(--a) - .015) * 22,(var(--b) - .015 - var(--p)) * 22),1);transform:translate3d(0,calc(clamp(0,(var(--a) + .06 - var(--p)) * 16,1) * 20px),0)}
-.st__k{font-family:var(--f-display);font-weight:500;letter-spacing:.06em;color:var(--blue);font-size:1.1rem}
-.st__i h3{font-family:var(--f-display);font-weight:700;font-size:clamp(3.2rem,2rem + 5vw,6.4rem);line-height:.9;margin:.3rem 0 .8rem}
-.st__i p{font-size:1.25rem;color:#c5ccd4;max-width:30ch}
-.call__src{margin-top:1rem;font-size:.85rem;color:var(--soft)}
-@media(max-width:959px){.call .gauges{max-width:20rem}.st{min-height:14rem}}
-section.blk{padding:clamp(4.5rem,9vw,8rem) 0;border-top:1px solid var(--line)}
-.blk h2{font-family:var(--f-display);font-weight:700;font-size:clamp(2.2rem,1.4rem + 3vw,4.2rem);line-height:.92;margin-bottom:2rem;max-width:18ch}
-.split{display:grid;gap:3rem}
-@media(min-width:960px){.split{grid-template-columns:1fr 1fr;gap:5rem}}
-.tg{--tg-fill:linear-gradient(90deg,var(--blue),var(--red))}
-.tg__l{font-family:var(--f-display);font-size:1.25rem;font-weight:500;letter-spacing:.02em}
-.svcs{display:flex;flex-wrap:wrap;gap:.6rem}
-.svcs li{padding:.7rem 1.1rem;border:1px solid var(--line);border-radius:4px;font-family:var(--f-display);font-size:1.3rem;font-weight:500;background:#171a1e}
-.svcs__note{margin-top:1.2rem;font-size:.85rem;color:var(--soft)}
-.wall{columns:3 18rem;column-gap:2rem}
-.wall figure{break-inside:avoid;margin-bottom:2rem;padding:1.4rem;background:#181c20;border:1px solid var(--line);border-radius:6px}
-.wall blockquote{font-size:1.12rem;line-height:1.5}
-.wall figcaption{margin-top:.9rem;display:flex;gap:.6rem;align-items:center;color:var(--soft);font-size:.85rem}
-.src{font-size:.85rem;color:var(--soft);display:block;margin:-1rem 0 1.5rem}
-.quote{background:#0b0d0f;--in-bg:rgb(255 255 255/.04);--chip-on-ink:#06111f;--focus:#8bb8ff}
-.quote .lead{font-size:1.2rem;color:#c5ccd4;max-width:32ch}
-.hrs{--h-fill:var(--blue)}
-@media(prefers-reduced-motion:reduce){.hero .gauges{animation:none}}
+
+:root{--sc-canvas:#E9ECEF;--sc-surface:#DDE1E6;--sc-ink:#111417;--sc-ink-soft:#4D5560;--sc-accent:#2F7BFF;--sc-accent-ink:#fff;--van:#111417;--van-2:#1A1E23;--chalk:#F2F1ED;--chalk-soft:#A3A5AA;--rule:rgb(0 0 0/.14);--display:'Barlow Condensed',sans-serif;--dw:700;--h1:clamp(4rem,1rem + 11vw,12rem);--h1t:.02em;--markt:.12em}
 </style>
 </head>
 <body class="has-dock">
-<p class="pv">Website preview made for Universal HVAC Services</p>
-<header class="top"><div class="wrap"><b>Universal HVAC Services</b><a href="tel:+19175472721">(917) 547-2721</a></div></header>
-<main>
-<section class="hero"><div class="wrap">
-  <div>
-    <h1>Universal HVAC Services <span>Jersey City</span></h1>
-    <p class="hero__lede">Heating and cooling repair with Syed, seven days a week from 7 AM to 10 PM.</p>
-    <div class="hero__cta"><a class="btn" href="tel:+19175472721"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>Call (917) 547-2721</a><a class="btn btn--ghost" href="#quote">Request a quote</a></div>
-    <div class="hero__facts"><div><b>4.9</b><span>Google rating</span></div><div><b>195</b><span>Google reviews</span></div><div><b>190</b><span>of them five stars</span></div></div>
+<header class="bar"><div class="wrap">
+  <a class="mark" href="#top"><b>Universal HVAC</b></a><span class="demo">Demo concept</span>
+  <nav aria-label="Sections"><a class="l" href="#house">The house</a><a class="l" href="#work">Services</a><a class="l" href="#estimate">Estimate</a><a class="btn" href="tel:+19175472721">Call now</a></nav>
+</div></header>
+<main id="top">
+<section class="hero panel">
+  
+  <div class="wrap hero__top">
+    <div>
+      <p class="status lab" id="status"><i></i><span id="status-t">Hours from Google</span></p>
+      <h1>Universal<br>HVAC</h1>
+      <p class="sub">Heating and cooling · Jersey City, NJ</p>
+    </div>
+    <div class="hero__aside"><p>Syed and his crew fix heat and AC across Jersey City, seven days a week from 7 AM to 10 PM. 4.9 stars from 195 Google reviews.</p><div class="row"><a class="btn" href="#estimate">Get an estimate</a><a class="btn btn--line" href="#house">See the work</a></div></div>
   </div>
-  <div class="gauges"><svg class="g g--lo" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-<circle cx="100" cy="100" r="99" class="g__bezel"/><circle cx="100" cy="100" r="96" class="g__face"/>
-<g class="g__ticks"><line x1="34.9" y1="165.1" x2="46.3" y2="153.7"/><line x1="27.8" y1="157.0" x2="34.0" y2="152.0"/><line x1="21.6" y1="148.1" x2="28.4" y2="143.9"/><line x1="16.5" y1="138.5" x2="23.7" y2="135.2"/><line x1="12.5" y1="128.4" x2="20.1" y2="126.0"/><line x1="9.8" y1="117.9" x2="25.5" y2="114.8"/><line x1="8.3" y1="107.2" x2="16.3" y2="106.6"/><line x1="8.1" y1="96.4" x2="16.1" y2="96.7"/><line x1="9.1" y1="85.6" x2="17.0" y2="86.9"/><line x1="11.5" y1="75.0" x2="19.2" y2="77.2"/><line x1="15.0" y1="64.8" x2="29.8" y2="70.9"/><line x1="19.7" y1="55.0" x2="26.7" y2="59.0"/><line x1="25.6" y1="45.9" x2="32.0" y2="50.6"/><line x1="32.4" y1="37.6" x2="38.3" y2="43.0"/><line x1="40.3" y1="30.0" x2="45.4" y2="36.1"/><line x1="48.9" y1="23.5" x2="57.8" y2="36.8"/><line x1="58.2" y1="18.0" x2="61.9" y2="25.2"/><line x1="68.2" y1="13.7" x2="70.9" y2="21.2"/><line x1="78.5" y1="10.5" x2="80.4" y2="18.3"/><line x1="89.2" y1="8.6" x2="90.1" y2="16.6"/><line x1="100.0" y1="8.0" x2="100.0" y2="24.0"/><line x1="110.8" y1="8.6" x2="109.9" y2="16.6"/><line x1="121.5" y1="10.5" x2="119.6" y2="18.3"/><line x1="131.8" y1="13.7" x2="129.1" y2="21.2"/><line x1="141.8" y1="18.0" x2="138.1" y2="25.2"/><line x1="151.1" y1="23.5" x2="142.2" y2="36.8"/><line x1="159.7" y1="30.0" x2="154.6" y2="36.1"/><line x1="167.6" y1="37.6" x2="161.7" y2="43.0"/><line x1="174.4" y1="45.9" x2="168.0" y2="50.6"/><line x1="180.3" y1="55.0" x2="173.3" y2="59.0"/><line x1="185.0" y1="64.8" x2="170.2" y2="70.9"/><line x1="188.5" y1="75.0" x2="180.8" y2="77.2"/><line x1="190.9" y1="85.6" x2="183.0" y2="86.9"/><line x1="191.9" y1="96.4" x2="183.9" y2="96.7"/><line x1="191.7" y1="107.2" x2="183.7" y2="106.6"/><line x1="190.2" y1="117.9" x2="174.5" y2="114.8"/><line x1="187.5" y1="128.4" x2="179.9" y2="126.0"/><line x1="183.5" y1="138.5" x2="176.3" y2="135.2"/><line x1="178.4" y1="148.1" x2="171.6" y2="143.9"/><line x1="172.2" y1="157.0" x2="166.0" y2="152.0"/><line x1="165.1" y1="165.1" x2="153.7" y2="153.7"/></g>
-<path class="g__arc" d="M50.5,149.5 A70,70 0 1 1 149.5,149.5" stroke="#3d8bff"/>
-<text x="100" y="140" class="g__lbl">LOW</text>
-<g class="g__needle"><line x1="100" y1="100" x2="100" y2="22" stroke="#3d8bff"/><circle cx="100" cy="100" r="8"/></g>
-</svg><svg class="g g--hi" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-<circle cx="100" cy="100" r="99" class="g__bezel"/><circle cx="100" cy="100" r="96" class="g__face"/>
-<g class="g__ticks"><line x1="34.9" y1="165.1" x2="46.3" y2="153.7"/><line x1="27.8" y1="157.0" x2="34.0" y2="152.0"/><line x1="21.6" y1="148.1" x2="28.4" y2="143.9"/><line x1="16.5" y1="138.5" x2="23.7" y2="135.2"/><line x1="12.5" y1="128.4" x2="20.1" y2="126.0"/><line x1="9.8" y1="117.9" x2="25.5" y2="114.8"/><line x1="8.3" y1="107.2" x2="16.3" y2="106.6"/><line x1="8.1" y1="96.4" x2="16.1" y2="96.7"/><line x1="9.1" y1="85.6" x2="17.0" y2="86.9"/><line x1="11.5" y1="75.0" x2="19.2" y2="77.2"/><line x1="15.0" y1="64.8" x2="29.8" y2="70.9"/><line x1="19.7" y1="55.0" x2="26.7" y2="59.0"/><line x1="25.6" y1="45.9" x2="32.0" y2="50.6"/><line x1="32.4" y1="37.6" x2="38.3" y2="43.0"/><line x1="40.3" y1="30.0" x2="45.4" y2="36.1"/><line x1="48.9" y1="23.5" x2="57.8" y2="36.8"/><line x1="58.2" y1="18.0" x2="61.9" y2="25.2"/><line x1="68.2" y1="13.7" x2="70.9" y2="21.2"/><line x1="78.5" y1="10.5" x2="80.4" y2="18.3"/><line x1="89.2" y1="8.6" x2="90.1" y2="16.6"/><line x1="100.0" y1="8.0" x2="100.0" y2="24.0"/><line x1="110.8" y1="8.6" x2="109.9" y2="16.6"/><line x1="121.5" y1="10.5" x2="119.6" y2="18.3"/><line x1="131.8" y1="13.7" x2="129.1" y2="21.2"/><line x1="141.8" y1="18.0" x2="138.1" y2="25.2"/><line x1="151.1" y1="23.5" x2="142.2" y2="36.8"/><line x1="159.7" y1="30.0" x2="154.6" y2="36.1"/><line x1="167.6" y1="37.6" x2="161.7" y2="43.0"/><line x1="174.4" y1="45.9" x2="168.0" y2="50.6"/><line x1="180.3" y1="55.0" x2="173.3" y2="59.0"/><line x1="185.0" y1="64.8" x2="170.2" y2="70.9"/><line x1="188.5" y1="75.0" x2="180.8" y2="77.2"/><line x1="190.9" y1="85.6" x2="183.0" y2="86.9"/><line x1="191.9" y1="96.4" x2="183.9" y2="96.7"/><line x1="191.7" y1="107.2" x2="183.7" y2="106.6"/><line x1="190.2" y1="117.9" x2="174.5" y2="114.8"/><line x1="187.5" y1="128.4" x2="179.9" y2="126.0"/><line x1="183.5" y1="138.5" x2="176.3" y2="135.2"/><line x1="178.4" y1="148.1" x2="171.6" y2="143.9"/><line x1="172.2" y1="157.0" x2="166.0" y2="152.0"/><line x1="165.1" y1="165.1" x2="153.7" y2="153.7"/></g>
-<path class="g__arc" d="M50.5,149.5 A70,70 0 1 1 149.5,149.5" stroke="#ff4b3e"/>
-<text x="100" y="140" class="g__lbl">HIGH</text>
-<g class="g__needle"><line x1="100" y1="100" x2="100" y2="22" stroke="#ff4b3e"/><circle cx="100" cy="100" r="8"/></g>
-</svg></div>
-</div></section>
+  <div class="band"><div class="wrap"><a class="num" href="tel:+19175472721">(917) 547-2721</a><span class="lab">Call Syed. 7 AM to 10 PM daily</span></div></div>
+  <div class="wrap trades lab"><span>AC repair</span><span>Heating</span><span>Boilers</span><span>Diagnostics</span><span>Refrigerant</span><span>Maintenance</span></div>
+</section>
 
-<section class="call" data-sc-act="pin" data-sc-span="3.40" aria-label="How a service call goes"><div class="sc-stage"><div class="wrap">
-  <div class="gauges"><svg class="g g--lo" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-<circle cx="100" cy="100" r="99" class="g__bezel"/><circle cx="100" cy="100" r="96" class="g__face"/>
-<g class="g__ticks"><line x1="34.9" y1="165.1" x2="46.3" y2="153.7"/><line x1="27.8" y1="157.0" x2="34.0" y2="152.0"/><line x1="21.6" y1="148.1" x2="28.4" y2="143.9"/><line x1="16.5" y1="138.5" x2="23.7" y2="135.2"/><line x1="12.5" y1="128.4" x2="20.1" y2="126.0"/><line x1="9.8" y1="117.9" x2="25.5" y2="114.8"/><line x1="8.3" y1="107.2" x2="16.3" y2="106.6"/><line x1="8.1" y1="96.4" x2="16.1" y2="96.7"/><line x1="9.1" y1="85.6" x2="17.0" y2="86.9"/><line x1="11.5" y1="75.0" x2="19.2" y2="77.2"/><line x1="15.0" y1="64.8" x2="29.8" y2="70.9"/><line x1="19.7" y1="55.0" x2="26.7" y2="59.0"/><line x1="25.6" y1="45.9" x2="32.0" y2="50.6"/><line x1="32.4" y1="37.6" x2="38.3" y2="43.0"/><line x1="40.3" y1="30.0" x2="45.4" y2="36.1"/><line x1="48.9" y1="23.5" x2="57.8" y2="36.8"/><line x1="58.2" y1="18.0" x2="61.9" y2="25.2"/><line x1="68.2" y1="13.7" x2="70.9" y2="21.2"/><line x1="78.5" y1="10.5" x2="80.4" y2="18.3"/><line x1="89.2" y1="8.6" x2="90.1" y2="16.6"/><line x1="100.0" y1="8.0" x2="100.0" y2="24.0"/><line x1="110.8" y1="8.6" x2="109.9" y2="16.6"/><line x1="121.5" y1="10.5" x2="119.6" y2="18.3"/><line x1="131.8" y1="13.7" x2="129.1" y2="21.2"/><line x1="141.8" y1="18.0" x2="138.1" y2="25.2"/><line x1="151.1" y1="23.5" x2="142.2" y2="36.8"/><line x1="159.7" y1="30.0" x2="154.6" y2="36.1"/><line x1="167.6" y1="37.6" x2="161.7" y2="43.0"/><line x1="174.4" y1="45.9" x2="168.0" y2="50.6"/><line x1="180.3" y1="55.0" x2="173.3" y2="59.0"/><line x1="185.0" y1="64.8" x2="170.2" y2="70.9"/><line x1="188.5" y1="75.0" x2="180.8" y2="77.2"/><line x1="190.9" y1="85.6" x2="183.0" y2="86.9"/><line x1="191.9" y1="96.4" x2="183.9" y2="96.7"/><line x1="191.7" y1="107.2" x2="183.7" y2="106.6"/><line x1="190.2" y1="117.9" x2="174.5" y2="114.8"/><line x1="187.5" y1="128.4" x2="179.9" y2="126.0"/><line x1="183.5" y1="138.5" x2="176.3" y2="135.2"/><line x1="178.4" y1="148.1" x2="171.6" y2="143.9"/><line x1="172.2" y1="157.0" x2="166.0" y2="152.0"/><line x1="165.1" y1="165.1" x2="153.7" y2="153.7"/></g>
-<path class="g__arc" d="M50.5,149.5 A70,70 0 1 1 149.5,149.5" stroke="#3d8bff"/>
-<text x="100" y="140" class="g__lbl">LOW</text>
-<g class="g__needle"><line x1="100" y1="100" x2="100" y2="22" stroke="#3d8bff"/><circle cx="100" cy="100" r="8"/></g>
-</svg><svg class="g g--hi" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-<circle cx="100" cy="100" r="99" class="g__bezel"/><circle cx="100" cy="100" r="96" class="g__face"/>
-<g class="g__ticks"><line x1="34.9" y1="165.1" x2="46.3" y2="153.7"/><line x1="27.8" y1="157.0" x2="34.0" y2="152.0"/><line x1="21.6" y1="148.1" x2="28.4" y2="143.9"/><line x1="16.5" y1="138.5" x2="23.7" y2="135.2"/><line x1="12.5" y1="128.4" x2="20.1" y2="126.0"/><line x1="9.8" y1="117.9" x2="25.5" y2="114.8"/><line x1="8.3" y1="107.2" x2="16.3" y2="106.6"/><line x1="8.1" y1="96.4" x2="16.1" y2="96.7"/><line x1="9.1" y1="85.6" x2="17.0" y2="86.9"/><line x1="11.5" y1="75.0" x2="19.2" y2="77.2"/><line x1="15.0" y1="64.8" x2="29.8" y2="70.9"/><line x1="19.7" y1="55.0" x2="26.7" y2="59.0"/><line x1="25.6" y1="45.9" x2="32.0" y2="50.6"/><line x1="32.4" y1="37.6" x2="38.3" y2="43.0"/><line x1="40.3" y1="30.0" x2="45.4" y2="36.1"/><line x1="48.9" y1="23.5" x2="57.8" y2="36.8"/><line x1="58.2" y1="18.0" x2="61.9" y2="25.2"/><line x1="68.2" y1="13.7" x2="70.9" y2="21.2"/><line x1="78.5" y1="10.5" x2="80.4" y2="18.3"/><line x1="89.2" y1="8.6" x2="90.1" y2="16.6"/><line x1="100.0" y1="8.0" x2="100.0" y2="24.0"/><line x1="110.8" y1="8.6" x2="109.9" y2="16.6"/><line x1="121.5" y1="10.5" x2="119.6" y2="18.3"/><line x1="131.8" y1="13.7" x2="129.1" y2="21.2"/><line x1="141.8" y1="18.0" x2="138.1" y2="25.2"/><line x1="151.1" y1="23.5" x2="142.2" y2="36.8"/><line x1="159.7" y1="30.0" x2="154.6" y2="36.1"/><line x1="167.6" y1="37.6" x2="161.7" y2="43.0"/><line x1="174.4" y1="45.9" x2="168.0" y2="50.6"/><line x1="180.3" y1="55.0" x2="173.3" y2="59.0"/><line x1="185.0" y1="64.8" x2="170.2" y2="70.9"/><line x1="188.5" y1="75.0" x2="180.8" y2="77.2"/><line x1="190.9" y1="85.6" x2="183.0" y2="86.9"/><line x1="191.9" y1="96.4" x2="183.9" y2="96.7"/><line x1="191.7" y1="107.2" x2="183.7" y2="106.6"/><line x1="190.2" y1="117.9" x2="174.5" y2="114.8"/><line x1="187.5" y1="128.4" x2="179.9" y2="126.0"/><line x1="183.5" y1="138.5" x2="176.3" y2="135.2"/><line x1="178.4" y1="148.1" x2="171.6" y2="143.9"/><line x1="172.2" y1="157.0" x2="166.0" y2="152.0"/><line x1="165.1" y1="165.1" x2="153.7" y2="153.7"/></g>
-<path class="g__arc" d="M50.5,149.5 A70,70 0 1 1 149.5,149.5" stroke="#ff4b3e"/>
-<text x="100" y="140" class="g__lbl">HIGH</text>
-<g class="g__needle"><line x1="100" y1="100" x2="100" y2="22" stroke="#ff4b3e"/><circle cx="100" cy="100" r="8"/></g>
-</svg></div>
-  <div><h2>How a call goes, in customers' words</h2><div class="st"><div class="st__i" style="--a:-1.000;--b:0.250"><span class="st__k">1 of 4</span><h3>Call</h3><p>“Syed came out within 15 minutes on a Sunday.”</p></div><div class="st__i" style="--a:0.250;--b:0.500"><span class="st__k">2 of 4</span><h3>Diagnose</h3><p>“Quickly diagnosed the problem.”</p></div><div class="st__i" style="--a:0.500;--b:0.750"><span class="st__k">3 of 4</span><h3>Fix</h3><p>“Was able to fix it on the same day.”</p></div><div class="st__i" style="--a:0.750;--b:2.000"><span class="st__k">4 of 4</span><h3>Explain</h3><p>“Explained every step he was taking.”</p></div></div><p class="call__src">Each line is quoted from a Google review.</p></div>
+<section id="house" class="house panel" data-sc-act="pin" data-sc-span="6">
+  <div data-sc-stage>
+    <div class="copy"><div data-sc-cue="0 0.167 0 0.1"><span class="lab">The whole system</span><h2>Thermostat<br>to condenser.</h2><p>Scroll through a house and follow the system Syed works on.</p></div><div data-sc-cue="0.167 0.333"><span class="lab">01 · Diagnosis</span><h2>Found it<br>fast.</h2><blockquote>“Quickly diagnosed the problem and was able to fix it on the same day.”<cite class="lab">Google review</cite></blockquote></div><div data-sc-cue="0.333 0.500"><span class="lab">02 · Heat</span><h2>Heat back<br>on.</h2><blockquote>“Syed &amp; his crew came to check our HVAC after being without heat during the blizzard.”<cite class="lab">Google review</cite></blockquote></div><div data-sc-cue="0.500 0.667"><span class="lab">03 · Airflow</span><h2>Air moving<br>again.</h2><blockquote>“He fixed it right away and even drained the water in our HVAC.”<cite class="lab">Google review</cite></blockquote></div><div data-sc-cue="0.667 0.833"><span class="lab">04 · Cooling</span><h2>AC running<br>cold.</h2><blockquote>“Showed me how to maintain my condenser unit to keep it working smoothly.”<cite class="lab">Google review</cite></blockquote></div><div data-sc-cue="0.833 1 0.2 0.1"><span class="lab">05 · Your system next</span><h2>Call<br>Syed.</h2><p>Seven days a week, 7 AM to 10 PM.</p><a class="num" href="tel:+19175472721">(917) 547-2721</a></div></div>
+    <div><div class="view"><span class="view__tag lab" id="vtag">Whole system</span>
+      <svg class="hs" id="hs" viewBox="0 0 1200 800" role="img" aria-label="Drawing of a house showing the thermostat, furnace, ductwork and outdoor condenser">
+<rect class="sky" x="-200" y="-200" width="1600" height="760"/>
+<rect class="dirt" x="-200" y="560" width="1600" height="400"/>
+<rect class="cellar" x="260" y="560" width="680" height="200"/>
+<line class="ln" x1="-200" y1="560" x2="1400" y2="560"/>
+<rect class="wall" x="260" y="200" width="680" height="360"/>
+<line class="ln" x1="260" y1="380" x2="940" y2="380"/>
+<line class="dim" x1="600" y1="200" x2="600" y2="380"/>
+<line class="dim" x1="600" y1="380" x2="600" y2="560"/>
+<rect class="ln" x="260" y="200" width="680" height="360" fill="none"/>
+<rect class="ln" x="260" y="560" width="680" height="200" fill="none"/>
+<polygon class="roof" points="226,204 600,58 974,204"/>
+<path class="shingle" d="M300 176 H900 M376 146 H824 M452 116 H748 M528 86 H672"/>
+<g class="lbl"><text x="290" y="226">BEDROOM</text><text x="626" y="226">BATH</text><text x="290" y="406">LIVING</text><text x="626" y="406">KITCHEN</text><text x="290" y="586">BASEMENT</text></g>
+
+<g class="rooms"><rect class="room r1" x="262" y="202" width="336" height="176"/><rect class="room r2" x="602" y="202" width="336" height="176"/><rect class="room r3" x="262" y="382" width="336" height="176"/><rect class="room r4" x="602" y="382" width="336" height="176"/></g>
+<g class="k k-ducts">
+  <path class="duct" d="M380 590 V576 H900 M508 576 V540 M728 576 V380 V360 M908 576 V520"/>
+  <path class="air flow" d="M380 584 H900 M508 584 V546 M728 584 V366 M908 584 V526"/>
+  <rect class="fix" x="490" y="534" width="36" height="8"/><rect class="fix" x="710" y="354" width="36" height="8"/><rect class="fix" x="890" y="514" width="36" height="8"/>
+  <text class="tag" x="560" y="610">DUCTWORK</text>
+</g>
+<g class="k k-thermo"><rect class="fix" x="352" y="450" width="30" height="42" rx="4"/><rect class="glow" x="358" y="458" width="18" height="10"/><text class="tag" x="300" y="440">THERMOSTAT</text></g>
+<g class="k k-furnace">
+  <rect class="fix" x="320" y="600" width="110" height="140" rx="4"/>
+  <rect class="glow flame" x="345" y="694" width="60" height="22" rx="3"/>
+  <path class="ln2" d="M340 622 h70 M340 636 h70 M340 650 h70"/>
+  <text class="tag" x="320" y="756">FURNACE</text>
+</g>
+<g class="k k-cond">
+  <rect class="pad" x="1000" y="556" width="130" height="10"/>
+  <rect class="fix" x="1010" y="470" width="110" height="86" rx="6"/>
+  <circle class="ln2" cx="1065" cy="513" r="30"/>
+  <g class="fan"><path class="ln2" d="M1065 513 l0 -26 M1065 513 l22 13 M1065 513 l-22 13"/></g>
+  <path class="pipe lineset" d="M1010 540 H960 V620 H430"/>
+  <text class="tag" x="1004" y="460">CONDENSER</text>
+</g>
+</svg>
+      <div class="ticks" id="ticks" style="--n:6"><span>Whole system</span><span>Diagnosis</span><span>Heat</span><span>Airflow</span><span>Cooling</span><span>Done</span></div></div></div>
+  </div>
+</section>
+
+<section id="work" class="work wrap">
+  <div class="work__head"><h2 data-sc-reveal="up">The work order.</h2><p>What customers hire Syed for, by how often it comes up in Google reviews.</p></div>
+  <div class="order" data-sc-stagger="70" data-sc-in><div class="row"><span class="n">01</span><h3>HVAC repair</h3><p>Heat and cooling systems that quit.<small>22 reviews mention HVAC repair</small></p></div><div class="row"><span class="n">02</span><h3>Diagnostics</h3><p>Finding the real problem first.<small>21 reviews mention diagnostics</small></p></div><div class="row"><span class="n">03</span><h3>Leaks and drainage</h3><p>Water where it shouldn&#x27;t be.<small>6 reviews mention leaking issues</small></p></div><div class="row"><span class="n">04</span><h3>Refrigerant</h3><p>Refills for AC that blows warm.<small>4 reviews mention refrigerant refill</small></p></div><div class="row"><span class="n">05</span><h3>Boilers and heat</h3><p>Repairs before and during winter.<small>2 reviews mention boiler repair</small></p></div><div class="row"><span class="n">06</span><h3>Installs and cleaning</h3><p>Full installs and condenser cleaning.</p></div></div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker__in" id="ticker"><span>4.9 on Google</span><span>195 reviews</span><span>7 AM to 10 PM daily</span><span>Jersey City</span><span>Fair pricing</span><span>4.9 on Google</span><span>195 reviews</span><span>7 AM to 10 PM daily</span><span>Jersey City</span><span>Fair pricing</span></div></div>
+
+<section class="said" data-sc-act="pan" data-sc-span="4.4" aria-label="Reviews"><div data-sc-stage><div class="rail" data-sc-pan="0.04">
+  <div class="rail__lead"><span class="lab" style="color:var(--sc-accent)">From the reviews</span><h2>Ask for<br>Syed.</h2><div class="score"><b>4.9</b><span>195 Google reviews, 190 of them five stars.</span></div></div>
+  <article class="qc"><p>“Syed came out within 15 minutes on a Sunday and saved the day.”</p><span class="lab">Google review · Jun 2026</span></article><article class="qc qc--hot"><p>“Super honest and won&#x27;t oversell or overcharge.”</p><span class="lab">Google review · Nov 2026</span></article><article class="qc"><p>“He saved us a lot of money.”</p><span class="lab">Google review · Oct 2026</span></article><article class="qc"><p>“Universal HVAC is the best in Jersey City.”</p><span class="lab">Google review · Oct 2026</span></article><article class="qc qc--hot"><p>“He worked on a very old unit and was able to get it running again.”</p><span class="lab">Google review · Jun 2026</span></article>
 </div></div></section>
 
-<section class="blk" id="services"><div class="wrap split">
-  <div><h2>What customers bring up most</h2><ul class="tg" data-sc-in data-sc-stagger="70"><li style="--w:1.000"><span class="tg__l">Fair pricing</span><span class="tg__bar" aria-hidden="true"><i></i></span><span class="tg__n">28<span class="sr"> reviews</span></span></li><li style="--w:0.786"><span class="tg__l">HVAC repair</span><span class="tg__bar" aria-hidden="true"><i></i></span><span class="tg__n">22<span class="sr"> reviews</span></span></li><li style="--w:0.750"><span class="tg__l">Diagnostics</span><span class="tg__bar" aria-hidden="true"><i></i></span><span class="tg__n">21<span class="sr"> reviews</span></span></li><li style="--w:0.250"><span class="tg__l">Quick fix</span><span class="tg__bar" aria-hidden="true"><i></i></span><span class="tg__n">7<span class="sr"> reviews</span></span></li><li style="--w:0.214"><span class="tg__l">Leaking issues</span><span class="tg__bar" aria-hidden="true"><i></i></span><span class="tg__n">6<span class="sr"> reviews</span></span></li><li style="--w:0.143"><span class="tg__l">Refrigerant refill</span><span class="tg__bar" aria-hidden="true"><i></i></span><span class="tg__n">4<span class="sr"> reviews</span></span></li></ul><p class="tg__src">Topics Google pulls out of 195 reviews, with how many reviews mention each.</p></div>
-  <div><h2>Work they take on</h2><ul class="svcs"><li>AC repair</li><li>Heating and boilers</li><li>Diagnostics</li><li>Leaks and drainage</li><li>Refrigerant</li><li>Maintenance and cleaning</li><li>New installs</li></ul><p class="svcs__note">From their Google profile and the services customers list in reviews.</p></div>
-</div></section>
+<section class="state panel"><div class="wrap"><span class="lab" style="color:var(--sc-accent)">Most mentioned</span><h2 style="margin-top:1rem">Fair pricing.<br><em>28 times.</em></h2><p>It&#x27;s the topic Google pulls out of Universal HVAC&#x27;s reviews more than any other, ahead of HVAC repair (22) and diagnostics (21).</p></div></section>
+<section class="photos" data-sc-act="pan" data-sc-span="2.6" aria-label="Photos"><div data-sc-stage><div class="rail" data-sc-pan="0.04">
+  <div class="rail__lead"><span class="lab" style="color:var(--sc-accent)">From their Google page</span><h2>From the<br>job site.</h2><p style="margin-top:1rem;color:var(--chalk-soft)">Every photo here was posted by Universal HVAC Services on their Google listing.</p></div><div class="ph"><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T2DMsSjdiwZR54cq80nw0IAbbDqQXbDqVRTnj3BoX7MMZWbn8rJTAeEs05ZSFmodFV5KWtH64Qc14h3u1B5m7Sco9BvIxvPDX4t6BcwxKswbJX3yWx6VlhP8VsdbNmoima8EEFjNcpcU8=w1400-h1050-k-no" alt="Photo posted by Universal HVAC Services on Google" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.ph').remove()"></figure><span class="lab">Posted by Universal HVAC Services on Google</span></div><div class="ph"><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TNnQaiTcGaVoMFCsGx1cuVaXKZj5sF8kxUWn4tmLcvay-Ievly4_t-5AQTEa8spg3Y5H2D8yCJMt9G04qvZ82rOiaBAWu2U69H8u3J8BP4AFEeuA810s-GHxxcC6mxPTKyu7w98nGUSj-f=w1400-h1050-k-no" alt="Photo posted by Universal HVAC Services on Google" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.ph').remove()"></figure><span class="lab">Posted by Universal HVAC Services on Google</span></div><div class="ph"><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rap7K_j_lxbVcCiqksTLlCdY4w1hXe1ep9NuCKVNiRdH_z3yN1BKTW5vrF6oh0ahKUOK76tAM2aAbm2JD5L_uZYkiMhBi5KP6VNbMW72_ys-MZsPqMBhQLZx5T84f-0Rzl-Pso8t8v53c=w1400-h1050-k-no" alt="Photo posted by Universal HVAC Services on Google" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.ph').remove()"></figure><span class="lab">Posted by Universal HVAC Services on Google</span></div><div class="ph"><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T4aWvScEXgZsR3xeYFqQCNsI9Y66QS0_VSApuwQkTgf5xPMo4L6BuuxPbI8JnuQzvEWdABb6JO9NJkn_RD3a5DqXrfFg9ckkpgC92ZHh3vGYVy-TdUXt62Wp0iDOsmnfRfF7XdY2N_cQj5=w1400-h1050-k-no" alt="Photo posted by Universal HVAC Services on Google" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.ph').remove()"></figure><span class="lab">Posted by Universal HVAC Services on Google</span></div><div class="ph"><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RHLeX47ZFI5dyUXzPnArq0Tkii8GUzGP0UQJh1Smxa_qS92Hlw7BAZGweZ-sKi9sUdwT8SS2V6ESU0eBHnioe7RPDFNBv1o2qzwiAkgrUrbJniAspKKnixeIpFR3gPl7UW2dapx_6HcjA=w1400-h1050-k-no" alt="Photo posted by Universal HVAC Services on Google" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.ph').remove()"></figure><span class="lab">Posted by Universal HVAC Services on Google</span></div><div class="ph"><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SSZ9DUoHqsfX7zPWztn1RUqWuZ9LhTXVWUp7hXCtCtyg-S9ShKHH6ZBfiM_gmUMwZrqegDvu4LY2PKXznE4tdoauDa5k-gl2chP8R8ZrtNnLD7IPbzIvUVNNE6Xvo09EdpQ6xHy0lYfWs=w1400-h1050-k-no" alt="Photo posted by Universal HVAC Services on Google" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.ph').remove()"></figure><span class="lab">Posted by Universal HVAC Services on Google</span></div></div></div></section>
 
-<section class="blk"><div class="wrap">
-  <h2>From the job site</h2><span class="src">Photos posted by Universal HVAC Services on Google.</span>
-  <div class="rail" tabindex="0" aria-label="Photos from Universal HVAC Services's Google profile"><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T2DMsSjdiwZR54cq80nw0IAbbDqQXbDqVRTnj3BoX7MMZWbn8rJTAeEs05ZSFmodFV5KWtH64Qc14h3u1B5m7Sco9BvIxvPDX4t6BcwxKswbJX3yWx6VlhP8VsdbNmoima8EEFjNcpcU8=w1200-h900-k-no" alt="Photo posted by Universal HVAC Services on Google" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></figure><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TNnQaiTcGaVoMFCsGx1cuVaXKZj5sF8kxUWn4tmLcvay-Ievly4_t-5AQTEa8spg3Y5H2D8yCJMt9G04qvZ82rOiaBAWu2U69H8u3J8BP4AFEeuA810s-GHxxcC6mxPTKyu7w98nGUSj-f=w1200-h900-k-no" alt="Photo posted by Universal HVAC Services on Google" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></figure><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rap7K_j_lxbVcCiqksTLlCdY4w1hXe1ep9NuCKVNiRdH_z3yN1BKTW5vrF6oh0ahKUOK76tAM2aAbm2JD5L_uZYkiMhBi5KP6VNbMW72_ys-MZsPqMBhQLZx5T84f-0Rzl-Pso8t8v53c=w1200-h900-k-no" alt="Photo posted by Universal HVAC Services on Google" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></figure><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T4aWvScEXgZsR3xeYFqQCNsI9Y66QS0_VSApuwQkTgf5xPMo4L6BuuxPbI8JnuQzvEWdABb6JO9NJkn_RD3a5DqXrfFg9ckkpgC92ZHh3vGYVy-TdUXt62Wp0iDOsmnfRfF7XdY2N_cQj5=w1200-h900-k-no" alt="Photo posted by Universal HVAC Services on Google" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></figure><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RHLeX47ZFI5dyUXzPnArq0Tkii8GUzGP0UQJh1Smxa_qS92Hlw7BAZGweZ-sKi9sUdwT8SS2V6ESU0eBHnioe7RPDFNBv1o2qzwiAkgrUrbJniAspKKnixeIpFR3gPl7UW2dapx_6HcjA=w1200-h900-k-no" alt="Photo posted by Universal HVAC Services on Google" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></figure><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SSZ9DUoHqsfX7zPWztn1RUqWuZ9LhTXVWUp7hXCtCtyg-S9ShKHH6ZBfiM_gmUMwZrqegDvu4LY2PKXznE4tdoauDa5k-gl2chP8R8ZrtNnLD7IPbzIvUVNNE6Xvo09EdpQ6xHy0lYfWs=w1200-h900-k-no" alt="Photo posted by Universal HVAC Services on Google" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></figure></div>
-<script>setTimeout(function(){document.querySelectorAll(".rail").forEach(function(r){if(!r.querySelector("figure")){var s=r.closest("section");if(s)s.remove();}})},6000)</script>
-</div></section>
-
-<section class="blk" id="reviews"><div class="wrap"><h2>Read what they said</h2><div class="wall"><figure class=""><blockquote>“Syed came out within 15 minutes on a Sunday and saved the day.”</blockquote><figcaption><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span>Google review, 2026</span></figcaption></figure><figure class=""><blockquote>“Super honest and won&#x27;t oversell or overcharge.”</blockquote><figcaption><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span>Google review, 2026</span></figcaption></figure><figure class=""><blockquote>“He persisted and completed a difficult repair when others would have given up and just said to buy a new furnace. He saved us a lot of money.”</blockquote><figcaption><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span>Google review, 2026</span></figcaption></figure><figure class=""><blockquote>“Syed not only fixed my problem but explained every step he was taking and showed me how to maintain my condenser unit.”</blockquote><figcaption><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span>Google review, 2026</span></figcaption></figure><figure class=""><blockquote>“He worked on a very old unit and was able to get it running again.”</blockquote><figcaption><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span>Google review, 2026</span></figcaption></figure><figure class=""><blockquote>“Syed &amp; his crew came to check our HVAC after being without heat during the blizzard. … The heat is back on.”</blockquote><figcaption><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span>Google review, 2026</span></figcaption></figure></div></div></section>
-
-<section class="blk" id="hours"><div class="wrap split">
-  <div><h2>7 to 10, every day</h2><div class="hrs">
-  <p class="hrs__status" aria-live="polite"><span class="hrs__dot"></span><span class="hrs__msg">Hours as listed on Google.</span></p>
-  <ul class="hrs__list"><li data-day="0"><span class="hrs__d">Mon</span><span class="hrs__t" aria-hidden="true"><i style="--a:0.2917;--b:0.9167"></i><b class="hrs__now"></b></span><span class="hrs__l">7 AM to 10 PM</span></li><li data-day="1"><span class="hrs__d">Tue</span><span class="hrs__t" aria-hidden="true"><i style="--a:0.2917;--b:0.9167"></i><b class="hrs__now"></b></span><span class="hrs__l">7 AM to 10 PM</span></li><li data-day="2"><span class="hrs__d">Wed</span><span class="hrs__t" aria-hidden="true"><i style="--a:0.2917;--b:0.9167"></i><b class="hrs__now"></b></span><span class="hrs__l">7 AM to 10 PM</span></li><li data-day="3"><span class="hrs__d">Thu</span><span class="hrs__t" aria-hidden="true"><i style="--a:0.2917;--b:0.9167"></i><b class="hrs__now"></b></span><span class="hrs__l">7 AM to 10 PM</span></li><li data-day="4"><span class="hrs__d">Fri</span><span class="hrs__t" aria-hidden="true"><i style="--a:0.2917;--b:0.9167"></i><b class="hrs__now"></b></span><span class="hrs__l">7 AM to 10 PM</span></li><li data-day="5"><span class="hrs__d">Sat</span><span class="hrs__t" aria-hidden="true"><i style="--a:0.2917;--b:0.9167"></i><b class="hrs__now"></b></span><span class="hrs__l">7 AM to 10 PM</span></li><li data-day="6"><span class="hrs__d">Sun</span><span class="hrs__t" aria-hidden="true"><i style="--a:0.2917;--b:0.9167"></i><b class="hrs__now"></b></span><span class="hrs__l">7 AM to 10 PM</span></li></ul>
-  <div class="hrs__axis" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
-  <p class="hrs__note">Hours as listed on Google. Times are Eastern.</p>
-</div>
-<script>
-(function(){
-  var H=[[420, 1320], [420, 1320], [420, 1320], [420, 1320], [420, 1320], [420, 1320], [420, 1320]];
-  function ny(){var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
-    var o={};p.forEach(function(x){o[x.type]=x.value});var wd=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(o.weekday);return {d:wd,m:(+o.hour)*60+(+o.minute)};}
-  function f(m){var h=Math.floor(m/60)%24,mm=m%60,ap=h<12?"AM":"PM",hh=h%12||12;return hh+(mm?":"+String(mm).padStart(2,"0"):"")+" "+ap}
-  var n=ny(),t=H[n.d],open=false,msg="";
-  if(t==="24"){open=true;msg="Open now. Listed as open 24 hours."}
-  else if(t&&n.m>=t[0]&&n.m<t[1]){open=true;msg="Open now. Closes at "+f(t[1])+"."}
-  else{for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(!x)continue;if(x==="24"){msg="Closed now. Opens "+(k?["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][dd]:"today")+".";break}
-    if(k===0&&n.m<x[0]){msg="Closed now. Opens at "+f(x[0])+" today.";break}if(k>0){msg="Closed now. Opens "+["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][dd]+" at "+f(x[0])+".";break}}}
-  var root=document.currentScript.previousElementSibling;
-  root.querySelector(".hrs__msg").textContent=msg;root.classList.toggle("is-open",open);
-  var li=root.querySelector('li[data-day="'+n.d+'"]');if(li){li.classList.add("is-today");li.querySelector(".hrs__now").style.left=(n.m/1440*100)+"%";}
-})();
-</script></div>
-  <iframe class="map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Universal+HVAC+Services%2C+12+Holmes+Ave%2C+Jersey+City%2C+NJ&z=12&output=embed"></iframe>
-</div></section>
-
-<section class="blk quote" id="quote"><div class="wrap split">
-  <div><h2>Send Syed the details</h2><p class="lead">What's acting up, how soon you need help, and how to reach you.</p></div>
-  <form class="q" action="https://formsubmit.co/isaacduahacheampong@gmail.com" method="POST">
-  <p class="q__ok" role="status" hidden><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176.49,95.51a12,12,0,0,1,0,17l-56,56a12,12,0,0,1-17,0l-24-24a12,12,0,1,1,17-17L112,143l47.51-47.52A12,12,0,0,1,176.49,95.51ZM236,128A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z"/></svg>Request sent. Syed will get back to you.</p>
+<section id="estimate" class="est"><div class="wrap est__grid">
+  <div><h2>Send Syed<br>the details.</h2><p class="lead">What&#x27;s acting up, how soon, and the best number to reach you.</p><dl class="facts">
+  <div><dt class="lab">Call</dt><dd><a href="tel:+19175472721">(917) 547-2721</a></dd></div>
+  <div><dt class="lab">Based in</dt><dd>Jersey City, NJ</dd></div>
+  <div><dt class="lab">Hours</dt><dd id="hrs"><span data-d="0">Mon to Sun, 7 AM to 10 PM</span></dd></div>
+  <div><dt class="lab">On Google</dt><dd>4.9 from 195 reviews</dd></div>
+</dl></div>
+  <form class="f" action="https://formsubmit.co/isaacduahacheampong@gmail.com" method="POST">
+  <span class="lab" style="color:var(--chalk)">Estimate request</span>
+  <p class="ok" role="status" hidden><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176.49,95.51a12,12,0,0,1,0,17l-56,56a12,12,0,0,1-17,0l-24-24a12,12,0,1,1,17-17L112,143l47.51-47.52A12,12,0,0,1,176.49,95.51ZM236,128A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z"/></svg>Sent. Syed will get back to you.</p>
   <input type="hidden" name="_subject" value="Quote request from preview site: Universal HVAC Services">
   <input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_next" value="https://ikeduah.github.io/demos/universal-hvac-services/?sent=1#quote">
+  <input type="hidden" name="_next" value="https://ikeduah.github.io/demos/universal-hvac-services/?sent=1#estimate">
   <input type="hidden" name="business" value="Universal HVAC Services"><input type="hidden" name="google_place_id" value="ChIJ0UqrFAtXwokRTA8mlPl4kaI">
   <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <fieldset><legend>What do you need?</legend><div class="chips"><label class="chip"><input type="radio" name="service" value="No cooling" required><span>No cooling</span></label><label class="chip"><input type="radio" name="service" value="No heat"><span>No heat</span></label><label class="chip"><input type="radio" name="service" value="Leak or water"><span>Leak or water</span></label><label class="chip"><input type="radio" name="service" value="Maintenance"><span>Maintenance</span></label><label class="chip"><input type="radio" name="service" value="New system"><span>New system</span></label><label class="chip"><input type="radio" name="service" value="Something else"><span>Something else</span></label></div></fieldset>
-  <fieldset><legend>How soon?</legend><div class="chips"><label class="chip"><input type="radio" name="when" value="Emergency"><span>Emergency</span></label><label class="chip"><input type="radio" name="when" value="This week" checked><span>This week</span></label><label class="chip"><input type="radio" name="when" value="Planning ahead"><span>Planning ahead</span></label></div></fieldset>
-  <div class="q__row">
-    <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
-    <div class="f"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-  </div>
-  <div class="q__row">
-    <div class="f"><label for="f-town">Town</label><input id="f-town" name="town" autocomplete="address-level2"></div>
-    <div class="f"><label for="f-email">Email <span class="opt">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
-  </div>
-  <div class="f"><label for="f-msg">Tell Syed a little more <span class="opt">(optional)</span></label><textarea id="f-msg" name="message" rows="3"></textarea></div>
-  <button class="btn q__go" type="submit">Send request</button>
-  <p class="q__call">Prefer to talk? <a href="tel:+19175472721">Call (917) 547-2721</a></p>
-  <p class="q__fine">This is a preview site. Requests go to Issachar Solutions, who passes them on.</p>
+  <div class="two"><label><span class="lab">Name</span><input name="name" autocomplete="name" required></label><label><span class="lab">Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label></div>
+  <div class="two"><label><span class="lab">Town</span><input name="town" autocomplete="address-level2" placeholder="Jersey City"></label><label><span class="lab">The job</span><select name="job"><option>No cooling</option><option>No heat</option><option>Leak or water</option><option>Maintenance</option><option>New system</option><option>Something else</option></select></label></div>
+  <div class="two"><label><span class="lab">How soon</span><select name="when"><option>Emergency</option><option>This week</option><option>Planning ahead</option></select></label><label><span class="lab">Email (optional)</span><input name="email" type="email" autocomplete="email"></label></div>
+  <label><span class="lab">Details</span><textarea name="message" rows="4" placeholder="What the system is doing, how old it is"></textarea></label>
+  <button class="btn" type="submit">Send request</button>
+  <p class="note">This is a preview site. Requests go to Issachar Solutions, who passes them on.</p>
 </form>
 </div></section>
 </main>
-<footer class="foot"><div class="wrap"><p>Preview built by Issachar Solutions. Want it live on your own domain? Call <a href="tel:+18568139904">(856) 813-9904</a>.</p></div></footer>
-<nav class="dock" aria-label="Quick actions"><a class="btn" href="tel:+19175472721"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>Call</a><a class="btn btn--ghost" href="#quote">Get a quote</a></nav>
+<footer class="foot">
+  <div class="band"><div class="wrap"><a class="num" href="tel:+19175472721">(917) 547-2721</a><span class="lab">Universal HVAC Services</span></div></div>
+  <div class="wrap small"><span>Preview built by Issachar Solutions. Want it live on your own domain? Call <a href="tel:+18568139904">(856) 813-9904</a>.</span><span>Demo concept. House drawing made for this demo. Reviews, ratings, hours and photos from Universal HVAC Services's Google listing.</span></div>
+</footer>
+<nav class="dock" aria-label="Quick actions"><a class="btn" href="tel:+19175472721"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>Call</a><a class="btn btn--line" href="#estimate">Estimate</a></nav>
 <script src="../_assets/scrollcraft.js"></script>
 <script>
-ScrollCraft.mount(document.body);
-if (new URLSearchParams(location.search).get("sent") === "1") { var ok = document.querySelector(".q__ok"); if (ok) ok.hidden = false; }
+(function () {
+  ScrollCraft.mount(document.body);
+  var H = [[420, 1320], [420, 1320], [420, 1320], [420, 1320], [420, 1320], [420, 1320], [420, 1320]];
+  var parts = new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", weekday:"short", hour:"numeric", minute:"numeric", hourCycle:"h23"}).formatToParts(new Date()), o = {};
+  parts.forEach(function (x) { o[x.type] = x.value; });
+  var d = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(o.weekday), m = (+o.hour) * 60 + (+o.minute);
+  if (H) {
+    var t = H[d], on = t === "24" || (t && m >= t[0] && m < t[1]);
+    document.getElementById("status").classList.toggle("on", !!on);
+    document.getElementById("status-t").textContent = on ? (t === "24" ? "Open now. Listed as open 24 hours" : "Open now, until " + (function(x){var h=Math.floor(x/60)%24,mm=x%60;return ((h%12)||12)+(mm?":"+String(mm).padStart(2,"0"):"")+(h<12?" AM":" PM")})(t[1])) : "Closed now. Leave a request";
+    var hk = document.querySelectorAll("#hrs [data-d]"); hk.forEach(function (s) { var a = +s.getAttribute("data-d"); s.classList.toggle("today", false); });
+  }
+  var K = [[0, [0, 0, 1200, 800]], [0.1467, [0, 0, 1200, 800]], [0.2167, [270, 390, 270, 180]], [0.3133, [270, 390, 270, 180]], [0.3833, [250, 540, 330, 220]], [0.48, [250, 540, 330, 220]], [0.55, [360, 320, 620, 413]], [0.6467, [360, 320, 620, 413]], [0.7167, [880, 410, 330, 220]], [0.8133, [880, 410, 330, 220]], [0.8833, [0, 0, 1200, 800]], [1, [0, 0, 1200, 800]]], names = ["Whole system", "Diagnosis", "Heat", "Airflow", "Cooling", "Done"], keys = ["whole", "thermo", "furnace", "ducts", "cond", "done"];
+  var act = document.getElementById("house"), svg = document.getElementById("hs"), ticks = document.querySelectorAll("#ticks span"), vtag = document.getElementById("vtag");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, raf = 0, last = -1;
+  function ramp(p, a, b) { return Math.min(1, Math.max(0, (p - a) / (b - a))); }
+  function ease(t) { return t * t * (3 - 2 * t); }
+  function cam(p) { for (var i = 0; i < K.length - 1; i++) if (p <= K[i + 1][0]) { var t = ease(ramp(p, K[i][0], K[i + 1][0])), a = K[i][1], b = K[i + 1][1]; return a.map(function (v, j) { return v + (b[j] - v) * t; }); } return K[K.length - 1][1]; }
+  function upd() {
+    raf = 0;
+    var p = parseFloat(getComputedStyle(act).getPropertyValue("--sc-p")) || 0;
+    var v = cam(reduce ? Math.round(p * 10) / 10 : p);
+    svg.setAttribute("viewBox", v.map(function (x) { return x.toFixed(1); }).join(" "));
+    var s = Math.min(keys.length - 1, Math.floor(p * keys.length));
+    if (s !== last) {
+      last = s; vtag.textContent = names[s];
+      for (var k = 0; k < ticks.length; k++) ticks[k].classList.toggle("on", k === s);
+      svg.querySelectorAll(".k").forEach(function (g) { g.classList.remove("on", "done"); });
+      keys.forEach(function (key, i) { var g = svg.querySelector(".k-" + key); if (!g) return; if (i === s) g.classList.add("on"); else if (i < s) g.classList.add("done"); });
+      svg.setAttribute("class", "hs s-" + keys[s] + keys.slice(0, s).map(function (x) { return " past-" + x; }).join("") + "heat:2|cool:4".split("|").map(function (r) { if (!r) return ""; var q = r.split(":"); return (+q[1] <= s) ? " " + q[0] : ""; }).join(""));
+    }
+  }
+  addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  addEventListener("resize", function () { if (!raf) raf = requestAnimationFrame(upd); });
+  upd();
+  var tk = document.getElementById("ticker"), traf = 0;
+  function tick() { traf = 0; var w = tk.scrollWidth / 2; tk.style.transform = "translateX(" + (-(scrollY * 0.35 % w)).toFixed(1) + "px)"; }
+  if (!reduce) addEventListener("scroll", function () { if (!traf) traf = requestAnimationFrame(tick); }, { passive: true });
+  if (new URLSearchParams(location.search).get("sent") === "1") { var ok = document.querySelector(".f .ok"); if (ok) ok.hidden = false; }
+})();
 </script>
 </body>
 </html>
