@@ -4,133 +4,217 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e8f0f9">
-<title>Park City | Heating and cooling in Bridgeport, Connecticut</title>
+<meta name="theme-color" content="#0c2a44">
+<title>Park City | Heating and cooling in Bridgeport, CT</title>
 <meta name="description" content="Website preview for Park City, heating and cooling in Bridgeport, Connecticut.">
-<link rel="preload" href="../_assets/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../_assets/fonts/redhat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../_assets/scrollcraft.css">
-<style>:root{--bg:#e8f0f9;--ink:#0f2341;--soft:#4a5d78;--accent:#0f2341;--accent-ink:#ffffff;
---sc-canvas:#e8f0f9;--sc-surface:#e8f0f9;--sc-ink:#0f2341;--sc-ink-soft:#4a5d78;--sc-accent:#0f2341;--sc-accent-ink:#ffffff;
---f-display:"Schibsted Grotesk",sans-serif;--f-text:"Schibsted Grotesk",sans-serif;--sc-font-display:"Schibsted Grotesk",sans-serif;--sc-font-text:"Schibsted Grotesk",sans-serif}:root{--star:#e9a300;--r:999px;--pv-bg:#0f2341;--pv-ink:#dfe8f4;--ft-bg:#0f2341;--ft-ink:#b8c6db;--ft-a:#fff;--dock-bg:#e8f0f9;--focus:#2b63c4}@font-face{font-family:"Schibsted Grotesk";src:url(../_assets/fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}@font-face{font-family:"Schibsted Grotesk";font-style:italic;src:url(../_assets/fonts/schibsted-italic.woff2) format("woff2");font-weight:400 900;font-display:swap}
+<style>@font-face{font-family:"Red Hat Display";src:url(../_assets/fonts/redhat.woff2) format("woff2");font-weight:300 900;font-display:swap}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:5rem}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-text);font-size:var(--sc-t-base);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2,h3,p,figure,blockquote,ul{margin:0}
-ul{padding:0;list-style:none}
+html{scroll-padding-top:5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-text);font-size:clamp(1rem,.96rem + .2vw,1.1rem);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,blockquote,ul,ol,fieldset{margin:0}
+ul,ol{padding:0;list-style:none}
+fieldset{border:0;padding:0;min-width:0}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 img{display:block;max-width:100%}
 ::selection{background:var(--accent);color:var(--accent-ink)}
-:root{caret-color:var(--accent);accent-color:var(--accent);scrollbar-color:color-mix(in oklab,var(--ink) 35%,transparent) var(--bg)}
-:focus-visible{outline:3px solid var(--focus,var(--accent));outline-offset:3px;border-radius:4px}
-.wrap{width:100%;max-width:76rem;margin:0 auto;padding:0 clamp(1.25rem,5vw,4rem)}
-.ic{width:1.15em;height:1.15em;flex:none;fill:currentColor}
+:root{caret-color:var(--accent);accent-color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus,var(--accent));outline-offset:3px;border-radius:3px}
+.wrap{width:100%;max-width:78rem;margin:0 auto;padding:0 clamp(1.25rem,5vw,4rem)}
+.ic{width:1.1em;height:1.1em;flex:none;fill:currentColor}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pv{margin:0;padding:.45rem clamp(1.25rem,5vw,4rem);font-size:.8rem;line-height:1.4;background:var(--pv-bg,var(--ink));color:var(--pv-ink,var(--bg))}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:3rem;padding:.75rem 1.35rem;border:2px solid var(--btn,var(--accent));background:var(--btn,var(--accent));color:var(--btn-ink,var(--accent-ink));font:inherit;font-weight:650;line-height:1.1;text-decoration:none;border-radius:var(--r,6px);cursor:pointer;white-space:nowrap;transition:background-color .16s,color .16s,transform .12s}
-.btn:active{transform:translateY(1px)}
-.btn--line{background:transparent;color:var(--btn-line-ink,var(--ink));border-color:currentColor}
-.btn:hover{filter:brightness(1.07)}
+.pv{margin:0;padding:.45rem clamp(1.25rem,5vw,4rem);font-size:.78rem;line-height:1.4;background:var(--pv-bg,#0c0d0f);color:var(--pv-ink,#d7d9dc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:3.1rem;padding:.8rem 1.4rem;border:2px solid var(--btn,var(--accent));background:var(--btn,var(--accent));color:var(--btn-ink,var(--accent-ink));font:inherit;font-weight:700;line-height:1.1;text-decoration:none;border-radius:var(--r,6px);cursor:pointer;white-space:nowrap;transition:transform .12s,filter .16s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.btn--ghost{background:transparent;color:var(--ghost-ink,var(--ink));border-color:currentColor}
+.stars{display:inline-flex;gap:.08rem;color:var(--star,currentColor)}.stars .ic{width:1em;height:1em}
+/* tags */
+.tg{display:grid;gap:.15rem}
+.tg li{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr 2.5rem;align-items:center;gap:1rem;padding:.55rem 0}
+.tg__l{font-weight:600}
+.tg__bar{height:10px;background:var(--tg-track,color-mix(in oklab,var(--ink) 10%,transparent));border-radius:99px;overflow:hidden}
+.tg__bar i{display:block;height:100%;background:var(--tg-fill,var(--accent));border-radius:inherit;transform-origin:left;transform:scaleX(var(--w));transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.tg:not(.sc-in) li:not(.sc-in) .tg__bar i{transform:scaleX(0)}
+.tg__n{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.tg__src{margin-top:1rem;font-size:.85rem;color:var(--soft)}
+@media(max-width:560px){.tg li{grid-template-columns:1fr 2.2rem;gap:.3rem .8rem}.tg__bar{grid-column:1/-1;grid-row:2}}
+/* hours */
+.hrs__status{display:flex;align-items:center;gap:.6rem;font-weight:700;margin-bottom:1.2rem}
+.hrs__dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--closed,#b8bcc4);flex:none}
+.hrs.is-open .hrs__dot{background:var(--open,#1fae5b);box-shadow:0 0 0 4px color-mix(in oklab,var(--open,#1fae5b) 25%,transparent)}
+.hrs__list li{display:grid;grid-template-columns:2.6rem 1fr 9.5rem;gap:1rem;align-items:center;padding:.35rem 0;font-size:.95rem}
+.hrs__list li.is-today{font-weight:700}
+.hrs__t{position:relative;height:12px;border-radius:99px;background:var(--h-track,color-mix(in oklab,var(--ink) 9%,transparent))}
+.hrs__t i{position:absolute;top:0;bottom:0;left:calc(var(--a)*100%);width:calc((var(--b) - var(--a))*100%);background:var(--h-fill,var(--accent));border-radius:99px}
+.hrs__now{display:none;position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:2px}
+.is-today .hrs__now{display:block}
+.hrs__axis{display:flex;justify-content:space-between;margin:.4rem 10.5rem 0 3.6rem;font-size:.72rem;color:var(--soft)}
+.hrs__note{margin-top:1rem;font-size:.82rem;color:var(--soft)}
+@media(max-width:560px){.hrs__list li{grid-template-columns:2.4rem 1fr;}.hrs__l{grid-column:2;font-size:.85rem;color:var(--soft);margin-top:-.2rem}.hrs__axis{margin-right:0;margin-left:3.4rem}}
+/* rail */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,26rem);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-color:var(--accent) transparent}
+.rail figure{scroll-snap-align:start;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-img,10px);background:color-mix(in oklab,var(--ink) 8%,transparent)}
+.rail img{width:100%;height:100%;object-fit:cover}
+.map{display:block;width:100%;height:100%;min-height:20rem;border:0;border-radius:var(--r-img,10px);filter:var(--map-filter,none)}
 /* form */
-.quote{padding:clamp(4rem,9vw,7.5rem) 0;background:var(--q-bg,var(--bg));color:var(--q-ink,var(--ink))}
-.quote__grid{display:grid;gap:2.5rem}
-@media(min-width:880px){.quote__grid{grid-template-columns:5fr 7fr;align-items:start}}
-.quote h2{font-family:var(--f-display);font-size:clamp(2rem,1.4rem + 2.4vw,3.4rem);line-height:1.02;letter-spacing:-.02em;font-weight:var(--h-w,700);margin-bottom:1rem}
-.quote__intro p{max-width:34ch;color:var(--q-soft,var(--soft))}
-.quote__intro p + p{margin-top:.8rem}
-.form{display:grid;gap:1rem 1.1rem}
-@media(min-width:560px){.form{grid-template-columns:1fr 1fr}.field--wide{grid-column:1/-1}}
-.field label{display:block;font-size:.92rem;font-weight:600;margin-bottom:.35rem}
-.field .opt{font-weight:400;color:var(--q-soft,var(--soft))}
-.field input,.field textarea{width:100%;font:inherit;color:var(--q-ink,var(--ink));background:var(--in-bg,transparent);border:1.5px solid var(--in-line,color-mix(in oklab,currentColor 30%,transparent));border-radius:var(--r,6px);padding:.75rem .85rem;min-height:3rem}
-.field textarea{resize:vertical;min-height:7rem}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--focus,var(--accent));box-shadow:0 0 0 3px color-mix(in oklab,var(--focus,var(--accent)) 30%,transparent)}
+.q{display:grid;gap:1.2rem}
+.q legend{font-weight:700;margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-block;padding:.55rem 1rem;border:1.5px solid var(--chip-line,color-mix(in oklab,currentColor 35%,transparent));border-radius:99px;font-weight:600;font-size:.95rem;transition:background-color .15s,color .15s,border-color .15s}
+.chip input:checked + span{background:var(--chip-on,var(--accent));color:var(--chip-on-ink,var(--accent-ink));border-color:var(--chip-on,var(--accent))}
+.chip input:focus-visible + span{outline:3px solid var(--focus,var(--accent));outline-offset:2px}
+.q__row{display:grid;gap:1rem}
+@media(min-width:560px){.q__row{grid-template-columns:1fr 1fr}}
+.f label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.35rem}
+.opt{font-weight:400;opacity:.75}
+.f input,.f textarea{width:100%;font:inherit;color:inherit;background:var(--in-bg,transparent);border:1.5px solid var(--in-line,color-mix(in oklab,currentColor 30%,transparent));border-radius:var(--r,6px);padding:.75rem .85rem;min-height:3rem}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--focus,var(--accent));box-shadow:0 0 0 3px color-mix(in oklab,var(--focus,var(--accent)) 30%,transparent)}
 .hp{position:absolute;left:-9999px}
-.form .btn{width:100%}
-.form__fine{font-size:.85rem;color:var(--q-soft,var(--soft))}
-.form__ok{grid-column:1/-1;display:flex;gap:.5rem;align-items:center;font-weight:600;padding:.8rem 1rem;border:1.5px solid currentColor;border-radius:var(--r,6px)}
-.form__ok[hidden]{display:none}
+.q__go{width:100%}
+.q__call{font-weight:600}
+.q__fine{font-size:.82rem;opacity:.75}
+.q__ok{display:flex;gap:.5rem;align-items:center;font-weight:700;padding:.8rem 1rem;border:2px solid currentColor;border-radius:var(--r,6px)}
+.q__ok[hidden]{display:none}
 /* footer + dock */
-.foot{padding:2rem 0 calc(2rem + var(--dock-h,0px));font-size:.92rem;background:var(--ft-bg,var(--bg));color:var(--ft-ink,var(--soft))}
-.foot a{color:var(--ft-a,var(--ink));font-weight:600}
-.dock{position:fixed;inset:auto 0 0 0;z-index:70;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));background:var(--dock-bg,var(--bg));box-shadow:0 -6px 20px -12px rgb(0 0 0/.35)}
+.foot{padding:2rem 0 calc(2rem + var(--dock-h,0px));font-size:.9rem;background:var(--ft-bg,#0c0d0f);color:var(--ft-ink,#b7bcc4)}
+.foot a{color:var(--ft-a,#fff);font-weight:700}
+.dock{position:fixed;inset:auto 0 0 0;z-index:80;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));background:var(--dock-bg,var(--bg));box-shadow:0 -10px 24px -16px rgb(0 0 0/.45)}
 .dock .btn{min-height:3.1rem;padding:.6rem}
 body.has-dock{--dock-h:4.6rem}
 @media(min-width:880px){.dock{display:none}body.has-dock{--dock-h:0px}}
-.src{display:block;font-size:.82rem;font-weight:400;color:var(--soft);letter-spacing:0}
-.stars{display:inline-flex;gap:.1rem;color:var(--star,currentColor)}
-.stars .ic{width:1em;height:1em}
-
-.qh{padding:clamp(2.5rem,6vw,5rem) 0 clamp(3rem,7vw,6rem)}
-.qh__who{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;align-items:center;padding-bottom:1.4rem;border-bottom:2px solid var(--ink)}
-.qh h1{font-size:clamp(1.3rem,1.1rem + .9vw,1.9rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.qh__meta{color:var(--soft);font-size:.98rem;margin-top:.25rem}
-.qh__big{margin-top:clamp(2.2rem,5vw,4rem)}
-.qh__big blockquote{font-weight:600;font-size:clamp(1.7rem,1.05rem + 2.4vw,3.3rem);line-height:1.1;letter-spacing:-.025em;text-wrap:pretty;max-width:26ch}
-.qh__big blockquote::before{content:"“";display:block;font-size:2.2em;line-height:.6;color:var(--star);font-weight:800;margin-bottom:.15em}
-.qh__big figcaption{margin-top:1.4rem;display:flex;gap:.6rem;align-items:center;font-weight:600}
-.qh__cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.4rem}
-.more{--p:var(--sc-p,1);background:var(--ink);color:#eef3fa}
-.more .sc-stage{min-height:100svh;display:flex;align-items:center;padding:4rem 0}
-.more__grid{position:relative;min-height:22rem}
-.more figure{position:absolute;inset:0 0 auto;opacity:clamp(0,min(1 - (var(--a) - var(--p)) * 14,(var(--b) - var(--p)) * 14),1);transform:translate3d(0,calc(clamp(0,(var(--a) - var(--p)) * 14,1) * 24px),0)}
-.more blockquote{max-width:30ch}
-.more blockquote{font-weight:600;font-size:clamp(1.5rem,1rem + 2.2vw,3rem);line-height:1.14;letter-spacing:-.02em}
-.more figcaption{margin-top:1.2rem;display:flex;gap:.6rem;align-items:center;color:#b8c6db;font-weight:600}
-.more__bar{height:3px;background:rgb(255 255 255/.18);margin-top:2rem;max-width:18rem}
-.more__bar i{display:block;height:100%;background:var(--star);transform-origin:left;transform:scaleX(var(--p))}
-.more__h{font-size:1rem;font-weight:700;margin-bottom:2rem;color:#b8c6db}
-.svc{padding:clamp(4rem,9vw,7rem) 0}
-.svc h2{font-size:clamp(1.8rem,1.2rem + 2vw,3rem);font-weight:800;letter-spacing:-.025em;margin-bottom:1.5rem}
-.svc ul{display:flex;flex-wrap:wrap;gap:.7rem}
-.svc li{padding:.65rem 1.1rem;border:2px solid var(--ink);border-radius:999px;font-weight:650}
-.svc p{margin-top:1.2rem;color:var(--soft)}
-.quote{--q-bg:#ffffff;--q-ink:var(--ink)}
-.quote .btn{--btn:var(--ink);--btn-ink:#fff}
-.stars{--star:#e9a300}
-.qh .stars,.more .stars{color:var(--star)}
-@media(max-width:879px){.more__grid{min-height:26rem}}
-@media(prefers-reduced-motion:reduce){.more__bar i{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}.tg__bar i{transition:none}}
+:root{--bg:#f4f8fb;--ink:#0c2a44;--soft:#4b6176;--accent:#ff5a1f;--accent-ink:#ffffff;--sc-canvas:#f4f8fb;--sc-surface:#f4f8fb;--sc-ink:#0c2a44;--sc-ink-soft:#4b6176;--sc-accent:#ff5a1f;--sc-accent-ink:#ffffff}
+:root{--f-display:"Red Hat Display",sans-serif;--f-text:"Red Hat Display",sans-serif;--r:12px;--star:#ff5a1f;--line:#d5e1ea;--ice:#dff0fb;--pv-bg:#0c2a44;--ft-bg:#0c2a44}
+.thaw{--p:var(--sc-p,1);position:relative;background:#0c2a44;color:#fff}
+.thaw .sc-stage{height:100svh;overflow:hidden;display:flex;align-items:center}
+.thaw__glow{position:absolute;inset:0;background:radial-gradient(70rem 50rem at 75% 110%,rgb(255 90 31/calc(.15 + var(--p) * .55)),transparent 60%),radial-gradient(40rem 30rem at 85% 95%,rgb(255 170 60/calc(var(--p) * .45)),transparent 60%)}
+.thaw__frost{position:absolute;inset:-2%;pointer-events:none;opacity:calc(1 - clamp(0,var(--p) * 1.4,1));backdrop-filter:blur(calc((1 - var(--p)) * 14px));-webkit-backdrop-filter:blur(calc((1 - var(--p)) * 14px));
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.03' numOctaves='5' seed='4'/><feColorMatrix values='0 0 0 0 0.92  0 0 0 0 0.97  0 0 0 0 1  0 0 0 1.6 -0.55'/></filter><rect width='600' height='600' filter='url(%23f)'/></svg>"),linear-gradient(rgb(225 240 252/.3),rgb(225 240 252/.3));background-size:100% 100%;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 28% 52%,transparent 30%,#000 78%);mask-image:radial-gradient(ellipse 60% 70% at 28% 52%,transparent 30%,#000 78%)}
+.thaw .wrap{position:relative;z-index:2}
+.thaw h1{font-weight:900;font-size:clamp(3rem,1.2rem + 7.4vw,8.6rem);line-height:.86;letter-spacing:-.045em;max-width:12ch}
+.thaw__sub{margin-top:1.4rem;font-size:clamp(1.1rem,1rem + .5vw,1.4rem);max-width:32ch;color:#cfe3f3}
+.thaw__cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.thaw .btn--ghost{--ghost-ink:#fff}
+.thaw__hint{position:absolute;bottom:calc(1.4rem + var(--dock-h,0px));left:0;right:0;text-align:center;font-weight:700;color:#cfe3f3;opacity:calc(1 - var(--p) * 3);z-index:2}
+.thaw__name{display:inline-block;margin-bottom:1.2rem;font-weight:800;padding:.4rem .8rem;border:2px solid currentColor;border-radius:99px}
+@media(prefers-reduced-motion:reduce){.thaw__frost{display:none}}
+section.blk{padding:clamp(4.5rem,9vw,8rem) 0}
+.blk h2{font-weight:900;font-size:clamp(2.1rem,1.3rem + 3vw,4.2rem);line-height:.95;letter-spacing:-.04em;max-width:16ch;margin-bottom:2rem}
+.split{display:grid;gap:3rem}
+@media(min-width:960px){.split{grid-template-columns:1fr 1fr;gap:5rem}}
+.lifesaver{background:#fff}
+.lifesaver blockquote{font-weight:800;font-size:clamp(1.8rem,1.1rem + 3vw,3.8rem);line-height:1.06;letter-spacing:-.03em;max-width:22ch}
+.lifesaver figcaption{margin-top:1.2rem;display:flex;gap:.5rem;align-items:center;font-weight:600;color:var(--soft)}
+.voices{display:grid;gap:2rem;margin-top:3.5rem}
+@media(min-width:860px){.voices{grid-template-columns:repeat(3,1fr)}}
+.voices figure{padding:1.4rem;border-radius:16px;background:var(--ice)}
+.voices blockquote{font-size:1.08rem;line-height:1.5;font-weight:500}
+.voices figcaption{margin-top:.7rem;display:flex;gap:.5rem;align-items:center;font-size:.85rem;color:var(--soft)}
+.svc li{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.svc li:first-child{border-top:2px solid var(--ink)}
+.svc b{font-size:1.3rem;letter-spacing:-.02em}
+.svc span{color:var(--soft);text-align:right}
+.rate{display:flex;gap:1.2rem;align-items:baseline;margin:2.5rem 0 1.5rem}
+.rate b{font-size:3.6rem;line-height:.9;letter-spacing:-.04em}
+.rate span{color:var(--soft)}
+.src{font-size:.85rem;color:var(--soft);display:block;margin:-1rem 0 1.5rem}
+.warm{background:#0c2a44;color:#fff;--soft:#a9c2d6;--h-fill:#ff5a1f;--h-track:rgb(255 255 255/.12)}
+.warm .hrs__now{background:#fff}
+.quote{background:#ff5a1f;color:#fff;--accent:#0c2a44;--accent-ink:#fff;--focus:#0c2a44;--chip-on:#0c2a44;--in-bg:rgb(255 255 255/.12);--in-line:rgb(255 255 255/.55)}
+.quote .lead{font-size:1.2rem;color:#fff1ea;max-width:30ch}
 </style>
 </head>
 <body class="has-dock">
 <p class="pv">Website preview made for Park City</p>
 <main>
-<section class="qh"><div class="wrap">
-  <div class="qh__who"><div><h1>Park City</h1><p class="qh__meta">Heating and cooling in Bridgeport, Connecticut. Rated 4.3 on Google from 38 reviews.</p></div><a class="btn" href="tel:+12033739683"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>(203) 373-9683</a></div>
-  <figure class="qh__big"><blockquote>Hector was amazing, a true knowledgeable professional! He came in and right away identified the problem and was able to assess how long it would take and fixed…</blockquote><figcaption><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span>A customer, on Google</figcaption></figure>
-  <div class="qh__cta"><a class="btn" href="#quote">Get a quote</a></div>
+<section class="thaw" data-sc-act="pin" data-sc-span="1.4"><div class="sc-stage">
+  <div class="thaw__glow"></div><div class="thaw__frost" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="thaw__name">Park City, Bridgeport</span>
+    <h1>No heat? Hector's on the way.</h1>
+    <p class="thaw__sub">Heating and cooling repair in Bridgeport, Connecticut. Listed on Google as open 24 hours.</p>
+    <div class="thaw__cta"><a class="btn" href="tel:+12033739683"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>Call (203) 373-9683</a><a class="btn btn--ghost" href="#quote">Request a quote</a></div>
+  </div>
+  <p class="thaw__hint" aria-hidden="true">Scroll to warm up</p>
 </div></section>
-<section class="more" data-sc-act="pin" data-sc-span="2.30"><div class="sc-stage"><div class="wrap">
-  <h2 class="more__h">More from Google reviews</h2><div class="more__grid"><figure style="--a:-1.000;--b:0.500"><blockquote>“Hector was a literal lifesaver. Extremely personable and knowledgeable. He was able to troubleshoot and diagnose our furnace problems right away.”</blockquote><figcaption><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span>Google review</figcaption></figure><figure style="--a:0.500;--b:2.000"><blockquote>“Hector was amazing omg I can’t Thank him enough. My family was using heaters for a month long.”</blockquote><figcaption><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span>Google review</figcaption></figure></div><div class="more__bar" aria-hidden="true"><i></i></div>
-</div></div></section>
-<section class="svc" id="services"><div class="wrap"><h2>What they handle</h2><ul><li>Furnace repair and replacement</li><li>Heating and cooling service</li><li>Air conditioning installation</li><li>AC repair</li><li>Air duct cleaning</li><li>Furnace repair</li></ul><p>From their Google business profile and customer reviews. Customers mention fast, after-hours and weekend help.</p></div></section>
-<section class="quote" id="quote"><div class="wrap quote__grid">
-  <div class="quote__intro"><h2>Get a quote</h2><p>Tell Park City what you need and where. You will hear back by phone or email.</p><p>Prefer to talk? <a href="tel:+12033739683">Call (203) 373-9683</a>.</p></div>
-  <form class="form" action="https://formsubmit.co/isaacduahacheampong@gmail.com" method="POST">
-    <p class="form__ok" role="status" hidden><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176.49,95.51a12,12,0,0,1,0,17l-56,56a12,12,0,0,1-17,0l-24-24a12,12,0,1,1,17-17L112,143l47.51-47.52A12,12,0,0,1,176.49,95.51ZM236,128A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z"/></svg>Request sent. Thanks.</p>
-    <input type="hidden" name="_subject" value="Quote request from preview site: Park City">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="https://ikeduah.github.io/demos/park-city/?sent=1#quote">
-    <input type="hidden" name="business" value="Park City">
-    <input type="hidden" name="google_place_id" value="ChIJ5bn3I7UN6IkR6UCluFH6DZc">
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
-    <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-    <div class="field"><label for="f-email">Email <span class="opt">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
-    <div class="field"><label for="f-town">Town</label><input id="f-town" name="town" autocomplete="address-level2"></div>
-    <div class="field field--wide"><label for="f-msg">What do you need?</label><textarea id="f-msg" name="message" rows="4" required></textarea></div>
-    <button class="btn field--wide" type="submit">Send request</button>
-    <p class="form__fine field--wide">This is a preview site. Requests go to Issachar Solutions, who passes them on.</p>
-  </form>
+
+<section class="blk lifesaver" id="reviews"><div class="wrap">
+  <figure><blockquote>“Hector was a literal lifesaver. … Had us up and running in no time right before an upcoming blizzard.”</blockquote><figcaption><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span>Google review</figcaption></figure>
+  <div class="voices"><figure class=""><blockquote>“He came 20 min after I called him he fix my heat with less than an hour.”</blockquote><figcaption><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span>Google review, 2019</span></figcaption></figure><figure class=""><blockquote>“He made it his duty by getting the heat back on no matter the time. Especially with my newborn and other kids in the house.”</blockquote><figcaption><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span>Google review, 2018</span></figcaption></figure><figure class=""><blockquote>“Hector is amazing he came very late at night to fix my heat.”</blockquote><figcaption><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span>Google review, 2018</span></figcaption></figure><figure class=""><blockquote>“Hector installed my boiler unit. Not only was he punctual but he was quick, efficient and knowledgeable.”</blockquote><figcaption><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span>Google review, 2022</span></figcaption></figure><figure class=""><blockquote>“He stands behind his work and is fair with his clients.”</blockquote><figcaption><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span>Google review, 2019</span></figcaption></figure></div>
+</div></section>
+
+<section class="blk" id="services"><div class="wrap split">
+  <div><h2>Heat, cooling, and the boiler in the basement</h2><ul class="svc"><li><b>Furnace repair</b><span>No heat, short cycling, won&#x27;t start.</span></li><li><b>Boilers</b><span>Installs and repairs.</span></li><li><b>Central AC</b><span>Getting cooling back up and running.</span></li><li><b>Yearly maintenance</b><span>Heater and oil tank checkups.</span></li><li><b>Ducts and sheet metal</b><span>Listed on their Google profile.</span></li></ul></div>
+  <div><div class="rate"><b>4.3</b><span>on Google from 38 reviews</span></div><ul class="tg" data-sc-in data-sc-stagger="70"><li style="--w:1.000"><span class="tg__l">Furnace repair</span><span class="tg__bar" aria-hidden="true"><i></i></span><span class="tg__n">4<span class="sr"> reviews</span></span></li><li style="--w:1.000"><span class="tg__l">Punctuality</span><span class="tg__bar" aria-hidden="true"><i></i></span><span class="tg__n">4<span class="sr"> reviews</span></span></li><li style="--w:0.750"><span class="tg__l">Boiler installation</span><span class="tg__bar" aria-hidden="true"><i></i></span><span class="tg__n">3<span class="sr"> reviews</span></span></li><li style="--w:0.750"><span class="tg__l">Problem diagnosis</span><span class="tg__bar" aria-hidden="true"><i></i></span><span class="tg__n">3<span class="sr"> reviews</span></span></li><li style="--w:0.750"><span class="tg__l">Quick response</span><span class="tg__bar" aria-hidden="true"><i></i></span><span class="tg__n">3<span class="sr"> reviews</span></span></li><li style="--w:0.750"><span class="tg__l">Polite staff</span><span class="tg__bar" aria-hidden="true"><i></i></span><span class="tg__n">3<span class="sr"> reviews</span></span></li></ul><p class="tg__src">Topics Google pulls out of 38 reviews, with how many reviews mention each.</p></div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <h2>From their Google page</h2><span class="src">Photos posted by Park City on Google.</span>
+  <div class="rail" tabindex="0" aria-label="Photos from Park City's Google profile"><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T-pllXSJtpDzSw1OIGJQ1L_2265aG864pk0FS38Mo-hXL30H8GLc3dNbM8UB4uZhS__r5ptvo2-Wthp66lYDeOdGDHKY_GsUkSgr8wfZECG3mM2WgMkGWz7tZD-s9-ebqgSWQ=w1200-h900-k-no" alt="Photo posted by Park City on Google" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></figure><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QNKReNIYZv2dUtfc8cNfONLa12QCVnAB3yShf0ZGcerGJ9VykxLq_Bjn5kak4hLja9kVRcn5EaJgb1Y77Pd0vWDh5apg_Evz-A7OErxxWGRO9AuraDVjj2u7HZp8oG7f5IW_mC4w=w1200-h900-k-no" alt="Photo posted by Park City on Google" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></figure><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TVJPt0VW4mzfoAi_F6gCRJ_k2lNQ24bsO3Sdv1KVcogcBog3qie0whNHLJXvSSMfDr5z97Jt_oRCx9rWVs09WiXIWhpTn9mDGjubbdUrEmdRtmk6tIMg2FW0FDTIoryCshvmKSdQ=w1200-h900-k-no" alt="Photo posted by Park City on Google" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></figure><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q7UAVkIgLRgBN_ozUF55t1Nqddxg3oFrsCBIU5veOWmT_qSpLfQKehC-OH-Ivb_VJNDy9mhZ9xxIQVrey0Xa4O6aOM-cRviSFLhCTeWPJ9j4OuxvZx6RiQ2RpNC_YC6hRRMet85Q=w1200-h900-k-no" alt="Photo posted by Park City on Google" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></figure><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TcuroZXBhDmmk0uMEtRdb0hmXo6jH48gib06gKCvppsNDorSdaQxnuc_Z3rgwJNIlbx3B9peYV51Bj5bsc6O6Tt90hjZmMWQkHf_v5FqDOr9AcqeoVNs9XnmpzS90joocyuFQN=w1200-h900-k-no" alt="Photo posted by Park City on Google" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></figure><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QOwDj1aj_Q_zgyIsyiD5t8ZPjENeJYQ0iQF0vSh9so_8Oy7_7R53v1Q1iZhCz2Af5dsssTUyRzfKzuUwEVAIs_PCJvR-D4I4IcEq7g2zfe0mucdrjssc1pCNxBG_E267mtF8OS=w1200-h900-k-no" alt="Photo posted by Park City on Google" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></figure></div>
+<script>setTimeout(function(){document.querySelectorAll(".rail").forEach(function(r){if(!r.querySelector("figure")){var s=r.closest("section");if(s)s.remove();}})},6000)</script>
+</div></section>
+
+<section class="blk warm" id="hours"><div class="wrap split">
+  <div><h2>Cold at 2 AM?</h2><div class="hrs">
+  <p class="hrs__status" aria-live="polite"><span class="hrs__dot"></span><span class="hrs__msg">Hours as listed on Google.</span></p>
+  <ul class="hrs__list"><li data-day="0"><span class="hrs__d">Mon</span><span class="hrs__t" aria-hidden="true"><i style="--a:0;--b:1"></i><b class="hrs__now"></b></span><span class="hrs__l">Open 24 hours</span></li><li data-day="1"><span class="hrs__d">Tue</span><span class="hrs__t" aria-hidden="true"><i style="--a:0;--b:1"></i><b class="hrs__now"></b></span><span class="hrs__l">Open 24 hours</span></li><li data-day="2"><span class="hrs__d">Wed</span><span class="hrs__t" aria-hidden="true"><i style="--a:0;--b:1"></i><b class="hrs__now"></b></span><span class="hrs__l">Open 24 hours</span></li><li data-day="3"><span class="hrs__d">Thu</span><span class="hrs__t" aria-hidden="true"><i style="--a:0;--b:1"></i><b class="hrs__now"></b></span><span class="hrs__l">Open 24 hours</span></li><li data-day="4"><span class="hrs__d">Fri</span><span class="hrs__t" aria-hidden="true"><i style="--a:0;--b:1"></i><b class="hrs__now"></b></span><span class="hrs__l">Open 24 hours</span></li><li data-day="5"><span class="hrs__d">Sat</span><span class="hrs__t" aria-hidden="true"><i style="--a:0;--b:1"></i><b class="hrs__now"></b></span><span class="hrs__l">Open 24 hours</span></li><li data-day="6"><span class="hrs__d">Sun</span><span class="hrs__t" aria-hidden="true"><i style="--a:0;--b:1"></i><b class="hrs__now"></b></span><span class="hrs__l">Open 24 hours</span></li></ul>
+  <div class="hrs__axis" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+  <p class="hrs__note">Hours as listed on Google. Times are Eastern.</p>
+</div>
+<script>
+(function(){
+  var H=["24", "24", "24", "24", "24", "24", "24"];
+  function ny(){var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+    var o={};p.forEach(function(x){o[x.type]=x.value});var wd=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(o.weekday);return {d:wd,m:(+o.hour)*60+(+o.minute)};}
+  function f(m){var h=Math.floor(m/60)%24,mm=m%60,ap=h<12?"AM":"PM",hh=h%12||12;return hh+(mm?":"+String(mm).padStart(2,"0"):"")+" "+ap}
+  var n=ny(),t=H[n.d],open=false,msg="";
+  if(t==="24"){open=true;msg="Open now. Listed as open 24 hours."}
+  else if(t&&n.m>=t[0]&&n.m<t[1]){open=true;msg="Open now. Closes at "+f(t[1])+"."}
+  else{for(var k=0;k<8;k++){var dd=(n.d+k)%7,x=H[dd];if(!x)continue;if(x==="24"){msg="Closed now. Opens "+(k?["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][dd]:"today")+".";break}
+    if(k===0&&n.m<x[0]){msg="Closed now. Opens at "+f(x[0])+" today.";break}if(k>0){msg="Closed now. Opens "+["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][dd]+" at "+f(x[0])+".";break}}}
+  var root=document.currentScript.previousElementSibling;
+  root.querySelector(".hrs__msg").textContent=msg;root.classList.toggle("is-open",open);
+  var li=root.querySelector('li[data-day="'+n.d+'"]');if(li){li.classList.add("is-today");li.querySelector(".hrs__now").style.left=(n.m/1440*100)+"%";}
+})();
+</script></div>
+  <iframe class="map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Park+City%2C+1225+Connecticut+Ave%2C+Bridgeport%2C+CT&z=12&output=embed"></iframe>
+</div></section>
+
+<section class="blk quote" id="quote"><div class="wrap split">
+  <div><h2>Tell Hector what's going on</h2><p class="lead">The equipment, the problem, and how soon. Leave a number for a call back.</p></div>
+  <form class="q" action="https://formsubmit.co/isaacduahacheampong@gmail.com" method="POST">
+  <p class="q__ok" role="status" hidden><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176.49,95.51a12,12,0,0,1,0,17l-56,56a12,12,0,0,1-17,0l-24-24a12,12,0,1,1,17-17L112,143l47.51-47.52A12,12,0,0,1,176.49,95.51ZM236,128A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z"/></svg>Request sent. Hector will get back to you.</p>
+  <input type="hidden" name="_subject" value="Quote request from preview site: Park City">
+  <input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="https://ikeduah.github.io/demos/park-city/?sent=1#quote">
+  <input type="hidden" name="business" value="Park City"><input type="hidden" name="google_place_id" value="ChIJ5bn3I7UN6IkR6UCluFH6DZc">
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <fieldset><legend>What do you need?</legend><div class="chips"><label class="chip"><input type="radio" name="service" value="No heat" required><span>No heat</span></label><label class="chip"><input type="radio" name="service" value="Boiler"><span>Boiler</span></label><label class="chip"><input type="radio" name="service" value="Furnace"><span>Furnace</span></label><label class="chip"><input type="radio" name="service" value="No cooling"><span>No cooling</span></label><label class="chip"><input type="radio" name="service" value="Maintenance"><span>Maintenance</span></label><label class="chip"><input type="radio" name="service" value="Something else"><span>Something else</span></label></div></fieldset>
+  <fieldset><legend>How soon?</legend><div class="chips"><label class="chip"><input type="radio" name="when" value="Emergency"><span>Emergency</span></label><label class="chip"><input type="radio" name="when" value="This week" checked><span>This week</span></label><label class="chip"><input type="radio" name="when" value="Planning ahead"><span>Planning ahead</span></label></div></fieldset>
+  <div class="q__row">
+    <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+    <div class="f"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+  </div>
+  <div class="q__row">
+    <div class="f"><label for="f-town">Town</label><input id="f-town" name="town" autocomplete="address-level2"></div>
+    <div class="f"><label for="f-email">Email <span class="opt">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+  </div>
+  <div class="f"><label for="f-msg">Tell Hector a little more <span class="opt">(optional)</span></label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+  <button class="btn q__go" type="submit">Send request</button>
+  <p class="q__call">Prefer to talk? <a href="tel:+12033739683">Call (203) 373-9683</a></p>
+  <p class="q__fine">This is a preview site. Requests go to Issachar Solutions, who passes them on.</p>
+</form>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><p>Preview built by Issachar Solutions. Want it live on your own domain? Call <a href="tel:+18568139904">(856) 813-9904</a>.</p></div></footer>
-<nav class="dock" aria-label="Quick actions"><a class="btn" href="tel:+12033739683"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>Call</a><a class="btn btn--line" href="#quote">Get a quote</a></nav>
+<nav class="dock" aria-label="Quick actions"><a class="btn" href="tel:+12033739683"><svg class="ic" aria-hidden="true" focusable="false" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>Call</a><a class="btn btn--ghost" href="#quote">Get a quote</a></nav>
 <script src="../_assets/scrollcraft.js"></script>
 <script>
 ScrollCraft.mount(document.body);
-if (new URLSearchParams(location.search).get("sent") === "1") { var ok = document.querySelector(".form__ok"); if (ok) ok.hidden = false; }
+if (new URLSearchParams(location.search).get("sent") === "1") { var ok = document.querySelector(".q__ok"); if (ok) ok.hidden = false; }
 </script>
 </body>
 </html>
