@@ -2,161 +2,226 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://wsrv.nl" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>West High Service Station · Stamford (concept preview)</title>
+<link rel="preload" href="../_assets/fonts/archivo-std.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../_assets/scrollcraft.css">
 <style>
-@font-face{font-family:"Big Shoulders Display";src:url(../_assets/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:"Big Shoulders Display";src:url(../_assets/fonts/big-shoulders-display-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Onest";src:url(../_assets/fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Archivo";src:url(../_assets/fonts/archivo-std.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{
-  --cobalt:#143c8c; --cobalt-2:#0f2f70; --bone:#f4f1e8; --red:#d42a2a; --ink:#0d1526; --steel:#c9d1df;
-  --sc-canvas:var(--cobalt); --sc-surface:var(--cobalt-2); --sc-ink:var(--bone); --sc-ink-soft:#c7d2ec;
+  --cobalt:#1437a3; --cobalt-2:#0e2876; --cobalt-3:#0a1d57; --red:#dd2a2f; --red-2:#b91f24;
+  --paper:#f5f6f9; --line:#dde1ea; --ink:#0b1430; --soft:#4f5873;
+  --sc-canvas:var(--paper); --sc-surface:#fff; --sc-ink:var(--ink); --sc-ink-soft:var(--soft);
   --sc-accent:var(--red); --sc-accent-ink:#fff;
-  --sc-font-display:"Big Shoulders Display",system-ui,sans-serif; --sc-font-text:"Onest",system-ui,sans-serif;
-  --sc-shadow-color:222 70% 6%;
+  --sc-font-display:"Archivo",system-ui,sans-serif; --sc-font-text:"Archivo",system-ui,sans-serif;
+  --sc-shadow-color:226 70% 16%;
 }
-.concept{background:var(--ink);color:var(--steel);font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
-.wrap{max-width:84rem;margin:0 auto;padding:0 var(--sc-gutter)}
+body{font-family:"Archivo",system-ui,sans-serif;font-stretch:100%}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.cond{font-stretch:68%;font-weight:800;text-transform:uppercase;letter-spacing:-.005em}
+.concept{background:var(--cobalt-3);color:#c7d2f2;font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+.concept a{color:inherit;margin-left:.5em}
+.wrap{max-width:86rem;margin:0 auto;padding:0 var(--sc-gutter)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.2rem;padding:0 1.5rem;border-radius:6px;background:var(--red);color:#fff;font-weight:700;font-size:1.02rem;text-decoration:none;white-space:nowrap;transition:background .2s,transform .15s var(--sc-ease-out)}
+.btn:hover{background:var(--red-2)}.btn:active{transform:translateY(1px)}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255 / .5)}.btn.line:hover{box-shadow:inset 0 0 0 2px #fff}
 
-/* enamel sign */
-.signwrap{padding:clamp(1rem,3vw,2.5rem) var(--sc-gutter) clamp(2.5rem,5vw,4rem);max-width:90rem;margin:0 auto}
-.enamel{background:var(--bone);color:var(--cobalt);border-radius:clamp(18px,3vw,40px);padding:clamp(.6rem,1.2vw,1rem);box-shadow:0 30px 70px -30px rgb(0 0 0 / .7)}
-.enamel-in{background:var(--cobalt);color:var(--bone);border-radius:clamp(12px,2.2vw,30px);padding:clamp(1.6rem,4.5vw,4rem) clamp(1.2rem,4vw,4rem) 0;overflow:hidden;text-align:center}
-.enamel .since{font:700 clamp(1.1rem,2.2vw,1.8rem)/1 var(--sc-font-display);letter-spacing:.35em;text-transform:uppercase;margin:0;padding-left:.35em}
-.enamel h1{font:800 clamp(5rem,19vw,16rem)/.8 var(--sc-font-display);text-transform:uppercase;letter-spacing:-.01em;margin:.2em 0 .08em}
-.band{background:var(--red);margin:0 calc(clamp(1.2rem,4vw,4rem) * -1);padding:clamp(.8rem,1.8vw,1.4rem) 1rem;font:800 clamp(1.7rem,4.4vw,3.8rem)/1 var(--sc-font-display);letter-spacing:.14em;text-transform:uppercase;color:#fff}
-.under{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.6rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.3rem;padding:0 1.6rem;border-radius:999px;background:var(--red);color:#fff;font:700 1.05rem/1 var(--sc-font-text);text-decoration:none;white-space:nowrap;transition:background .2s,transform .16s var(--sc-ease-out)}
-.btn:hover{background:#b81f1f}.btn:active{transform:translateY(1px)}
-.btn.bone{background:var(--bone);color:var(--cobalt)}.btn.bone:hover{background:#fff}
+/* hero: the station's blue, the name set big, three shop photos floating at different depths */
+.hero{background:var(--cobalt);color:#fff;overflow:clip;position:relative}
+.hero .nav{display:flex;justify-content:space-between;align-items:center;padding-block:1.4rem}
+.hero .nav b{font-stretch:75%;font-weight:800;font-size:1.25rem;text-transform:uppercase;letter-spacing:.02em}
+.hero .nav a{color:#fff;font-weight:700;text-decoration:none}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,4vw,4rem);align-items:center;padding-block:clamp(2rem,6vw,5rem) clamp(4rem,9vw,8rem)}
+.since{display:inline-block;font-weight:700;font-size:.95rem;color:var(--cobalt-2);background:#fff;padding:.4rem .75rem;border-radius:4px;margin-bottom:1.4rem}
+.hero h1{font-size:clamp(4rem,10.5vw,10rem);line-height:.84;margin:0}
+.hero h1 span{display:block;color:#b9c8f5}
+.hero p{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.55;color:#d6def7;max-width:40ch;margin:1.8rem 0 0}
+.hero .acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.collage{position:relative;height:clamp(26rem,46vw,40rem)}
+.collage figure{position:absolute;margin:0;overflow:hidden;border-radius:10px;background:var(--cobalt-2);box-shadow:0 34px 60px -30px rgb(5 12 40 / .8)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .a{left:0;top:4%;width:58%;aspect-ratio:4/5}
+.collage .b{right:0;top:0;width:44%;aspect-ratio:1}
+.collage .c{right:6%;bottom:0;width:52%;aspect-ratio:4/3}
 
-/* snow photo */
-.snow{position:relative;margin:0;overflow:hidden;height:clamp(20rem,72svh,44rem)}
-.snow img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;background:var(--cobalt-2)}
-.snow figcaption{position:absolute;left:var(--sc-gutter);bottom:clamp(1.2rem,4vw,3rem);max-width:min(34rem,80vw)}
-.snow figcaption b{display:block;font:800 clamp(2.6rem,6vw,5rem)/.9 var(--sc-font-display);text-transform:uppercase;color:#fff;text-shadow:0 2px 30px rgb(0 0 0 / .5)}
-.snow figcaption span{display:inline-block;margin-top:.7rem;background:rgb(13 21 38 / .78);padding:.5rem .8rem;border-radius:6px}
+/* a century */
+.century{padding-block:clamp(5rem,11vw,10rem)}
+.century .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:end}
+.century .big{font-size:clamp(7rem,22vw,20rem);line-height:.78;color:var(--cobalt);font-variant-numeric:tabular-nums}
+.century h2{font-size:clamp(2rem,3.6vw,3.2rem);line-height:.95;margin:0 0 1rem;color:var(--ink)}
+.century p{font-size:1.15rem;line-height:1.6;color:var(--soft);margin:0;max-width:42ch}
+.century small{display:block;margin-top:1rem;color:var(--soft);font-size:.85rem}
 
-/* years */
-.years{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;padding-block:var(--sc-section)}
-.years .big{font:800 clamp(7rem,22vw,17rem)/.78 var(--sc-font-display);color:var(--bone);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.years p{font-size:clamp(1.2rem,2vw,1.6rem);max-width:30ch;margin:0;line-height:1.35}
-.years p small{display:block;font-size:1rem;color:var(--sc-ink-soft);margin-top:.8rem}
+/* services: their project photos */
+.work{padding-bottom:clamp(5rem,10vw,9rem)}
+.work .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:end;margin-bottom:2.4rem}
+.work h2{font-size:clamp(3rem,7vw,6.4rem);line-height:.86;margin:0;color:var(--cobalt-2)}
+.work .head p{color:var(--soft);font-size:1.1rem;line-height:1.6;margin:0;max-width:44ch}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(11rem,18vw,16rem);gap:.8rem}
+.bento figure{margin:0;position:relative;overflow:hidden;border-radius:10px;background:var(--line)}
+.bento figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.bento figure:nth-child(4),.bento figure:nth-child(6){grid-column:span 2}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--sc-ease-out)}
+.bento figure:hover img{transform:scale(1.04)}
+.bento figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1rem .9rem;background:linear-gradient(transparent,rgb(8 18 52 / .82));color:#fff;font-weight:800;font-stretch:75%;font-size:1.35rem;text-transform:uppercase;letter-spacing:.01em}
 
-/* emissions price board */
-.board-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-bottom:var(--sc-section)}
-.board{background:#fff;color:var(--ink);border:10px solid var(--red);border-radius:12px;padding:clamp(1.4rem,3vw,2.4rem)}
-.board h2{font:800 clamp(1.8rem,3.4vw,2.6rem)/1 var(--sc-font-display);text-transform:uppercase;letter-spacing:.06em;margin:0;color:var(--cobalt)}
-.board .price{font:800 clamp(7rem,16vw,12rem)/.8 var(--sc-font-display);margin:1rem 0 .4rem;letter-spacing:-.02em}
-.board .terms{display:flex;flex-wrap:wrap;gap:.5rem}
-.board .terms span{background:var(--cobalt);color:#fff;font:700 1.1rem/1 var(--sc-font-display);text-transform:uppercase;letter-spacing:.08em;padding:.55rem .75rem;border-radius:4px}
-.board table{width:100%;border-collapse:collapse;margin-top:1.4rem;font-variant-numeric:tabular-nums}
-.board th{text-align:left;font-weight:500;padding:.55rem 0;border-top:2px solid #e3e6ee}
-.board td{text-align:right;font-weight:700;padding:.55rem 0;border-top:2px solid #e3e6ee}
-.board-row figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--cobalt-2)}
-.board-row img{width:100%;height:100%;object-fit:cover}
+/* emissions: the red board */
+.emissions{background:var(--red);color:#fff;padding-block:clamp(4.5rem,10vw,8.5rem);overflow:clip}
+.emissions .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.emissions h2{font-size:clamp(2.2rem,4vw,3.4rem);line-height:.95;margin:0}
+.price{font-size:clamp(8rem,20vw,17rem);line-height:.8;margin:1.2rem 0 1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.chips span{background:#fff;color:var(--red-2);font-weight:700;padding:.45rem .8rem;border-radius:4px}
+.board{width:100%;max-width:30rem;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.board th,.board td{padding:.8rem 0;border-bottom:1px solid rgb(255 255 255 / .35);font-size:1.08rem}
+.board th{text-align:left;font-weight:500}.board td{text-align:right;font-weight:800}
+.emissions figure{margin:0;border-radius:10px;overflow:hidden;aspect-ratio:4/5;background:var(--red-2)}
+.emissions figure img{width:100%;height:100%;object-fit:cover}
 
-/* shop work */
-.shop{background:var(--bone);color:var(--ink);padding-block:var(--sc-section)}
-.shop h2{font:800 clamp(3rem,7vw,6rem)/.86 var(--sc-font-display);text-transform:uppercase;margin:0 0 2.4rem;color:var(--cobalt)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.grid figure{margin:0}
-.grid .ph{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--steel)}
-.grid img{width:100%;height:100%;object-fit:cover}
-.grid figcaption{font:800 1.5rem/1 var(--sc-font-display);text-transform:uppercase;margin-top:.7rem;color:var(--cobalt)}
-.shop .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;margin-bottom:2.4rem;align-items:end}
-.shop .intro p{margin:0;font-size:1.12rem;color:#34405a;max-width:46ch}
-.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1.05rem}
-.hours th{text-align:left;font-weight:500;padding:.55rem 0;border-bottom:2px solid #dcd7c6}
-.hours td{text-align:right;font-weight:700;padding:.55rem 0;border-bottom:2px solid #dcd7c6}
+/* snow */
+.snow{background:var(--cobalt-3);color:#fff;padding-block:clamp(4.5rem,10vw,8.5rem)}
+.snow .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.snow h2{font-size:clamp(3rem,7vw,6rem);line-height:.86;margin:0}
+.snow p{color:#c9d3f0;font-size:1.15rem;line-height:1.6;margin:0 0 1.8rem;max-width:40ch}
+.people{list-style:none;margin:0;padding:0}
+.people li{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid rgb(255 255 255 / .18);font-weight:700;font-size:1.12rem}
+.people li span{color:#a9b7e3;font-weight:500;font-size:.95rem}
+.people a{color:#fff;text-underline-offset:3px}
 
-.contact{padding-block:var(--sc-section)}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:start}
-.contact h2{font:800 clamp(3rem,7vw,6rem)/.86 var(--sc-font-display);text-transform:uppercase;margin:0}
-.contact ul{list-style:none;margin:0;padding:0}
-.contact li{display:grid;grid-template-columns:6rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid rgb(255 255 255 / .2);font-size:1.15rem;font-weight:600}
-.contact li span{color:var(--sc-ink-soft);font-weight:400;font-size:.95rem}
-.contact a{color:#fff;overflow-wrap:anywhere}
-footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;color:var(--sc-ink-soft)}
+/* visit */
+.visit{padding-block:clamp(4.5rem,10vw,8.5rem)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem)}
+.visit h2{font-size:clamp(3rem,7vw,6rem);line-height:.86;margin:0 0 1.4rem;color:var(--cobalt-2)}
+.visit p{color:var(--soft);font-size:1.12rem;line-height:1.6;margin:0 0 2rem;max-width:40ch}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);font-weight:700;font-size:1.08rem}
+.list li span{color:var(--soft);font-weight:500;font-size:.95rem}
+.list a{color:var(--ink);text-underline-offset:3px}
+footer{padding:2.4rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;color:var(--soft)}
 .dock{display:none}
-@media (max-width:860px){
-  .band{letter-spacing:.06em}
-  .years{grid-template-columns:minmax(0,1fr)}
-  .board-row,.shop .intro,.contact .wrap{grid-template-columns:minmax(0,1fr)}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .contact li{grid-template-columns:4.8rem 1fr}
-  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 12px 30px -10px rgb(0 0 0 / .8)}
+
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .collage .a{animation:fa linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+    .collage .b{animation:fb linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+    .collage .c{animation:fc linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+    @keyframes fa{to{transform:translateY(-12%)}}
+    @keyframes fb{to{transform:translateY(-30%)}}
+    @keyframes fc{to{transform:translateY(-20%)}}
+    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    @keyframes rv{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+    .bento figure{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    @keyframes rise{from{opacity:0;transform:translateY(60px) scale(.97)}to{opacity:1;transform:none}}
+    .price{animation:slam linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+    @keyframes slam{from{transform:translateX(-12%);opacity:.2}to{transform:none;opacity:1}}
+  }
+}
+@media (max-width:900px){
+  .hero .grid,.century .row,.work .head,.emissions .wrap,.snow .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  .collage{height:22rem}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:10.5rem}
+  .bento figure:nth-child(4),.bento figure:nth-child(6){grid-column:span 2}
+  .emissions figure{aspect-ratio:16/10}
+  .list li{grid-template-columns:6.5rem minmax(0,1fr)}
+  .people li{grid-template-columns:5rem minmax(0,1fr)}
+  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 14px 30px -12px rgb(10 29 87 / .7)}
 }
 </style>
 </head>
 <body>
-<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of West High Service Station. <a href="pro/" style="color:inherit;margin-left:.5em">See the simple version</a></div>
+<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of West High Service Station. <a href="pro/">See the simple version</a></div>
 <main>
-<section class="signwrap" aria-label="West High Service Station">
-  <div class="enamel"><div class="enamel-in">
-    <p class="since">Family owned · Since 1926</p>
-    <h1>West High</h1>
-    <div class="band">Service Station</div>
-  </div></div>
-  <div class="under">
-    <a class="btn" href="tel:+12033240288">Call (203) 324-0288</a>
-    <a class="btn bone" href="https://www.google.com/maps/search/?api=1&amp;query=355%20W%20Main%20St%2C%20Stamford%2C%20CT%2006902" rel="noopener">355 W Main St, Stamford</a>
+<section class="hero">
+  <div class="wrap nav"><b>West High</b><a href="tel:+12033240288">(203) 324-0288</a></div>
+  <div class="wrap grid">
+    <div>
+      <span class="since">Family owned since 1926</span>
+      <h1 class="cond">West High <span>Service Station</span></h1>
+      <p>ASE-certified auto repair, $20 CT emissions testing and commercial snow removal, at 355 West Main Street in Stamford.</p>
+      <div class="acts">
+        <a class="btn" href="tel:+12033240288">Call (203) 324-0288</a>
+        <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=355%20W%20Main%20St%2C%20Stamford%2C%20CT%2006902" rel="noopener">Directions</a>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <figure class="a"><img decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-brakes-1.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-brakes-1.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-brakes-1.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-brakes-1.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-brakes-1.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="" fetchpriority="high" sizes="(max-width:900px) 60vw, 26vw"></figure>
+      <figure class="b"><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-alignment.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-alignment.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-alignment.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-alignment.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-alignment.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="" sizes="(max-width:900px) 45vw, 20vw"></figure>
+      <figure class="c"><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-emissions-2.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-emissions-2.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-emissions-2.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-emissions-2.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-emissions-2.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="" sizes="(max-width:900px) 55vw, 24vw"></figure>
+    </div>
   </div>
 </section>
 
-<figure class="snow" data-sc-act="flow">
-  <img src="https://www.westhighservice.com/wp-content/uploads/2020/11/snowbanner4.jpg" alt="West High Service Station snow removal" data-sc-parallax="-0.08">
-  <figcaption><b>Commercial snow removal</b><span>Plowing for commercial properties when the snow comes down.</span></figcaption>
-</figure>
-
-<section class="wrap years">
-  <div class="big" data-sc-count="0 100" aria-label="100">100</div>
-  <p>years and counting since West High opened in 1926. Still family owned, still fixing cars in Stamford.<small>Founded 1926, as stated on westhighservice.com.</small></p>
-</section>
-
-<section class="wrap board-row" id="emissions">
-  <div class="board" data-sc-in>
-    <h2>CT emissions testing</h2>
-    <div class="price">$20</div>
-    <div class="terms"><span>Cash only</span><span>No appointment</span></div>
-    <table><tbody>
-      <tr><th>Monday – Friday</th><td>8am – 5pm</td></tr>
-      <tr><th>Saturday</th><td>8am – 1pm</td></tr>
-    </tbody></table>
+<section class="wrap century">
+  <div class="row">
+    <div class="big cond" data-sc-count="0 100" aria-label="100">100</div>
+    <div class="rv">
+      <h2 class="cond">Years on West Main Street</h2>
+      <p>West High opened in 1926. A century later it is still family owned, and still fixing cars in Stamford.</p>
+      <small>Founded 1926, as stated on westhighservice.com.</small>
+    </div>
   </div>
-  <figure><img src="https://www.westhighservice.com/wp-content/uploads/2020/11/projects-emissions-2.jpg" alt="Emissions testing at West High" loading="lazy"></figure>
 </section>
 
-<section class="shop">
+<section class="wrap work">
+  <div class="head">
+    <h2 class="cond rv">In the shop</h2>
+    <p class="rv">ASE-certified repair on West Main Street. Open Monday to Friday 7am to 6:30pm, and Saturday 7am to 5pm.</p>
+  </div>
+  <div class="bento">
+    <figure><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-brakes-1.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-brakes-1.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-brakes-1.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-brakes-1.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-brakes-1.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Brake work at West High" sizes="(max-width:900px) 100vw, 50vw"><figcaption>Brakes</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-alignment.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-alignment.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-alignment.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-alignment.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-alignment.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Wheel alignment" sizes="(max-width:900px) 50vw, 25vw"><figcaption>Alignment</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-battery-1.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-battery-1.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-battery-1.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-battery-1.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-battery-1.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Battery service" sizes="(max-width:900px) 50vw, 25vw"><figcaption>Batteries</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-coolant-1.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-coolant-1.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-coolant-1.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-coolant-1.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-coolant-1.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Cooling system service" sizes="(max-width:900px) 100vw, 50vw"><figcaption>Cooling systems</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-belt-2.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-belt-2.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-belt-2.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-belt-2.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-belt-2.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Belt replacement" sizes="(max-width:900px) 50vw, 25vw"><figcaption>Belts</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-gmprogramming.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-gmprogramming.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-gmprogramming.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-gmprogramming.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-gmprogramming.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Vehicle programming" sizes="(max-width:900px) 50vw, 25vw"><figcaption>Programming</figcaption></figure>
+  </div>
+</section>
+
+<section class="emissions" id="emissions">
   <div class="wrap">
-    <h2>In the shop</h2>
-    <div class="intro">
-      <p>ASE-certified auto repair on West Main Street: brakes, alignment, batteries, cooling systems and more.</p>
-      <table class="hours"><tbody>
-        <tr><th>Monday – Friday</th><td>7am – 6:30pm</td></tr>
-        <tr><th>Saturday</th><td>7am – 5pm</td></tr>
+    <div>
+      <h2 class="cond">CT emissions testing</h2>
+      <div class="price cond">$20</div>
+      <div class="chips"><span>Cash only</span><span>No appointment</span></div>
+      <table class="board"><tbody>
+        <tr><th>Monday – Friday</th><td>8am – 5pm</td></tr>
+        <tr><th>Saturday</th><td>8am – 1pm</td></tr>
       </tbody></table>
     </div>
-    <div class="grid" data-sc-stagger="70">
-      <figure><div class="ph"><img src="https://www.westhighservice.com/wp-content/uploads/2020/11/projects-brakes-1.jpg" alt="Brake work" loading="lazy"></div><figcaption>Brakes</figcaption></figure>
-      <figure><div class="ph"><img src="https://www.westhighservice.com/wp-content/uploads/2020/11/projects-alignment.jpg" alt="Wheel alignment" loading="lazy"></div><figcaption>Alignment</figcaption></figure>
-      <figure><div class="ph"><img src="https://www.westhighservice.com/wp-content/uploads/2020/11/projects-battery-1.jpg" alt="Battery service" loading="lazy"></div><figcaption>Batteries</figcaption></figure>
-      <figure><div class="ph"><img src="https://www.westhighservice.com/wp-content/uploads/2020/11/projects-coolant-1.jpg" alt="Coolant service" loading="lazy"></div><figcaption>Cooling</figcaption></figure>
-      <figure><div class="ph"><img src="https://www.westhighservice.com/wp-content/uploads/2020/11/projects-belt-2.jpg" alt="Belt replacement" loading="lazy"></div><figcaption>Belts</figcaption></figure>
-      <figure><div class="ph"><img src="https://www.westhighservice.com/wp-content/uploads/2020/11/projects-gmprogramming.jpg" alt="Vehicle programming" loading="lazy"></div><figcaption>Programming</figcaption></figure>
+    <figure class="rv"><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-emissions-2.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-emissions-2.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-emissions-2.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-emissions-2.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fwww.westhighservice.com%2Fwp-content%2Fuploads%2F2020%2F11%2Fprojects-emissions-2.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Emissions testing at West High" sizes="(max-width:900px) 100vw, 40vw"></figure>
+  </div>
+</section>
+
+<section class="snow">
+  <div class="wrap">
+    <h2 class="cond rv">Commercial snow plowing &amp; removal</h2>
+    <div class="rv">
+      <p>Professional snow plowing and snow removal for commercial properties, serving Lower Fairfield County. Ask for a quote.</p>
+      <ul class="people">
+        <li><span>Steven</span><a href="tel:+12039798681">(203) 979-8681</a></li>
+        <li><span>Chris</span><a href="tel:+12039796050">(203) 979-6050</a></li>
+        <li><span>Email</span><a href="mailto:steven@westhighservice.com">steven@westhighservice.com</a></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="contact">
+<section class="visit">
   <div class="wrap">
-    <h2>Stop by West Main</h2>
-    <ul>
+    <div class="rv">
+      <h2 class="cond">Stop by West Main</h2>
+      <p>Pull in for repairs, or for an emissions test with no appointment needed.</p>
+      <a class="btn" href="tel:+12033240288">Call (203) 324-0288</a>
+    </div>
+    <ul class="list rv">
       <li><span>Phone</span><a href="tel:+12033240288">(203) 324-0288</a></li>
       <li><span>Email</span><a href="mailto:steven@westhighservice.com">steven@westhighservice.com</a></li>
       <li><span>Address</span><a href="https://www.google.com/maps/search/?api=1&amp;query=355%20W%20Main%20St%2C%20Stamford%2C%20CT%2006902" rel="noopener">355 W Main St, Stamford, CT 06902</a></li>
+      <li><span>Repairs</span>Mon – Fri 7am – 6:30pm · Sat 7am – 5pm</li>
+      <li><span>Emissions</span>Mon – Fri 8am – 5pm · Sat 8am – 1pm</li>
     </ul>
   </div>
 </section>

@@ -2,119 +2,173 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://wsrv.nl" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Unlimited Auto Body (concept preview)</title>
+<link rel="preload" href="../_assets/fonts/saira-std.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../_assets/scrollcraft.css">
 <style>
-@font-face{font-family:"Archivo";src:url(../_assets/fonts/archivo-wdth.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Saira";src:url(../_assets/fonts/saira-std.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
 :root{
-  --candy:#b3121f; --candy-2:#8e0c17; --gloss:#ff5a5f; --white:#fff; --paper:#f3efe9; --ink:#140607;
-  --sc-canvas:var(--candy); --sc-surface:var(--candy-2); --sc-ink:#fff; --sc-ink-soft:#ffd3d5;
-  --sc-accent:#fff; --sc-accent-ink:var(--candy);
-  --sc-font-display:"Archivo",system-ui,sans-serif; --sc-font-text:"Archivo",system-ui,sans-serif;
-  --sc-shadow-color:355 80% 8%;
+  --black:#0b0c0f; --steel:#15171c; --steel-2:#1e2128; --red:#e0202b; --red-2:#ff3b45;
+  --ink:#f2f3f5; --soft:#a4a9b4; --rule:rgb(164 169 180 / .18);
+  --sc-canvas:var(--black); --sc-surface:var(--steel); --sc-ink:var(--ink); --sc-ink-soft:var(--soft);
+  --sc-accent:var(--red); --sc-accent-ink:#fff;
+  --sc-font-display:"Saira",system-ui,sans-serif; --sc-font-text:"Saira",system-ui,sans-serif;
+  --sc-shadow-color:0 0% 0%;
+  color-scheme:dark;
 }
-body{font-stretch:100%}
-.concept{background:var(--ink);color:#f1c9cb;font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+body{background:var(--black);color:var(--ink);font-family:"Saira",system-ui,sans-serif}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red-2);outline-offset:3px}
+html{scrollbar-color:var(--steel-2) var(--black)}
+.x{font-stretch:118%;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+.concept{background:#050608;color:#b5bac4;font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+.concept a{color:inherit;margin-left:.5em}
 .wrap{max-width:86rem;margin:0 auto;padding:0 var(--sc-gutter)}
-header.top{display:flex;justify-content:space-between;align-items:center;padding:1rem var(--sc-gutter);max-width:92rem;margin:0 auto}
-.logo-plate{background:#fff;border-radius:8px;padding:.35rem .6rem;display:inline-flex}
-.logo-plate img{height:auto;max-height:46px;width:auto;max-width:min(60vw,18rem)}
-.top a.tel{color:#fff;font-weight:700;font-stretch:115%;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.2rem;padding:0 1.5rem;border-radius:4px;background:var(--red);color:#fff;font-weight:600;font-size:1.02rem;letter-spacing:.01em;text-decoration:none;white-space:nowrap;transition:background .2s,transform .15s var(--sc-ease-out)}
+.btn:hover{background:#c41620}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:rgb(11 12 15 / .4);color:#fff;box-shadow:inset 0 0 0 1.5px rgb(255 255 255 / .55);backdrop-filter:blur(6px)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
 
-.hero{padding:clamp(1.5rem,5vw,4rem) var(--sc-gutter) 0;max-width:92rem;margin:0 auto}
-.hero h1{font-weight:900;font-stretch:125%;font-size:clamp(2.2rem,8.4vw,8.6rem);line-height:.86;letter-spacing:-.035em;text-transform:uppercase;margin:0}
-.hero h1 span{display:block;color:transparent;-webkit-text-stroke:2px #fff}
-.hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem;margin-top:clamp(1.5rem,3vw,2.5rem)}
-.hero p{font-size:clamp(1.1rem,1.6vw,1.35rem);max-width:38ch;margin:0;color:var(--sc-ink-soft)}
-.acts{display:flex;flex-wrap:wrap;gap:.7rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.4rem;padding:0 1.6rem;background:#fff;color:var(--candy);font-weight:800;font-stretch:112%;text-decoration:none;white-space:nowrap;border-radius:4px;transition:transform .16s var(--sc-ease-out),background .2s}
-.btn:hover{background:var(--paper)}.btn:active{transform:translateY(1px)}
-.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}.btn.line:hover{background:rgb(255 255 255 / .1)}
+.top{position:absolute;left:0;right:0;z-index:5}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:1.2rem}
+.plate{background:#fff;border-radius:4px;padding:.4rem .6rem;line-height:0}
+.plate img{height:44px;width:auto}
+.top a.tel{color:#fff;font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgb(0 0 0 / .6)}
 
-/* the shop photo, wiped in like a spray pass */
-.shop{margin-top:clamp(2rem,5vw,4rem);position:relative;height:clamp(20rem,78svh,48rem);overflow:clip;contain:paint;background:var(--candy-2)}
-.shop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.18 - var(--sc-p,0) * .18))}
+/* hero: their storefront at dusk, pulling back as you scroll */
+.hero{position:relative;height:min(100svh,62rem);min-height:36rem;overflow:clip;background:var(--steel)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(11 12 15 / .55) 0%,rgb(11 12 15 / 0) 28%,rgb(11 12 15 / .15) 50%,rgb(11 12 15 / .92) 100%)}
+.hero .copy{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:clamp(2.5rem,6vw,5rem)}
+.hero h1{font-size:clamp(2.6rem,7.2vw,7.4rem);line-height:.9;margin:0;max-width:13ch}
+.hero h1 span{color:var(--red-2)}
+.hero p{font-size:clamp(1.05rem,1.5vw,1.25rem);color:#d5d8de;max-width:44ch;margin:1.3rem 0 0;line-height:1.55}
+.hero .acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
 
-/* paint */
-.paint{padding-block:var(--sc-section);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,6rem);align-items:start}
-.paint h2{font-weight:900;font-stretch:125%;font-size:clamp(2.2rem,4.6vw,4rem);line-height:.92;letter-spacing:-.03em;text-transform:uppercase;margin:0}
-.paint p{color:var(--sc-ink-soft);font-size:1.12rem;margin:1.2rem 0 0;max-width:40ch}
-.brands{list-style:none;margin:0;padding:0}
-.brands li{font-weight:900;font-stretch:125%;font-size:clamp(2.6rem,7.4vw,6.4rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;padding:.4rem 0;border-bottom:2px solid rgb(255 255 255 / .3)}
-.brands li:first-child{border-top:2px solid rgb(255 255 255 / .3)}
+/* walk-in statement */
+.walkin{padding-block:clamp(5rem,12vw,10rem)}
+.walkin p{font-size:clamp(1.9rem,4.4vw,4rem);line-height:1.08;font-weight:600;letter-spacing:-.02em;margin:0;max-width:24ch}
+.walkin p b{color:var(--red-2);font-weight:700}
 
-.visit{background:var(--paper);color:var(--ink);padding-block:var(--sc-section)}
+/* what the shop stands on: editorial rows, no icon cards */
+.rows{border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.5rem,5vw,5rem);padding-block:clamp(2.4rem,5vw,4rem);border-bottom:1px solid var(--rule);align-items:start}
+.row h2{font-size:clamp(1.9rem,4vw,3.6rem);line-height:.95;margin:0}
+.row p{font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.65;color:var(--soft);margin:0;max-width:52ch}
+
+/* paint partners: their logos, as shown on their site */
+.paint{padding-block:clamp(5rem,11vw,9rem)}
+.paint .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:end;margin-bottom:2.4rem}
+.paint h2{font-size:clamp(2.4rem,5.4vw,5rem);line-height:.92;margin:0}
+.paint .head p{color:var(--soft);font-size:1.1rem;line-height:1.6;margin:0;max-width:42ch}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.logos figure{margin:0;background:#fff;display:grid;place-items:center;aspect-ratio:3/2;padding:12%}
+.logos img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+
+/* hours and contact */
+.visit{background:var(--steel);padding-block:clamp(4.5rem,10vw,8.5rem);border-top:1px solid var(--rule)}
 .visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem)}
-.visit h2{font-weight:900;font-stretch:125%;font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:.9;letter-spacing:-.035em;text-transform:uppercase;margin:0 0 1.4rem;color:var(--candy)}
-.visit table{width:100%;border-collapse:collapse;font-size:1.15rem;font-variant-numeric:tabular-nums}
-.visit th{text-align:left;font-weight:500;padding:.8rem 0;border-bottom:2px solid #ddd4c8}
-.visit td{text-align:right;font-weight:800;padding:.8rem 0;border-bottom:2px solid #ddd4c8}
-.visit ul{list-style:none;margin:0;padding:0}
-.visit li{display:grid;grid-template-columns:6rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:2px solid #ddd4c8;font-size:1.15rem;font-weight:700}
-.visit li span{font-weight:400;color:#6b5a52;font-size:.95rem}
-.visit a{color:var(--ink);overflow-wrap:anywhere}
-.visit .btn{background:var(--candy);color:#fff;margin-top:1.6rem}.visit .btn:hover{background:var(--candy-2)}
-footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;color:var(--sc-ink-soft)}
+.visit h2{font-size:clamp(2.4rem,5.4vw,5rem);line-height:.92;margin:0 0 1.8rem}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:1rem 0;border-bottom:1px solid var(--rule);font-size:1.1rem}
+.tbl th{text-align:left;font-weight:400;color:var(--soft)}.tbl td{text-align:right;font-weight:600}
+.tbl tr.off td{color:var(--soft);font-weight:400}
+.reach{list-style:none;margin:0 0 2rem;padding:0}
+.reach li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid var(--rule);font-size:1.12rem;font-weight:600}
+.reach li span{color:var(--soft);font-weight:400;font-size:.95rem}
+.reach a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
+footer{padding:2.4rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;color:var(--soft)}
 .dock{display:none}
-@media (max-width:860px){
-  .hero h1 span{-webkit-text-stroke:1.5px #fff}
-  .paint,.visit .wrap{grid-template-columns:minmax(0,1fr)}
-  .visit li{grid-template-columns:4.6rem 1fr}
-  .top a.tel{display:none}
-  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 12px 30px -10px rgb(0 0 0 / .7)}
+
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .hero img{animation:pull linear both;animation-timeline:scroll(root);animation-range:0 100svh}
+    @keyframes pull{from{transform:scale(1.18)}to{transform:scale(1) translateY(6%)}}
+    .hero .copy{animation:sink linear both;animation-timeline:scroll(root);animation-range:0 80svh}
+    @keyframes sink{to{opacity:0;transform:translateY(-14%)}}
+    .walkin p{animation:light linear both;animation-timeline:view();animation-range:entry 15% cover 50%}
+    @keyframes light{from{opacity:.12;transform:translateY(50px)}to{opacity:1;transform:none}}
+    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    @keyframes rv{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
+    .row h2{animation:slide linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    @keyframes slide{from{transform:translateX(-8%);opacity:0}to{transform:none;opacity:1}}
+  }
+}
+@media (max-width:900px){
+  .plate img{height:36px}
+  .hero{height:88svh}
+  .row,.paint .head,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  .logos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .logos figure:last-child{grid-column:span 2;aspect-ratio:3/1.2}
+  .reach li{grid-template-columns:5.5rem minmax(0,1fr)}
+  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 14px 34px -10px rgb(0 0 0 / .9)}
 }
 </style>
 </head>
 <body>
-<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of Unlimited Auto Body. <a href="pro/" style="color:inherit;margin-left:.5em">See the simple version</a></div>
+<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of Unlimited Auto Body. <a href="pro/">See the simple version</a></div>
 <header class="top">
-  <span class="logo-plate"><img src="https://static1.squarespace.com/static/65fd89b9b0a60708bd0392b8/t/6973c34c9a28165ddb7bcb1e/1769194316805/Unlimited+Auto+Body+Logo.jpg?format=500w" alt="Unlimited Auto Body"></span>
-  <a class="tel" href="tel:+12033277467">(203) 327-7467</a>
+  <div class="wrap">
+    <span class="plate"><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fstatic1.squarespace.com%2Fstatic%2F65fd89b9b0a60708bd0392b8%2Ft%2F6973c34c9a28165ddb7bcb1e%2F1769194316805%2FUnlimited%2BAuto%2BBody%2BLogo.jpg&amp;w=400&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fstatic1.squarespace.com%2Fstatic%2F65fd89b9b0a60708bd0392b8%2Ft%2F6973c34c9a28165ddb7bcb1e%2F1769194316805%2FUnlimited%2BAuto%2BBody%2BLogo.jpg&amp;w=200&amp;we&amp;output=webp&amp;q=78 200w, https://wsrv.nl/?url=https%3A%2F%2Fstatic1.squarespace.com%2Fstatic%2F65fd89b9b0a60708bd0392b8%2Ft%2F6973c34c9a28165ddb7bcb1e%2F1769194316805%2FUnlimited%2BAuto%2BBody%2BLogo.jpg&amp;w=400&amp;we&amp;output=webp&amp;q=78 400w" alt="Unlimited Auto Body" data-w="200" sizes="120px"></span>
+    <a class="tel" href="tel:+12033277467">(203) 327-SHOP</a>
+  </div>
 </header>
 <main>
 <section class="hero">
-  <h1>No appointment <span>needed.</span></h1>
-  <div class="row">
-    <p>Auto body repair and paint. Walk in during shop hours.</p>
-    <div class="acts">
-      <a class="btn" href="tel:+12033277467">Call (203) 327-7467</a>
-      <a class="btn line" href="mailto:info@unlimitedautobody.co">Email the shop</a>
+  <img decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F65fd89b9b0a60708bd0392b8%2Fe8b04af6-0da3-4fa4-9fe7-b8fabf355a20%2Fshop%2B1.PNG&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F65fd89b9b0a60708bd0392b8%2Fe8b04af6-0da3-4fa4-9fe7-b8fabf355a20%2Fshop%2B1.PNG&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F65fd89b9b0a60708bd0392b8%2Fe8b04af6-0da3-4fa4-9fe7-b8fabf355a20%2Fshop%2B1.PNG&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F65fd89b9b0a60708bd0392b8%2Fe8b04af6-0da3-4fa4-9fe7-b8fabf355a20%2Fshop%2B1.PNG&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F65fd89b9b0a60708bd0392b8%2Fe8b04af6-0da3-4fa4-9fe7-b8fabf355a20%2Fshop%2B1.PNG&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="The Unlimited Auto Body shop at dusk" fetchpriority="high">
+  <div class="copy">
+    <div class="wrap">
+      <h1 class="x">Auto body repair. <span>No appointment needed.</span></h1>
+      <p>Auto body repair and paint with OEM parts, serving Fairfield County since 2014. Visit any time during shop hours.</p>
+      <div class="acts">
+        <a class="btn" href="tel:+12033277467">Call (203) 327-7467</a>
+        <a class="btn ghost" href="mailto:info@unlimitedautobody.co">Email the shop</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="shop" data-sc-act="flow" aria-label="The shop">
-  <img src="https://images.squarespace-cdn.com/content/v1/65fd89b9b0a60708bd0392b8/e8b04af6-0da3-4fa4-9fe7-b8fabf355a20/shop+1.PNG" alt="Unlimited Auto Body shop" data-sc-reveal="right" data-sc-reveal-at="0.05 0.45" fetchpriority="high">
+<section class="wrap walkin">
+  <p>Visit us <b>anytime throughout the day</b> and we will be more than happy to help get your car serviced promptly.</p>
+</section>
+
+<section class="wrap rows" aria-label="About the shop">
+  <div class="row"><h2 class="x">Our story</h2><p class="rv">Founded in 2014, Unlimited Auto Body was born out of a passion for cars and a desire to provide top-notch auto body services to vehicle owners in Stamford, CT.</p></div>
+  <div class="row"><h2 class="x">Quality</h2><p class="rv">A facility equipped with the tools and equipment for precise, meticulous repairs. Only the finest materials and OEM parts, so your vehicle's integrity stays uncompromised.</p></div>
+  <div class="row"><h2 class="x">Qualified</h2><p class="rv">Technicians trained in the latest repair procedures, using advanced equipment and technology from across the industry.</p></div>
+  <div class="row"><h2 class="x">Community</h2><p class="rv">Part of the Fairfield County community, supporting local causes and initiatives that make a positive impact on fellow residents.</p></div>
 </section>
 
 <section class="wrap paint">
-  <div data-sc-in>
-    <h2>The paint we use</h2>
-    <p>Refinishing with products from three paint makers, as listed by the shop.</p>
+  <div class="head">
+    <h2 class="x rv">Partnered quality brands</h2>
+    <p class="rv">The paint and refinishing brands the shop partners with, as listed on its website.</p>
   </div>
-  <ul class="brands" data-sc-stagger="90">
-    <li>Glasurit</li>
-    <li>BASF</li>
-    <li>NCS</li>
-  </ul>
+  <div class="logos">
+    <figure class="rv"><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F65fd89b9b0a60708bd0392b8%2F8427180a-8479-4950-9cdd-02f35e8b1745%2Fdownload.png&amp;w=640&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F65fd89b9b0a60708bd0392b8%2F8427180a-8479-4950-9cdd-02f35e8b1745%2Fdownload.png&amp;w=320&amp;we&amp;output=webp&amp;q=78 320w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F65fd89b9b0a60708bd0392b8%2F8427180a-8479-4950-9cdd-02f35e8b1745%2Fdownload.png&amp;w=640&amp;we&amp;output=webp&amp;q=78 640w" alt="Glasurit" data-w="320" sizes="200px"></figure>
+    <figure class="rv"><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F65fd89b9b0a60708bd0392b8%2Fa63d8c6f-02ab-4e84-a80a-2ad6edcc0218%2F16ae42b86d.jpeg&amp;w=640&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F65fd89b9b0a60708bd0392b8%2Fa63d8c6f-02ab-4e84-a80a-2ad6edcc0218%2F16ae42b86d.jpeg&amp;w=320&amp;we&amp;output=webp&amp;q=78 320w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F65fd89b9b0a60708bd0392b8%2Fa63d8c6f-02ab-4e84-a80a-2ad6edcc0218%2F16ae42b86d.jpeg&amp;w=640&amp;we&amp;output=webp&amp;q=78 640w" alt="BASF" data-w="320" sizes="240px"></figure>
+    <figure class="rv"><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F65fd89b9b0a60708bd0392b8%2Fcf0d03e3-89e7-426d-b71c-ed317eecf600%2F790b45dddc1b777d1199b02049d378a0.jpg&amp;w=640&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F65fd89b9b0a60708bd0392b8%2Fcf0d03e3-89e7-426d-b71c-ed317eecf600%2F790b45dddc1b777d1199b02049d378a0.jpg&amp;w=320&amp;we&amp;output=webp&amp;q=78 320w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F65fd89b9b0a60708bd0392b8%2Fcf0d03e3-89e7-426d-b71c-ed317eecf600%2F790b45dddc1b777d1199b02049d378a0.jpg&amp;w=640&amp;we&amp;output=webp&amp;q=78 640w" alt="NCS" data-w="320" sizes="200px"></figure>
+  </div>
 </section>
 
 <section class="visit">
   <div class="wrap">
-    <div>
-      <h2>Shop hours</h2>
-      <table><tbody>
+    <div class="rv">
+      <h2 class="x">Shop hours</h2>
+      <table class="tbl"><tbody>
         <tr><th>Monday – Friday</th><td>8am – 5pm</td></tr>
         <tr><th>Saturday</th><td>8am – 12pm</td></tr>
+        <tr class="off"><th>Sunday</th><td>Closed</td></tr>
       </tbody></table>
     </div>
-    <div>
-      <h2>Reach us</h2>
-      <ul>
-        <li><span>Phone</span><a href="tel:+12033277467">(203) 327-7467</a></li>
-        <li><span>Phone</span><a href="tel:+12033272886">(203) 327-2886</a></li>
+    <div class="rv">
+      <h2 class="x">Reach us</h2>
+      <ul class="reach">
+        <li><span>Shop</span><a href="tel:+12033277467">(203) 327-SHOP (7467)</a></li>
+        <li><span>Auto</span><a href="tel:+12033272886">(203) 327-AUTO (2886)</a></li>
         <li><span>Email</span><a href="mailto:info@unlimitedautobody.co">info@unlimitedautobody.co</a></li>
       </ul>
       <a class="btn" href="tel:+12033277467">Call the shop</a>
@@ -122,7 +176,7 @@ footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;c
   </div>
 </section>
 </main>
-<footer>Unlimited Auto Body<br>Concept preview by Isaac Duah-Acheampong, Issachar Solutions. Details and photo from the business's current public website.</footer>
+<footer>Unlimited Auto Body<br>Concept preview by Isaac Duah-Acheampong, Issachar Solutions. Details, logos and photo from the business's current public website.</footer>
 <a class="btn dock" href="tel:+12033277467">Call Unlimited · (203) 327-7467</a>
 <script src="../_assets/scrollcraft.js"></script>
 <script>ScrollCraft.mount(document.body)</script>

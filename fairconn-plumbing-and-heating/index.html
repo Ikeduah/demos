@@ -2,175 +2,201 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://wsrv.nl" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>FAIRCONN Plumbing and Heating · Stamford (concept preview)</title>
+<link rel="preload" href="../_assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../_assets/scrollcraft.css">
 <style>
-@font-face{font-family:"Geist";src:url(../_assets/fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Manrope";src:url(../_assets/fonts/manrope-var.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{
-  --night:#0e151c; --night-2:#16202a; --night-3:#1f2c38; --copper:#d9894a; --copper-hi:#f0a868; --steam:#e8edf1; --steam-soft:#9fb0bf;
-  --sc-canvas:var(--night); --sc-surface:var(--night-2); --sc-ink:var(--steam); --sc-ink-soft:var(--steam-soft);
-  --sc-accent:var(--copper); --sc-accent-ink:#1a0f06;
-  --sc-font-display:"Geist",system-ui,sans-serif; --sc-font-text:"Geist",system-ui,sans-serif;
-  --sc-shadow-color:210 50% 3%;
+  --night:#061227; --navy:#0b1f40; --navy-2:#12305d; --pipe:#45b4ea; --pipe-2:#79cbf2; --red:#e0323c;
+  --ink:#eef4fb; --soft:#a5b6cd; --rule:rgb(165 182 205 / .18);
+  --sc-canvas:var(--night); --sc-surface:var(--navy); --sc-ink:var(--ink); --sc-ink-soft:var(--soft);
+  --sc-accent:var(--pipe); --sc-accent-ink:var(--night);
+  --sc-font-display:"Manrope",system-ui,sans-serif; --sc-font-text:"Manrope",system-ui,sans-serif;
+  --sc-shadow-color:220 80% 4%;
+  color-scheme:dark;
 }
-.concept{background:#070b0f;color:var(--steam-soft);font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+body{background:var(--night);color:var(--ink);font-family:"Manrope",system-ui,sans-serif}
+::selection{background:var(--pipe);color:var(--night)}
+:focus-visible{outline:3px solid var(--pipe);outline-offset:3px}
+html{scrollbar-color:var(--navy-2) var(--night)}
+.concept{background:#030a17;color:#b9c8dc;font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+.concept a{color:inherit;margin-left:.5em}
 .wrap{max-width:84rem;margin:0 auto;padding:0 var(--sc-gutter)}
-header.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem var(--sc-gutter);max-width:90rem;margin:0 auto}
-.logo-plate{background:#fff;border-radius:10px;padding:.5rem .8rem;display:inline-flex}
-.logo-plate img{height:40px;width:auto}
-.live{display:flex;align-items:center;gap:.55rem;font-weight:600;font-size:.95rem;color:var(--steam)}
-.live i{width:.6rem;height:.6rem;border-radius:50%;background:#5fd38a;box-shadow:0 0 0 0 rgb(95 211 138 / .6);animation:pulse 2s var(--sc-ease-out) infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgb(95 211 138 / 0)}100%{box-shadow:0 0 0 0 rgb(95 211 138 / 0)}}
 
-/* hero: the gauge */
-.hero .sc-stage,.hero [data-sc-stage]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,4rem);padding:0 var(--sc-gutter);max-width:90rem;margin:0 auto}
-.gauge{position:relative;aspect-ratio:1;max-height:82svh;border-radius:50%;overflow:hidden;justify-self:center;width:min(100%,82svh);
-  box-shadow:0 40px 90px -30px rgb(0 0 0 / .9),0 0 0 1px rgb(255 255 255 / .06)}
-.gauge img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.05 + var(--sc-p,0) * .35)) rotate(calc(var(--sc-p,0) * -14deg));transition:transform .1s linear}
-.hero h1{font:800 clamp(3.2rem,7.4vw,6.6rem)/.9 var(--sc-font-display);letter-spacing:-.045em;margin:0}
-.hero h1 span{color:var(--copper)}
-.hero .sub{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--steam-soft);max-width:40ch;margin:1.4rem 0 0}
-.phone{display:inline-flex;flex-direction:column;margin-top:2rem;text-decoration:none;padding:1.1rem 1.6rem 1.2rem;border-radius:16px;background:var(--copper);color:#1a0f06;transition:background .2s,transform .16s var(--sc-ease-out)}
-.phone:hover{background:var(--copper-hi)}.phone:active{transform:translateY(1px)}
-.phone small{font-size:.9rem;font-weight:600}
-.phone b{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.alt{display:block;margin-top:.9rem;color:var(--steam-soft)}.alt a{color:var(--steam)}
+.nav{position:sticky;top:0;z-index:40;background:rgb(6 18 39 / .82);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:4.6rem;gap:1rem}
+.nav .logo{display:block;border-radius:8px;overflow:hidden;line-height:0}
+.nav .logo img{height:52px;width:auto}
+.nav .right{display:flex;align-items:center;gap:1.4rem}
+.live{display:inline-flex;align-items:center;gap:.55rem;font-size:.9rem;font-weight:600;color:var(--soft)}
+.live i{width:.55rem;height:.55rem;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgb(224 50 60 / .2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:0 1.4rem;border-radius:999px;background:var(--pipe);color:var(--night);font-weight:700;font-size:1rem;text-decoration:none;white-space:nowrap;transition:background .2s,transform .15s var(--sc-ease-out)}
+.btn:hover{background:var(--pipe-2)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgb(238 244 251 / .35)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--pipe);color:var(--pipe-2)}
+.nav .btn{min-height:2.6rem;font-size:.95rem}
 
-/* readouts */
-.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgb(255 255 255 / .1);border-bottom:1px solid rgb(255 255 255 / .1)}
-.readouts div{padding:clamp(1.6rem,3vw,2.6rem) clamp(1rem,2vw,1.8rem);border-left:1px solid rgb(255 255 255 / .1)}
-.readouts div:first-child{border-left:0}
-.readouts b{display:block;font:700 clamp(2rem,4vw,3.2rem)/1 var(--sc-font-display);letter-spacing:-.04em;color:var(--copper);font-variant-numeric:tabular-nums}
-.readouts span{display:block;margin-top:.6rem;color:var(--steam);font-weight:500}
+/* hero: headline, then their own hero image opens to full width as you scroll */
+.hero{padding-top:clamp(3rem,7vw,6.5rem)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(2rem,5vw,5rem);align-items:end}
+.hero h1{font-weight:800;font-size:clamp(2.8rem,6.4vw,6rem);line-height:.98;letter-spacing:-.045em;margin:0;text-wrap:balance}
+.hero h1 span{color:var(--pipe)}
+.hero .side p{font-size:1.1rem;line-height:1.6;color:var(--soft);margin:0 0 1.6rem;max-width:40ch}
+.phone{display:block;text-decoration:none;color:var(--ink)}
+.phone small{display:block;font-size:.85rem;font-weight:600;color:var(--soft);letter-spacing:.02em}
+.phone b{display:block;font-size:clamp(1.9rem,3vw,2.6rem);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.phone:hover b{color:var(--pipe-2)}
+.alt{display:block;margin-top:.5rem;font-size:.95rem;color:var(--soft)}
+.alt a{color:var(--ink)}
+.opener{margin-top:clamp(2.5rem,5vw,4rem)}
+.opener figure{margin:0 auto;max-width:100%;aspect-ratio:16/8;overflow:hidden;background:var(--navy)}
+.opener img{width:100%;height:100%;object-fit:cover;object-position:70% 50%}
 
-/* services on a pan rail, their own photos */
-.svc{background:var(--night-2)}
-.svc .sc-stage,.svc [data-sc-stage]{display:flex;flex-direction:column;justify-content:center;gap:2.2rem}
-.svc h2{font:800 clamp(2.4rem,5vw,4.2rem)/.95 var(--sc-font-display);letter-spacing:-.04em;margin:0;padding:0 var(--sc-gutter)}
-.rail{display:flex;gap:1.2rem;padding:0 var(--sc-gutter);width:max-content}
-.card{width:clamp(16rem,28vw,24rem);flex:none}
-.card figure{margin:0;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--night-3)}
-.card img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform .6s var(--sc-ease-out)}
-.card:hover img{transform:scale(1.12)}
-.card h3{font:700 1.4rem/1.15 var(--sc-font-display);letter-spacing:-.02em;margin:1rem 0 .3rem}
-.card p{margin:0;color:var(--steam-soft)}
+.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--rule)}
+.readouts div{padding:clamp(1.6rem,3vw,2.6rem) clamp(1rem,2vw,1.6rem)}
+.readouts div + div{border-left:1px solid var(--rule)}
+.readouts b{display:block;font-size:clamp(2rem,3.6vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.readouts span{display:block;color:var(--soft);margin-top:.6rem;font-size:.98rem}
 
-.area{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);padding-block:var(--sc-section);align-items:start}
-.area h2{font:800 clamp(2.4rem,5vw,4.2rem)/.95 var(--sc-font-display);letter-spacing:-.04em;margin:0 0 1.2rem}
-.area p{color:var(--steam-soft);font-size:1.12rem;max-width:44ch;margin:0}
+/* services: cards stack on top of each other as you scroll */
+.svc{padding-block:clamp(4rem,9vw,8rem) 0}
+.svc h2,.area h2,.contact h2{font-weight:800;font-size:clamp(2.2rem,4.6vw,4rem);line-height:1;letter-spacing:-.04em;margin:0 0 2.5rem;max-width:18ch}
+.stack{list-style:none;margin:0;padding:0}
+.stack li{position:sticky;top:calc(5.6rem + var(--i) * 1.1rem);margin-bottom:clamp(1.5rem,4vw,3rem)}
+.card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--navy);border:1px solid var(--rule);border-radius:22px;overflow:hidden;min-height:min(64svh,30rem);box-shadow:0 -20px 60px -30px rgb(0 0 0 / .8)}
+.card figure{margin:0;background:var(--navy-2)}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .txt{padding:clamp(1.6rem,4vw,3.4rem);display:flex;flex-direction:column;justify-content:flex-end}
+.card h3{font-weight:800;font-size:clamp(1.8rem,3.2vw,2.8rem);letter-spacing:-.035em;line-height:1.02;margin:0 0 .8rem}
+.card p{color:var(--soft);font-size:1.08rem;line-height:1.6;margin:0;max-width:34ch}
+
+.area{padding-block:clamp(4rem,9vw,8rem)}
+.area .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.area p.lead{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.45;margin:0;max-width:30ch}
 .facts{list-style:none;margin:0;padding:0}
-.facts li{padding:1rem 0;border-bottom:1px solid rgb(255 255 255 / .1);display:grid;grid-template-columns:9rem 1fr;gap:1rem}
-.facts li span{color:var(--steam-soft);font-size:.95rem}
-.water{margin:0;position:relative}
-.water img{width:100%;height:clamp(18rem,60svh,38rem);object-fit:cover;background:var(--night-3)}
-.water figcaption{position:absolute;left:var(--sc-gutter);bottom:1rem;font-size:.78rem;background:rgb(0 0 0 / .55);padding:.3rem .6rem;border-radius:4px}
+.facts li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:1.05rem 0;border-bottom:1px solid var(--rule);font-weight:600;font-size:1.05rem}
+.facts li span{color:var(--soft);font-weight:500;font-size:.95rem}
 
-.contact{padding-block:var(--sc-section)}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem}
-.contact h2{font:800 clamp(2.6rem,6vw,5rem)/.9 var(--sc-font-display);letter-spacing:-.045em;margin:0}
-.contact ul{list-style:none;margin:0;padding:0}
-.contact li{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid rgb(255 255 255 / .1);font-size:1.15rem;font-weight:600}
-.contact li span{color:var(--steam-soft);font-weight:400;font-size:.95rem}
-.contact a{color:var(--steam);overflow-wrap:anywhere}
-.btn{display:inline-flex;align-items:center;min-height:3.2rem;padding:0 1.4rem;border-radius:999px;background:transparent;color:var(--steam);box-shadow:inset 0 0 0 1.5px rgb(255 255 255 / .35);text-decoration:none;font-weight:600;margin-top:1.6rem}
-.btn:hover{box-shadow:inset 0 0 0 1.5px var(--copper);color:var(--copper-hi)}
-footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;color:var(--steam-soft)}
+.contact{background:var(--navy);padding-block:clamp(4rem,9vw,8rem);border-top:1px solid var(--rule)}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:end}
+.contact ul{list-style:none;margin:0 0 1.8rem;padding:0}
+.contact li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid var(--rule);font-size:1.1rem;font-weight:700}
+.contact li span{color:var(--soft);font-weight:500;font-size:.95rem}
+.contact a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
+.contact .acts{display:flex;flex-wrap:wrap;gap:.7rem}
+footer{padding:2.4rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;color:var(--soft)}
 .dock{display:none}
-@media (prefers-reduced-motion:reduce){.live i{animation:none}.gauge img{transform:none}}
-@media (max-width:860px){
-  .hero .sc-stage,.hero [data-sc-stage]{grid-template-columns:minmax(0,1fr);align-content:center;gap:1.2rem;padding-top:.5rem}
-  .gauge{width:min(70vw,38svh)}
-  .hero h1{font-size:clamp(2.5rem,11vw,3.4rem)}
-  .hero .sub{margin-top:.8rem;font-size:1rem}
-  .phone{margin-top:1rem;padding:.8rem 1.2rem}
+
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .opener figure{animation:open linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
+    @keyframes open{from{clip-path:inset(0 7% round 26px)}to{clip-path:inset(0 0 round 0)}}
+    .opener img{animation:drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    @keyframes drift{from{transform:scale(1.14)}to{transform:scale(1)}}
+    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    @keyframes rv{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
+    .card{animation:dim linear both;animation-timeline:view();animation-range:exit-crossing 30% exit-crossing 100%}
+    @keyframes dim{to{filter:brightness(.55);transform:scale(.95)}}
+  }
+}
+@media (max-width:900px){
+  .live{display:none}
+  .nav .logo img{height:44px}
+  .hero .top,.area .grid,.contact .grid{grid-template-columns:minmax(0,1fr)}
+  .opener figure{aspect-ratio:4/3}
   .readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .readouts div:nth-child(3){border-left:0}
-  .readouts div:nth-child(n+3){border-top:1px solid rgb(255 255 255 / .1)}
-  .area,.contact .wrap{grid-template-columns:minmax(0,1fr)}
-  .facts li,.contact li{grid-template-columns:5.5rem 1fr}
-  .live{font-size:.85rem}
-  .dock{display:flex;justify-content:center;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;min-height:3.4rem;align-items:center;border-radius:999px;background:var(--copper);color:#1a0f06;font-weight:700;text-decoration:none;box-shadow:0 12px 30px -10px rgb(0 0 0 / .9)}
+  .readouts div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .card{grid-template-columns:minmax(0,1fr);grid-template-rows:14rem auto;min-height:0}
+  .stack li{top:calc(5rem + var(--i) * .6rem)}
+  .facts li,.contact li{grid-template-columns:6rem minmax(0,1fr)}
+  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 14px 34px -10px rgb(0 0 0 / .8)}
 }
 </style>
 </head>
 <body>
-<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of FAIRCONN Plumbing and Heating LLC. <a href="pro/" style="color:inherit;margin-left:.5em">See the simple version</a></div>
-<header class="top">
-  <span class="logo-plate"><img src="https://le-cdn.hibuwebsites.com/8d7432b83fd3472da357a60f5de8c210/dms3rep/multi/opt/logo-fairconn-plumbing-and-heating-291w.png" alt="FAIRCONN Plumbing and Heating" width="291" height="80"></span>
-  <span class="live"><i aria-hidden="true"></i>Emergency service 24/7</span>
+<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of FAIRCONN Plumbing and Heating LLC. <a href="pro/">See the simple version</a></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fopt%2Flogo-fairconn-plumbing-and-heating-291w.png&amp;w=400&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fopt%2Flogo-fairconn-plumbing-and-heating-291w.png&amp;w=200&amp;we&amp;output=webp&amp;q=78 200w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fopt%2Flogo-fairconn-plumbing-and-heating-291w.png&amp;w=400&amp;we&amp;output=webp&amp;q=78 400w" alt="FAIRCONN Plumbing and Heating" width="291" height="145" data-w="200" sizes="104px"></a>
+    <div class="right">
+      <span class="live"><i aria-hidden="true"></i>Emergency service 24/7</span>
+      <a class="btn" href="tel:+12034281748">(203) 428-1748</a>
+    </div>
+  </div>
 </header>
-<main>
-<section class="hero" data-sc-act="pin" data-sc-span="1.6">
-  <div data-sc-stage>
-    <div>
-      <h1>Plumbing &amp; heating, <span>day or night.</span></h1>
-      <p class="sub">24/7 emergency service across Southern Fairfield County and Westchester, from a master plumber with 19+ years in the trade.</p>
-      <a class="phone" href="tel:+12034281748"><small>Call now, any hour</small><b>(203) 428-1748</b></a>
+<main id="top">
+<section class="hero">
+  <div class="wrap top">
+    <h1>Plumbing and heating, <span>any hour of the day.</span></h1>
+    <div class="side">
+      <p>24/7 emergency service across Southern Fairfield County and Westchester, from a master plumber with 19+ years in the trade.</p>
+      <a class="phone" href="tel:+12034281748"><small>Call now, day or night</small><b>(203) 428-1748</b></a>
       <span class="alt">Westchester line: <a href="tel:+19147277347">(914) 727-7347</a></span>
     </div>
-    <div class="gauge"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EeX2Tx9cVg2URO3QfdOMI072AG/hf_20261203_143051_fe37a5ae-491e-4c4a-8511-342bc5f73daf.png" alt="A brass boiler gauge on copper pipes" width="1024" height="1024" fetchpriority="high"></div>
+  </div>
+  <div class="opener">
+    <figure><img decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fopt%2Ffairconn-plumbing-and-heating-homepage-hero-1920w.png&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fopt%2Ffairconn-plumbing-and-heating-homepage-hero-1920w.png&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fopt%2Ffairconn-plumbing-and-heating-homepage-hero-1920w.png&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fopt%2Ffairconn-plumbing-and-heating-homepage-hero-1920w.png&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fopt%2Ffairconn-plumbing-and-heating-homepage-hero-1920w.png&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="A FAIRCONN Plumbing and Heating van beside polished pipes and valves" width="1920" height="1080" fetchpriority="high"></figure>
   </div>
 </section>
 
 <section class="wrap" aria-label="How FAIRCONN works">
-  <div class="readouts" data-sc-stagger="80">
-    <div><b>24/7</b><span>Emergency service</span></div>
-    <div><b>24 hrs</b><span>Free estimates within a day</span></div>
-    <div><b>$0</b><span>Overtime fees</span></div>
-    <div><b>1 yr</b><span>Labor warranty</span></div>
+  <div class="readouts">
+    <div class="rv"><b>24/7</b><span>Emergency service</span></div>
+    <div class="rv"><b>24 hrs</b><span>Free estimates within a day</span></div>
+    <div class="rv"><b>$0</b><span>Overtime fees</span></div>
+    <div class="rv"><b>1 year</b><span>Labor warranty</span></div>
   </div>
 </section>
 
-<section class="svc" data-sc-act="pan" data-sc-span="2.2" aria-label="Services">
-  <div data-sc-stage>
-    <h2>What we fix and install</h2>
-    <div class="rail" data-sc-pan="0.05">
-      <article class="card"><figure><img src="https://le-cdn.hibuwebsites.com/8d7432b83fd3472da357a60f5de8c210/dms3rep/multi/opt/boiler-and-radiator-plumbing-hero-01-fairconn-plumbing-and-heating-664w.jpg" alt="Boiler and radiator work" loading="lazy"></figure><h3>Boilers &amp; radiators</h3><p>Boiler and radiator plumbing.</p></article>
-      <article class="card"><figure><img src="https://le-cdn.hibuwebsites.com/8d7432b83fd3472da357a60f5de8c210/dms3rep/multi/opt/water-heater-services-hero-fairconn-plumbing-and-heating-664w.jpg" alt="Water heater service" loading="lazy"></figure><h3>Water heaters</h3><p>Water heater service, including Navien installs.</p></article>
-      <article class="card"><figure><img src="https://le-cdn.hibuwebsites.com/8d7432b83fd3472da357a60f5de8c210/dms3rep/multi/opt/drains-and-pipes-hero-fairconn-plumbing-and-heating-664w.jpg" alt="Drain and pipe work" loading="lazy"></figure><h3>Drains &amp; pipes</h3><p>Drain and pipe service.</p></article>
-      <article class="card"><figure><img src="https://le-cdn.hibuwebsites.com/8d7432b83fd3472da357a60f5de8c210/dms3rep/multi/opt/appliance-installation-664w.jpg" alt="Appliance installation" loading="lazy"></figure><h3>Appliance installation</h3><p>Hookups and installs.</p></article>
-      <article class="card"><figure><img src="https://le-cdn.hibuwebsites.com/8d7432b83fd3472da357a60f5de8c210/dms3rep/multi/opt/specialized-plumbing-services-hero-fairconn-plumbing-and-heating-664w.jpg" alt="Specialized plumbing" loading="lazy"></figure><h3>Specialized plumbing</h3><p>Specialized plumbing services.</p></article>
-    </div>
-  </div>
+<section class="wrap svc" aria-label="Services">
+  <h2 class="rv">What we fix and install</h2>
+  <ol class="stack">
+    <li style="--i:0"><article class="card"><figure><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fboiler-and-radiator-plumbing-hero-01-fairconn-plumbing-and-heating.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fboiler-and-radiator-plumbing-hero-01-fairconn-plumbing-and-heating.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fboiler-and-radiator-plumbing-hero-01-fairconn-plumbing-and-heating.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fboiler-and-radiator-plumbing-hero-01-fairconn-plumbing-and-heating.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fboiler-and-radiator-plumbing-hero-01-fairconn-plumbing-and-heating.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Boiler and radiator work" sizes="(max-width:900px) 100vw, 50vw"></figure><div class="txt"><h3>Boilers &amp; radiators</h3><p>Boiler and radiator plumbing, with 24/7 emergency service.</p></div></article></li>
+    <li style="--i:1"><article class="card"><figure><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fwater-heater-services-hero-fairconn-plumbing-and-heating.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fwater-heater-services-hero-fairconn-plumbing-and-heating.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fwater-heater-services-hero-fairconn-plumbing-and-heating.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fwater-heater-services-hero-fairconn-plumbing-and-heating.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fwater-heater-services-hero-fairconn-plumbing-and-heating.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Water heater service" sizes="(max-width:900px) 100vw, 50vw"></figure><div class="txt"><h3>Water heaters</h3><p>Water heater service and installation, including Navien installs.</p></div></article></li>
+    <li style="--i:2"><article class="card"><figure><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fdrains-and-pipes-hero-fairconn-plumbing-and-heating.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fdrains-and-pipes-hero-fairconn-plumbing-and-heating.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fdrains-and-pipes-hero-fairconn-plumbing-and-heating.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fdrains-and-pipes-hero-fairconn-plumbing-and-heating.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fdrains-and-pipes-hero-fairconn-plumbing-and-heating.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Drain and pipe work" sizes="(max-width:900px) 100vw, 50vw"></figure><div class="txt"><h3>Drains &amp; pipes</h3><p>Drain and pipe service.</p></div></article></li>
+    <li style="--i:3"><article class="card"><figure><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fappliance-installation.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fappliance-installation.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fappliance-installation.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fappliance-installation.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fappliance-installation.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Appliance installation" sizes="(max-width:900px) 100vw, 50vw"></figure><div class="txt"><h3>Appliance installation</h3><p>Appliance hookups and installs.</p></div></article></li>
+    <li style="--i:4"><article class="card"><figure><img loading="lazy" decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fspecialized-plumbing-services-hero-fairconn-plumbing-and-heating.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fspecialized-plumbing-services-hero-fairconn-plumbing-and-heating.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fspecialized-plumbing-services-hero-fairconn-plumbing-and-heating.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fspecialized-plumbing-services-hero-fairconn-plumbing-and-heating.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fle-cdn.hibuwebsites.com%2F8d7432b83fd3472da357a60f5de8c210%2Fdms3rep%2Fmulti%2Fspecialized-plumbing-services-hero-fairconn-plumbing-and-heating.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Specialized plumbing" sizes="(max-width:900px) 100vw, 50vw"></figure><div class="txt"><h3>Specialized plumbing</h3><p>Specialized plumbing services from a licensed master plumber.</p></div></article></li>
+  </ol>
 </section>
 
 <section class="wrap area">
-  <div data-sc-in>
-    <h2>Southern Fairfield County &amp; Westchester</h2>
-    <p>Based at 96 Culloden Road in Stamford, FAIRCONN serves homes across Southern Fairfield County and Westchester.</p>
+  <div class="grid">
+    <div class="rv">
+      <h2>Southern Fairfield County &amp; Westchester</h2>
+      <p class="lead">Based at 96 Culloden Road in Stamford, with free estimates within 24 hours and no overtime fees, day or night.</p>
+    </div>
+    <ul class="facts rv">
+      <li><span>Licensed</span>Master plumber</li>
+      <li><span>Certified</span>LEED Green and EPA RRP</li>
+      <li><span>Experience</span>19+ years</li>
+      <li><span>Warranty</span>One-year labor warranty</li>
+      <li><span>Payment</span>Amex, Apple Pay, cash, check, Discover, Mastercard, PayPal, Visa, Zelle</li>
+    </ul>
   </div>
-  <ul class="facts" data-sc-stagger="60">
-    <li><span>Licensed</span>Master plumber</li>
-    <li><span>Certified</span>LEED Green and EPA RRP</li>
-    <li><span>Experience</span>19+ years</li>
-    <li><span>Payment</span>Amex, Apple Pay, cash, check, Discover, Mastercard, PayPal, Visa, Zelle</li>
-  </ul>
 </section>
 
-<figure class="water">
-  <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EeX2Tx9cVg2URO3QfdOMI072AG/hf_20261203_141251_58460467-2a50-474a-a1a7-88994fc368c7.png" alt="A wall-mounted tankless water heater and pipes" loading="lazy" data-sc-parallax="-0.05">
-  <figcaption>Illustrative image</figcaption>
-</figure>
-
 <section class="contact">
-  <div class="wrap">
-    <h2>Free estimate, within 24 hours.</h2>
-    <div>
+  <div class="wrap grid">
+    <h2 class="rv">Free estimate, within 24 hours.</h2>
+    <div class="rv">
       <ul>
         <li><span>Call</span><a href="tel:+12034281748">(203) 428-1748</a></li>
-        <li><span>Alternate</span><a href="tel:+19147277347">(914) 727-7347</a></li>
+        <li><span>Westchester</span><a href="tel:+19147277347">(914) 727-7347</a></li>
         <li><span>Email</span><a href="mailto:service@fairconn.com">service@fairconn.com</a></li>
         <li><span>Office</span><a href="https://www.google.com/maps/search/?api=1&amp;query=96%20Culloden%20Rd%2C%20Stamford%2C%20CT%2006902" rel="noopener">96 Culloden Rd, Stamford, CT 06902</a></li>
       </ul>
-      <a class="btn" href="https://www.fairconn.com/contact" rel="noopener">Send a message</a>
+      <div class="acts"><a class="btn" href="tel:+12034281748">Call 24/7</a><a class="btn ghost" href="https://www.fairconn.com/contact" rel="noopener">Send a message</a></div>
     </div>
   </div>
 </section>
 </main>
-<footer>FAIRCONN Plumbing and Heating LLC · 96 Culloden Rd, Stamford, CT 06902<br>Concept preview by Isaac Duah-Acheampong, Issachar Solutions. Details and service photos from the business's current public website.</footer>
-<a class="dock" href="tel:+12034281748">Call 24/7 · (203) 428-1748</a>
+<footer>FAIRCONN Plumbing and Heating LLC · 96 Culloden Rd, Stamford, CT 06902<br>Concept preview by Isaac Duah-Acheampong, Issachar Solutions. Details, logo and photos from the business's current public website.</footer>
+<a class="btn dock" href="tel:+12034281748">Call 24/7 · (203) 428-1748</a>
 <script src="../_assets/scrollcraft.js"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>

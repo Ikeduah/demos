@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://wsrv.nl" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Crescent Cleaners · Stamford (concept preview)</title>
@@ -9,27 +10,27 @@
 <style>
 @font-face{font-family:"Red Hat Display";src:url(../_assets/fonts/redhat.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{
-  --white:#fbfcfb; --ink:#0c1f1a; --ink-soft:#4a5f58; --line:#0f7a55; --line-soft:#d9eee5; --mint:#eef7f3;
+  --white:#fbfcfe; --ink:#0b1838; --ink-soft:#4a5674; --line:#1d3fa6; --teal:#1a8fca; --line-soft:#dbe5f7; --mint:#eef3fc;
   --sc-canvas:var(--white); --sc-surface:#fff; --sc-ink:var(--ink); --sc-ink-soft:var(--ink-soft);
   --sc-accent:var(--line); --sc-accent-ink:#fff;
   --sc-font-display:"Red Hat Display",system-ui,sans-serif; --sc-font-text:"Red Hat Display",system-ui,sans-serif;
-  --sc-shadow-color:160 40% 12%;
+  --sc-shadow-color:224 60% 14%;
 }
-.concept{background:var(--ink);color:#dff2ea;font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+.concept{background:var(--ink);color:#dbe5f7;font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
 .wrap{max-width:80rem;margin:0 auto;padding:0 var(--sc-gutter)}
 header.bar{display:flex;justify-content:space-between;align-items:center;padding:1.2rem var(--sc-gutter);max-width:80rem;margin:0 auto}
 .mark{font:800 1.35rem/1 var(--sc-font-display);letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:.55rem}
-.mark i{width:1.5rem;height:1.5rem;border-radius:50%;box-shadow:inset -.45rem 0 0 0 var(--line);display:inline-block}
+.mark i{width:1.5rem;height:1.5rem;border-radius:50%;box-shadow:inset -.45rem 0 0 0 var(--teal);display:inline-block}
 header nav{display:flex;gap:1.6rem;font-weight:600;font-size:.95rem}
 header nav a{text-decoration:none;color:var(--ink-soft)}header nav a:hover{color:var(--line)}
 
-.hero{padding:clamp(2rem,6vw,5rem) 0 clamp(2.5rem,6vw,4.5rem)}
+.hero{padding-block:clamp(2rem,6vw,5rem) clamp(2.5rem,6vw,4.5rem)}
 .hero h1{font:800 clamp(2.8rem,7.4vw,6.4rem)/.95 var(--sc-font-display);letter-spacing:-.035em;margin:0;max-width:14ch;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--line)}
 .hero p{font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--ink-soft);max-width:46ch;margin:1.4rem 0 0}
 .acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.2rem;padding:0 1.5rem;border-radius:999px;background:var(--line);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,transform .15s var(--sc-ease-out)}
-.btn:hover{background:#0b6545}.btn:active{transform:translateY(1px)}
+.btn:hover{background:#16318a}.btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--ink) 25%,transparent)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--line);color:var(--line)}
 
@@ -43,6 +44,7 @@ header nav a{text-decoration:none;color:var(--ink-soft)}header nav a:hover{color
 .route b{display:block;font:800 clamp(1rem,1.7vw,1.35rem)/1.1 var(--sc-font-display);letter-spacing:-.01em}
 .route span{display:block;font-size:.82rem;color:var(--ink-soft);margin-top:.3rem}
 .route figcaption{margin-top:1.6rem;font-weight:600;color:var(--line)}
+.route li.hub::before{border-color:var(--teal);background:var(--teal);box-shadow:0 0 0 5px #fff,0 0 0 8px var(--teal)}
 
 /* photo strip, their own pictures */
 .strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.75rem;padding:0 var(--sc-gutter);max-width:90rem;margin:0 auto}
@@ -81,7 +83,7 @@ header nav a{text-decoration:none;color:var(--ink-soft)}header nav a:hover{color
 .close{background:var(--line);color:#fff;padding-block:var(--sc-section)}
 .close .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:3rem;align-items:end}
 .close h2{color:#fff;margin-bottom:1rem}
-.close p{color:#d6f0e5;max-width:46ch;margin:0;font-size:1.15rem}
+.close p{color:#d3def6;max-width:46ch;margin:0;font-size:1.15rem}
 .close .btn{background:#fff;color:var(--line)}.close .btn:hover{background:var(--mint)}
 .close address{font-style:normal;font-size:1.3rem;font-weight:700;line-height:1.4}
 .close address a{color:#fff}
@@ -98,7 +100,7 @@ footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;c
   .strip{grid-template-columns:1fr 1fr}.strip figure:first-child{grid-column:1/-1;aspect-ratio:16/10}
   .branches,.tailor .wrap,.gown,.close .wrap{grid-template-columns:minmax(0,1fr)}
   .gown figure{aspect-ratio:4/3}
-  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 12px 30px -10px hsl(160 60% 10% / .6)}
+  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 12px 30px -10px hsl(224 60% 10% / .6)}
 }
 </style>
 </head>
@@ -111,15 +113,16 @@ footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;c
 <main id="top">
 <section class="wrap hero">
   <h1>Free pickup &amp; delivery from <em>Crescent Street</em>.</h1>
-  <p>Dry cleaning, laundry, eco-friendly SystemK4 cleaning and in-house tailoring at 67 Crescent St, Stamford. We bring it to your door in six towns.</p>
+  <p>Dry cleaning, laundry, eco-friendly SystemK4 cleaning and tailoring at 48 Crescent St, Stamford. We bring it to your door in six towns.</p>
   <div class="acts">
     <a class="btn" href="https://crescentdrycleaners.com/index.htm#map" rel="noopener">Sign up for pickup</a>
-    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=67%20Crescent%20St%2C%20Stamford%2C%20CT" rel="noopener">Visit the shop</a>
+    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=48%20Crescent%20St%2C%20Stamford%2C%20CT%2006906" rel="noopener">Visit the shop</a>
+    <a class="btn ghost" href="tel:+12033230507">Call 203-323-0507</a>
   </div>
   <figure class="route" aria-label="Free pickup and delivery towns">
     <ol data-sc-stagger="90">
       <li><b>Greenwich</b><span>Free pickup</span></li>
-      <li class="hub"><b>Stamford</b><span>67 Crescent St</span></li>
+      <li class="hub"><b>Stamford</b><span>48 Crescent St</span></li>
       <li><b>Darien</b><span>Free pickup</span></li>
       <li><b>New Canaan</b><span>Free pickup</span></li>
       <li><b>Westport</b><span>Free pickup</span></li>
@@ -129,9 +132,9 @@ footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;c
 </section>
 
 <section class="strip" data-sc-act="flow" aria-label="Photos from Crescent Cleaners">
-  <figure><img src="https://crescentdrycleaners.com/images/building.jpg" alt="Crescent Cleaners shop on Crescent Street" data-sc-parallax="-0.06" width="1200" height="800"></figure>
-  <figure><img src="https://crescentdrycleaners.com/images/delivery.jpg" alt="Crescent Cleaners pickup and delivery" loading="lazy" data-sc-parallax="-0.1"></figure>
-  <figure><img src="https://crescentdrycleaners.com/images/linens-0124.jpg" alt="Linens cleaned at Crescent Cleaners" loading="lazy" data-sc-parallax="-0.14"></figure>
+  <figure><img loading="lazy" decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Fbuilding.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Fbuilding.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Fbuilding.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Fbuilding.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Fbuilding.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Crescent Cleaners shop on Crescent Street" data-sc-parallax="-0.06" width="1200" height="800"></figure>
+  <figure><img decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Fdelivery.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Fdelivery.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Fdelivery.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Fdelivery.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Fdelivery.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Crescent Cleaners pickup and delivery" loading="lazy" data-sc-parallax="-0.1"></figure>
+  <figure><img decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Flinens-0124.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Flinens-0124.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Flinens-0124.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Flinens-0124.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Flinens-0124.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Linens cleaned at Crescent Cleaners" loading="lazy" data-sc-parallax="-0.14"></figure>
 </section>
 
 <section class="wrap lines" id="services">
@@ -159,7 +162,7 @@ footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;c
 
 <section class="tailor" id="tailoring">
   <div class="wrap">
-    <figure><img src="https://crescentdrycleaners.com/images/tailor.jpg" alt="Tailoring at Crescent Cleaners" loading="lazy"></figure>
+    <figure><img decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Ftailor.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Ftailor.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Ftailor.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Ftailor.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Ftailor.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Tailoring at Crescent Cleaners" loading="lazy"></figure>
     <div data-sc-in>
       <h2>Tony the Tailor</h2>
       <p>Bring alterations to the shop during tailoring drop-off hours, or call Tony to set up a fitting.</p>
@@ -173,7 +176,7 @@ footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;c
 </section>
 
 <section class="wrap gown">
-  <figure><img src="https://crescentdrycleaners.com/images/wedding-gown.jpg" alt="Wedding gown cleaning and preservation" loading="lazy"></figure>
+  <figure><img decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Fwedding-gown.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Fwedding-gown.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Fwedding-gown.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Fwedding-gown.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fcrescentdrycleaners.com%2Fimages%2Fwedding-gown.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Wedding gown cleaning and preservation" loading="lazy"></figure>
   <div data-sc-in>
     <h2>Wedding gowns, cleaned and preserved</h2>
     <p>Crescent cleans wedding gowns and preserves them, alongside everyday dry cleaning and laundry.</p>
@@ -187,11 +190,11 @@ footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;c
       <p>Use Crescent's form to sign up for pickup and delivery, or to send a comment or question.</p>
       <div class="acts"><a class="btn" href="https://crescentdrycleaners.com/index.htm#map" rel="noopener">Open the pickup form</a></div>
     </div>
-    <address>Crescent Cleaners<br><a href="https://www.google.com/maps/search/?api=1&amp;query=67%20Crescent%20St%2C%20Stamford%2C%20CT" rel="noopener">67 Crescent St, Stamford, CT</a></address>
+    <address>Crescent Cleaners<br><a href="https://www.google.com/maps/search/?api=1&amp;query=48%20Crescent%20St%2C%20Stamford%2C%20CT%2006906" rel="noopener">48 Crescent St, Stamford, CT 06906</a><br><a href="tel:+12033230507">203-323-0507</a></address>
   </div>
 </section>
 </main>
-<footer>Crescent Cleaners · 67 Crescent St, Stamford, CT<br>Concept preview by Isaac Duah-Acheampong, Issachar Solutions. Details and photos from the business's current public website.</footer>
+<footer>Crescent Cleaners · 48 Crescent St, Stamford, CT 06906<br>Concept preview by Isaac Duah-Acheampong, Issachar Solutions. Details and photos from the business's current public website.</footer>
 <a class="btn dock" href="https://crescentdrycleaners.com/index.htm#map" rel="noopener">Sign up for free pickup</a>
 <script src="../_assets/scrollcraft.js"></script>
 <script>ScrollCraft.mount(document.body)</script>
