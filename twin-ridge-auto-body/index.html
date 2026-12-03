@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Twin Ridge Auto Body · Stamford (concept preview)</title>
+<link rel="stylesheet" href="../_assets/scrollcraft.css">
+<style>
+@font-face{font-family:"Barlow Condensed";src:url(../_assets/fonts/barlow-condensed-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(../_assets/fonts/barlow-condensed-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(../_assets/fonts/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(../_assets/fonts/barlow-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --primer:#c7cacc; --primer-2:#b6babd; --primer-3:#e1e3e4; --tape:#2f6fd6; --tape-2:#2559ad; --ink:#121416; --ink-soft:#43494e;
+  --sc-canvas:var(--primer); --sc-surface:var(--primer-3); --sc-ink:var(--ink); --sc-ink-soft:var(--ink-soft);
+  --sc-accent:var(--tape); --sc-accent-ink:#fff;
+  --sc-font-display:"Barlow Condensed",system-ui,sans-serif; --sc-font-text:"Barlow",system-ui,sans-serif;
+  --sc-shadow-color:210 10% 25%;
+}
+.concept{background:var(--ink);color:#d7dadc;font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+.wrap{max-width:86rem;margin:0 auto;padding:0 var(--sc-gutter)}
+.tape{display:inline-block;background:var(--tape);color:#fff;font:700 1.05rem/1 var(--sc-font-display);letter-spacing:.06em;text-transform:uppercase;padding:.5rem .75rem .45rem;
+  clip-path:polygon(0 6%,3% 0,97% 4%,100% 0,99% 94%,100% 100%,2% 96%,0 100%);box-shadow:0 2px 4px hsl(210 40% 20% / .25)}
+
+.hero{padding:clamp(1.5rem,4vw,3.5rem) var(--sc-gutter) clamp(2rem,4vw,3rem);max-width:92rem;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(1.5rem,4vw,4rem);align-items:end}
+.plate{display:inline-block;background:#fff;padding:.7rem 1rem;position:relative;margin-bottom:1.6rem;transform:rotate(-1.2deg);box-shadow:0 8px 20px -12px hsl(210 20% 20% / .6)}
+.plate img{height:54px;width:auto;display:block}
+.plate::before,.plate::after{content:"";position:absolute;top:-10px;width:56px;height:20px;background:color-mix(in oklab,var(--tape) 88%,transparent)}
+.plate::before{left:-14px;transform:rotate(-24deg)}.plate::after{right:-14px;transform:rotate(22deg)}
+.hero h1{font:700 clamp(3.4rem,9vw,8.4rem)/.86 var(--sc-font-display);text-transform:uppercase;letter-spacing:-.01em;margin:0}
+.hero h1 span{color:var(--tape)}
+.hero p{font-size:1.15rem;color:var(--ink-soft);max-width:34ch;margin:0 0 1.4rem}
+.btn{display:flex;align-items:center;justify-content:center;min-height:3.4rem;padding:0 1.4rem;background:var(--ink);color:#fff;font:700 1.25rem/1 var(--sc-font-display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .2s,transform .16s var(--sc-ease-out)}
+.btn:hover{background:#2a2f33}.btn:active{transform:translateY(1px)}
+.btn.blue{background:var(--tape)}.btn.blue:hover{background:var(--tape-2)}
+.acts{display:grid;gap:.6rem}
+
+/* the estimate drawing */
+.sheet{position:relative;max-width:92rem;margin:0 auto clamp(3rem,6vw,5rem);padding:0 var(--sc-gutter)}
+.sheet .paper{position:relative;background:var(--primer-3);aspect-ratio:16/9;overflow:hidden;box-shadow:0 30px 60px -36px hsl(210 20% 15% / .7)}
+.sheet .paper img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.labels{position:absolute;inset:0;pointer-events:none}
+.labels .tape{position:absolute;font-size:clamp(.78rem,1.3vw,1.1rem)}
+.labels .tape:nth-child(1){left:4%;top:7%;rotate:-3deg}
+.labels .tape:nth-child(2){left:36%;top:5%;rotate:2deg}
+.labels .tape:nth-child(3){right:5%;top:9%;rotate:-2deg}
+.labels .tape:nth-child(4){left:3%;top:46%;rotate:2deg}
+.labels .tape:nth-child(5){right:3%;top:44%;rotate:3deg}
+.labels .tape:nth-child(6){left:6%;bottom:9%;rotate:-2deg}
+.labels .tape:nth-child(7){left:33%;bottom:6%;rotate:1deg}
+.labels .tape:nth-child(8){left:58%;bottom:8%;rotate:-3deg}
+.labels .tape:nth-child(9){right:4%;bottom:12%;rotate:2deg}
+.sheet small{display:block;margin-top:.6rem;color:var(--ink-soft);font-size:.8rem}
+
+.work{padding-block:var(--sc-section);background:var(--ink);color:#eef0f1}
+.work h2,.visit h2{font:700 clamp(2.8rem,6.4vw,5.6rem)/.88 var(--sc-font-display);text-transform:uppercase;margin:0 0 2rem}
+.shots{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto auto;gap:1rem}
+.shots figure{margin:0;position:relative;background:#2a2f33;overflow:hidden}
+.shots figure:first-child{grid-row:span 2}
+.shots img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.shots figure:first-child img{aspect-ratio:auto;min-height:100%}
+.shots figcaption{position:absolute;left:1rem;bottom:1rem}
+
+.visit{padding-block:var(--sc-section)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.visit p{font-size:1.12rem;color:var(--ink-soft);max-width:40ch;margin:0 0 1.6rem}
+.visit ul{list-style:none;margin:0;padding:0}
+.visit li{display:grid;grid-template-columns:6rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:2px solid var(--primer-2);font-size:1.15rem;font-weight:600}
+.visit li span{font-weight:400;color:var(--ink-soft);font-size:.95rem}
+.visit a{color:var(--ink)}
+footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;color:var(--ink-soft)}
+.dock{display:none}
+@media (max-width:860px){
+  .hero,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  .sheet .paper{aspect-ratio:4/3}
+  .labels .tape{font-size:.72rem;padding:.35rem .5rem .3rem}
+  .shots{grid-template-columns:minmax(0,1fr)}.shots figure:first-child{grid-row:auto}
+  .shots figure:first-child img{aspect-ratio:4/3}
+  .visit li{grid-template-columns:5rem 1fr}
+  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 12px 30px -10px hsl(210 30% 10% / .7)}
+}
+</style>
+</head>
+<body>
+<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of Twin Ridge Auto Body.</div>
+<main>
+<section class="hero">
+  <div>
+    <span class="plate"><img src="https://www.twinridgeautobody.net/custom/logo.png" alt="Twin Ridge Auto Body"></span>
+    <h1>Collision repair to <span>classic restoration.</span></h1>
+  </div>
+  <div data-sc-in>
+    <p>Auto body and repair at 22 Fahey Street in Stamford, since 1996.</p>
+    <div class="acts">
+      <a class="btn blue" href="tel:+12033276224">Call 203-327-6224</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=22%20Fahey%20St%2C%20Stamford%2C%20CT%2006907" rel="noopener">Directions</a>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" data-sc-act="flow" aria-label="Services">
+  <div class="paper">
+    <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EeX2Tx9cVg2URO3QfdOMI072AG/hf_20261203_143050_f98cd5b5-fc45-4b76-ae23-e25ee1df3402.png" alt="Line drawing of a car on primer-grey paper with blue tape" data-sc-reveal="right" data-sc-reveal-at="0 0.35">
+    <ul class="labels" data-sc-stagger="110" style="list-style:none;margin:0;padding:0">
+      <li class="tape">Paint &amp; refinishing</li>
+      <li class="tape">Auto glass</li>
+      <li class="tape">Collision repair</li>
+      <li class="tape">Brakes</li>
+      <li class="tape">Transmission</li>
+      <li class="tape">Alignment &amp; suspension</li>
+      <li class="tape">Maintenance</li>
+      <li class="tape">Classic restoration</li>
+      <li class="tape">Fleet service</li>
+    </ul>
+  </div>
+  <small>Illustration. Services as listed on twinridgeautobody.net.</small>
+</section>
+
+<section class="work">
+  <div class="wrap">
+    <h2>From the shop</h2>
+    <div class="shots" data-sc-stagger="90">
+      <figure><img src="https://www.twinridgeautobody.net/custom/our-shop-stamford-ct.png" alt="Twin Ridge Auto Body shop in Stamford" loading="lazy"><figcaption><span class="tape">Our shop</span></figcaption></figure>
+      <figure><img src="https://www.twinridgeautobody.net/custom/before-after-stamford-auto-body-repair.png" alt="A car before and after body repair" loading="lazy"><figcaption><span class="tape">Before &amp; after</span></figcaption></figure>
+      <figure><img src="https://www.twinridgeautobody.net/custom/classic-restore-stamford-ct.png" alt="Classic car restoration" loading="lazy"><figcaption><span class="tape">Classic restoration</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="visit">
+  <div class="wrap">
+    <div>
+      <h2>Ask an expert</h2>
+      <p>Have a question about a repair? Send it through the shop's Ask an Expert form, or call.</p>
+      <a class="btn blue" href="https://www.twinridgeautobody.net/Stamford-auto-body-repair-shop.php" rel="noopener" style="max-width:22rem">Ask a question</a>
+    </div>
+    <ul>
+      <li><span>Phone</span><a href="tel:+12033276224">203-327-6224</a></li>
+      <li><span>Address</span><a href="https://www.google.com/maps/search/?api=1&amp;query=22%20Fahey%20St%2C%20Stamford%2C%20CT%2006907" rel="noopener">22 Fahey St, Stamford, CT 06907</a></li>
+      <li><span>Since</span>1996</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>Twin Ridge Auto Body · 22 Fahey St, Stamford, CT 06907<br>Concept preview by Isaac Duah-Acheampong, Issachar Solutions. Details, logo and photos from the business's current public website.</footer>
+<a class="btn blue dock" href="tel:+12033276224">Call Twin Ridge · 203-327-6224</a>
+<script src="../_assets/scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body)</script>
+</body>
+</html>

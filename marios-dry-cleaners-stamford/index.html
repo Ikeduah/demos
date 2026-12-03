@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mario's Professional Dry Cleaning &amp; Laundry · Stamford (concept preview)</title>
+<link rel="stylesheet" href="../_assets/scrollcraft.css">
+<style>
+@font-face{font-family:"Barlow Condensed";src:url(../_assets/fonts/barlow-condensed-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(../_assets/fonts/barlow-condensed-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(../_assets/fonts/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(../_assets/fonts/barlow-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --pink:#f4c6cf; --pink-deep:#e9a9b7; --paper:#fbe3e8;
+  --navy:#1b2647; --navy-soft:#46507a; --red:#c8202f;
+  --sc-canvas:var(--pink); --sc-surface:var(--paper); --sc-ink:var(--navy); --sc-ink-soft:var(--navy-soft);
+  --sc-accent:var(--red); --sc-accent-ink:#fff;
+  --sc-font-display:"Barlow Condensed",system-ui,sans-serif; --sc-font-text:"Barlow",system-ui,sans-serif;
+  --sc-shadow-color:345 40% 30%;
+}
+body{background:var(--pink)}
+.concept{background:var(--navy);color:var(--paper);font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+.wrap{max-width:76rem;margin:0 auto;padding:0 var(--sc-gutter)}
+
+/* the claim ticket */
+.ticket-zone{padding:clamp(1.25rem,4vw,3.5rem) var(--sc-gutter) clamp(3rem,7vw,6rem)}
+.ticket{max-width:76rem;margin:0 auto;display:grid;grid-template-columns:1fr minmax(15rem,22rem);background:var(--paper);
+  box-shadow:0 2px 3px hsl(345 40% 30% / .14),0 24px 50px -18px hsl(345 40% 30% / .45);transform:rotate(-.6deg)}
+.ticket .main{padding:clamp(1.4rem,3.5vw,3rem);position:relative}
+.ticket .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:2px solid var(--navy);padding-bottom:.6rem;
+  font:500 clamp(.85rem,1.6vw,1rem)/1.2 var(--sc-font-display);letter-spacing:.08em;text-transform:uppercase}
+.ticket h1{font:700 clamp(4.2rem,15vw,11.5rem)/.82 var(--sc-font-display);letter-spacing:-.02em;margin:1.4rem 0 .2rem;text-transform:uppercase}
+.ticket .trade{font:500 clamp(1.15rem,2.6vw,1.9rem)/1.1 var(--sc-font-display);text-transform:uppercase;letter-spacing:.04em;margin:0}
+.lines{margin:2rem 0 0;display:grid;gap:0}
+.lines div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:.7rem 0;border-bottom:1px dashed color-mix(in oklab,var(--navy) 45%,transparent);font-size:1.05rem}
+.lines dt{font:500 .9rem/1.6 var(--sc-font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--navy-soft)}
+.lines dd{margin:0}
+.stamp{position:absolute;right:clamp(1rem,4vw,3rem);top:clamp(4.5rem,12vw,8rem);transform:rotate(-9deg);border:3px solid var(--red);color:var(--red);
+  padding:.5rem .9rem .45rem;font:700 clamp(1.1rem,2.6vw,1.7rem)/1 var(--sc-font-display);text-transform:uppercase;letter-spacing:.04em;text-align:center;
+  mix-blend-mode:multiply;opacity:.9}
+.stamp small{display:block;font-size:.62em;letter-spacing:.12em;margin-top:.25rem}
+/* perforated stub: the tear-off is the call */
+.stub{position:relative;border-left:3px dotted color-mix(in oklab,var(--navy) 55%,transparent);padding:clamp(1.4rem,3vw,2.4rem);display:flex;flex-direction:column;gap:1rem;justify-content:space-between;
+  background:var(--paper)}
+.stub::before,.stub::after{content:"";position:absolute;left:-14px;width:26px;height:26px;border-radius:50%;background:var(--pink)}
+.stub::before{top:-13px}.stub::after{bottom:-13px}
+.stub .no{font:500 .9rem/1 var(--sc-font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--navy-soft)}
+.stub .num{font:700 clamp(2.3rem,4.4vw,3.2rem)/.95 var(--sc-font-display);color:var(--red);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.btn{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.25rem;padding:0 1.2rem;font:700 1.15rem/1 var(--sc-font-display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
+  background:var(--navy);color:var(--paper);transition:transform .16s var(--sc-ease-out),background .2s}
+.btn:hover{background:#0f1733}.btn:active{transform:translateY(1px)}
+.btn.line{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.btn.line:hover{background:color-mix(in oklab,var(--navy) 8%,transparent)}
+.btn svg{width:1.1rem;height:1.1rem;flex:none}
+
+/* conveyor of hanging tags */
+.rack{background:var(--navy);color:var(--paper)}
+.rack .sc-stage,.rack [data-sc-stage]{display:flex;flex-direction:column;justify-content:center;gap:2.5rem}
+.rack h2{font:700 clamp(2.4rem,6vw,4.6rem)/.92 var(--sc-font-display);text-transform:uppercase;margin:0;padding:0 var(--sc-gutter);max-width:22ch}
+.rail{display:flex;gap:clamp(1rem,2.5vw,2rem);padding:3.2rem var(--sc-gutter) 1rem;position:relative;width:max-content}
+.rail::before{content:"";position:absolute;left:0;right:0;top:1.1rem;height:6px;background:linear-gradient(#c7cbd8,#7d849c);border-radius:3px}
+.tag{position:relative;width:clamp(15rem,24vw,19rem);min-height:17rem;background:var(--paper);color:var(--navy);padding:2.6rem 1.4rem 1.4rem;
+  clip-path:polygon(18% 0,82% 0,100% 12%,100% 100%,0 100%,0 12%);transform-origin:50% -2.2rem}
+.tag:nth-child(odd){background:#fff3c4}.tag:nth-child(3n){background:#cfe6ff}
+.tag::before{content:"";position:absolute;left:50%;top:.9rem;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--navy)}
+.hook{position:absolute;left:50%;top:-2.1rem;width:2px;height:2.4rem;background:#c7cbd8}
+.tag b{display:block;font:700 1.9rem/.95 var(--sc-font-display);text-transform:uppercase;margin-bottom:.8rem}
+.tag p{margin:0;font-size:1rem;line-height:1.5}
+.tag .tno{position:absolute;bottom:1rem;right:1.2rem;font:700 1rem/1 var(--sc-font-display);color:var(--red);letter-spacing:.06em}
+
+/* pressed shirts photo + receipt */
+.press{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:var(--sc-section)}
+.press figure{margin:0}
+.press img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--pink-deep)}
+.press figcaption{font-size:.8rem;color:var(--navy-soft);margin-top:.5rem}
+.receipt{background:var(--paper);padding:2rem 1.8rem 2.4rem;font-size:1.05rem;position:relative;
+  -webkit-mask:radial-gradient(circle at 10px 100%,transparent 9px,#000 9.5px) 0 0/20px 100% repeat-x;mask:radial-gradient(circle at 10px 100%,transparent 9px,#000 9.5px) 0 0/20px 100% repeat-x}
+.receipt h2{font:700 2.4rem/.95 var(--sc-font-display);text-transform:uppercase;margin:0 0 1.2rem}
+.receipt ul{list-style:none;margin:0;padding:0}
+.receipt li{padding:.85rem 0;border-top:1px dashed color-mix(in oklab,var(--navy) 40%,transparent)}
+.receipt q{font-weight:600}
+.receipt .src{display:block;font-size:.85rem;color:var(--navy-soft);margin-top:.3rem}
+
+/* pickup */
+.pickup{background:var(--red);color:#fff;padding-block:var(--sc-section)}
+.pickup .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:end}
+.pickup h2{font:700 clamp(3rem,8vw,6.5rem)/.86 var(--sc-font-display);text-transform:uppercase;margin:0}
+.towns{list-style:none;margin:0;padding:0;font:700 clamp(1.6rem,3.4vw,2.6rem)/1.15 var(--sc-font-display);text-transform:uppercase}
+.towns li{display:flex;justify-content:space-between;border-bottom:2px solid rgb(255 255 255 / .35);padding:.45rem 0}
+.towns li span{font:500 .95rem/2.6 var(--sc-font-display);letter-spacing:.1em;opacity:.85}
+.pickup p{max-width:42ch;margin:1.4rem 0 0;font-size:1.1rem;color:#ffe9ec}
+.pickup .btn{background:#fff;color:var(--red);margin-top:1.6rem;width:max-content}
+.pickup .btn:hover{background:var(--paper)}
+
+footer{padding:2.5rem var(--sc-gutter) 6.5rem;font-size:.85rem;color:var(--navy-soft);text-align:center}
+.callbar{display:none}
+@media (max-width:860px){
+  .ticket{grid-template-columns:1fr;transform:none}
+  .stub{border-left:0;border-top:3px dotted color-mix(in oklab,var(--navy) 55%,transparent)}
+  .stub::before,.stub::after{left:auto;top:-14px;bottom:auto}.stub::before{left:-13px}.stub::after{right:-13px}
+  .stamp{top:auto;bottom:1.2rem;right:1rem;font-size:1rem}
+  .lines div{grid-template-columns:1fr;gap:.15rem}
+  .lines{margin-bottom:4.5rem}
+  .press,.pickup .wrap{grid-template-columns:minmax(0,1fr)}
+  .callbar{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 10px 30px -8px hsl(228 45% 15% / .55)}
+}
+</style>
+</head>
+<body>
+<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of Mario's Professional Dry Cleaning &amp; Laundry.</div>
+
+<main>
+<section class="ticket-zone" aria-label="Mario's claim ticket">
+  <div class="ticket">
+    <div class="main">
+      <div class="row"><span>Claim ticket</span><span>2802 Summer St · Stamford</span></div>
+      <h1>Mario's</h1>
+      <p class="trade">Professional dry cleaning &amp; laundry</p>
+      <div class="stamp" aria-hidden="true">In by 10am<small>Out same day</small></div>
+      <dl class="lines">
+        <div><dt>Same day</dt><dd>In-store same-day service when you drop off by 10am.</dd></div>
+        <div><dt>Pickup</dt><dd>Residential and commercial pickup and delivery.</dd></div>
+        <div><dt>Delivering to</dt><dd>Stamford, Greenwich, Darien and New Canaan.</dd></div>
+      </dl>
+    </div>
+    <div class="stub">
+      <div><div class="no">Call Mario</div><div class="num">203·388·8532</div></div>
+      <div style="display:grid;gap:.6rem">
+        <a class="btn" href="tel:+12033888532"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call now</a>
+        <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=2802%20Summer%20Street%2C%20Stamford%2C%20CT" rel="noopener">Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rack" data-sc-act="pan" data-sc-span="2.4" aria-label="Services">
+  <div data-sc-stage>
+    <h2>What goes on the rack</h2>
+    <div class="rail" data-sc-pan="0.05">
+      <article class="tag"><span class="hook"></span><b>Same-day</b><p>Drop off in store by 10am and it's ready the same day.</p><span class="tno">No. 01</span></article>
+      <article class="tag"><span class="hook"></span><b>Home pickup &amp; delivery</b><p>Residential pickup and delivery service.</p><span class="tno">No. 02</span></article>
+      <article class="tag"><span class="hook"></span><b>Business pickup &amp; delivery</b><p>Commercial pickup and delivery service.</p><span class="tno">No. 03</span></article>
+      <article class="tag"><span class="hook"></span><b>Dry cleaning</b><p>Professional dry cleaning at 2802 Summer Street.</p><span class="tno">No. 04</span></article>
+      <article class="tag"><span class="hook"></span><b>Laundry</b><p>Laundry service alongside dry cleaning.</p><span class="tno">No. 05</span></article>
+      <article class="tag"><span class="hook"></span><b>Recycling</b><p>Mario's lists recycling among its services. Ask in store for details.</p><span class="tno">No. 06</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="wrap press">
+  <figure>
+    <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EeX2Tx9cVg2URO3QfdOMI072AG/hf_20261203_141249_b5d93e49-9fb2-4948-ba88-c0b3c30ff2c9.png" alt="Pressed shirts on hangers" loading="lazy" width="1200" height="896">
+    <figcaption>Illustrative image, not a photo of Mario's.</figcaption>
+  </figure>
+  <div class="receipt" data-sc-in>
+    <h2>From Mario's own site</h2>
+    <ul>
+      <li><q>Voted #1 in Fairfield County for Quality and Value</q><span class="src">Quality Cleaning Council, as listed on mariosdrycleanersstamford.com</span></li>
+      <li>Over 50 years of combined experience<span class="src">As listed on mariosdrycleanersstamford.com</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="pickup" id="pickup">
+  <div class="wrap">
+    <div>
+      <h2>We come to you</h2>
+      <p>Pickup and delivery for homes and businesses. Call to set it up, or send Mario a message and he'll get back to you.</p>
+      <a class="btn" href="http://www.mariosdrycleanersstamford.com/contact-marios-cleaners.html" rel="noopener">Send Mario a message</a>
+    </div>
+    <ul class="towns" data-sc-stagger="70">
+      <li>Stamford <span>Home base</span></li>
+      <li>Greenwich <span>Pickup &amp; delivery</span></li>
+      <li>Darien <span>Pickup &amp; delivery</span></li>
+      <li>New Canaan <span>Pickup &amp; delivery</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>Mario's Professional Dry Cleaning &amp; Laundry · 2802 Summer Street, Stamford, CT · 203-388-8532<br>Concept preview by Isaac Duah-Acheampong, Issachar Solutions. Details from the business's current public website.</footer>
+<a class="btn callbar" href="tel:+12033888532">Call Mario's · 203-388-8532</a>
+<script src="../_assets/scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body)</script>
+</body>
+</html>

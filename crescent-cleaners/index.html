@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Crescent Cleaners · Stamford (concept preview)</title>
+<link rel="stylesheet" href="../_assets/scrollcraft.css">
+<style>
+@font-face{font-family:"Red Hat Display";src:url(../_assets/fonts/redhat.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  --white:#fbfcfb; --ink:#0c1f1a; --ink-soft:#4a5f58; --line:#0f7a55; --line-soft:#d9eee5; --mint:#eef7f3;
+  --sc-canvas:var(--white); --sc-surface:#fff; --sc-ink:var(--ink); --sc-ink-soft:var(--ink-soft);
+  --sc-accent:var(--line); --sc-accent-ink:#fff;
+  --sc-font-display:"Red Hat Display",system-ui,sans-serif; --sc-font-text:"Red Hat Display",system-ui,sans-serif;
+  --sc-shadow-color:160 40% 12%;
+}
+.concept{background:var(--ink);color:#dff2ea;font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+.wrap{max-width:80rem;margin:0 auto;padding:0 var(--sc-gutter)}
+header.bar{display:flex;justify-content:space-between;align-items:center;padding:1.2rem var(--sc-gutter);max-width:80rem;margin:0 auto}
+.mark{font:800 1.35rem/1 var(--sc-font-display);letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:.55rem}
+.mark i{width:1.5rem;height:1.5rem;border-radius:50%;box-shadow:inset -.45rem 0 0 0 var(--line);display:inline-block}
+header nav{display:flex;gap:1.6rem;font-weight:600;font-size:.95rem}
+header nav a{text-decoration:none;color:var(--ink-soft)}header nav a:hover{color:var(--line)}
+
+.hero{padding:clamp(2rem,6vw,5rem) 0 clamp(2.5rem,6vw,4.5rem)}
+.hero h1{font:800 clamp(2.8rem,7.4vw,6.4rem)/.95 var(--sc-font-display);letter-spacing:-.035em;margin:0;max-width:14ch;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--line)}
+.hero p{font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--ink-soft);max-width:46ch;margin:1.4rem 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.2rem;padding:0 1.5rem;border-radius:999px;background:var(--line);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,transform .15s var(--sc-ease-out)}
+.btn:hover{background:#0b6545}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--ink) 25%,transparent)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--line);color:var(--line)}
+
+/* the route: six towns on one line */
+.route{margin-top:clamp(3rem,6vw,5rem);position:relative}
+.route ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+.route ol::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:1.05rem;height:10px;border-radius:5px;background:var(--line)}
+.route li{position:relative;text-align:center;padding-top:3rem}
+.route li::before{content:"";position:absolute;left:50%;top:.55rem;width:1.5rem;height:1.5rem;margin-left:-.75rem;border-radius:50%;background:#fff;border:5px solid var(--ink)}
+.route li.hub::before{width:2.2rem;height:2.2rem;margin-left:-1.1rem;top:.2rem;border-color:var(--line);background:var(--line);box-shadow:0 0 0 5px #fff,0 0 0 8px var(--line)}
+.route b{display:block;font:800 clamp(1rem,1.7vw,1.35rem)/1.1 var(--sc-font-display);letter-spacing:-.01em}
+.route span{display:block;font-size:.82rem;color:var(--ink-soft);margin-top:.3rem}
+.route figcaption{margin-top:1.6rem;font-weight:600;color:var(--line)}
+
+/* photo strip, their own pictures */
+.strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.75rem;padding:0 var(--sc-gutter);max-width:90rem;margin:0 auto}
+.strip figure{margin:0;overflow:hidden;border-radius:14px;background:var(--line-soft);aspect-ratio:4/5}
+.strip figure:first-child{aspect-ratio:auto}
+.strip img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+
+/* services as a line map */
+.lines{padding-block:var(--sc-section)}
+.lines h2,.tailor h2,.close h2{font:800 clamp(2.2rem,4.8vw,3.8rem)/1 var(--sc-font-display);letter-spacing:-.03em;margin:0 0 2.5rem;max-width:18ch}
+.branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,4vw,4rem) clamp(2rem,6vw,6rem)}
+.branch h3{font:800 1.05rem/1 var(--sc-font-display);text-transform:uppercase;letter-spacing:.08em;color:var(--line);margin:0 0 1rem}
+.branch ul{list-style:none;margin:0;padding:0 0 0 1.6rem;border-left:6px solid var(--line)}
+.branch li{position:relative;padding:.6rem 0 .9rem}
+.branch li::before{content:"";position:absolute;left:calc(-1.6rem - 6px - 6px);top:.85rem;width:.9rem;height:.9rem;border-radius:50%;background:#fff;border:4px solid var(--ink)}
+.branch li b{display:block;font-size:1.2rem;font-weight:700}
+.branch li span{color:var(--ink-soft)}
+
+/* tailor */
+.tailor{background:var(--mint);padding-block:var(--sc-section)}
+.tailor .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.tailor figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--line-soft)}
+.tailor img{width:100%;height:100%;object-fit:cover}
+.hours{width:100%;border-collapse:collapse;font-size:1.1rem;margin:0 0 1.8rem;font-variant-numeric:tabular-nums}
+.hours th{text-align:left;font-weight:500;color:var(--ink-soft);padding:.8rem 0;border-bottom:1px solid color-mix(in oklab,var(--ink) 14%,transparent)}
+.hours td{text-align:right;font-weight:700;padding:.8rem 0;border-bottom:1px solid color-mix(in oklab,var(--ink) 14%,transparent)}
+.tailor p{color:var(--ink-soft);margin:0 0 1.4rem;max-width:44ch}
+
+/* gown */
+.gown{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:var(--sc-section)}
+.gown figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:var(--line-soft)}
+.gown img{width:100%;height:100%;object-fit:cover}
+.gown h2{font:800 clamp(2.2rem,4.8vw,3.8rem)/1 var(--sc-font-display);letter-spacing:-.03em;margin:0 0 1rem}
+.gown p{color:var(--ink-soft);font-size:1.15rem;max-width:40ch;margin:0}
+
+.close{background:var(--line);color:#fff;padding-block:var(--sc-section)}
+.close .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:3rem;align-items:end}
+.close h2{color:#fff;margin-bottom:1rem}
+.close p{color:#d6f0e5;max-width:46ch;margin:0;font-size:1.15rem}
+.close .btn{background:#fff;color:var(--line)}.close .btn:hover{background:var(--mint)}
+.close address{font-style:normal;font-size:1.3rem;font-weight:700;line-height:1.4}
+.close address a{color:#fff}
+footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;color:var(--ink-soft)}
+.dock{display:none}
+@media (max-width:860px){
+  header nav{display:none}
+  .route ol{grid-template-columns:1fr;gap:0;padding-left:.2rem}
+  .route ol::before{left:.85rem;right:auto;top:1rem;bottom:1rem;width:8px;height:auto}
+  .route li{text-align:left;padding:.55rem 0 .55rem 3rem}
+  .route li::before{left:.55rem;top:.7rem;margin:0}
+  .route li.hub::before{left:.25rem;top:.45rem;margin:0}
+  .route b,.route span{display:inline}.route span{margin-left:.5rem}
+  .strip{grid-template-columns:1fr 1fr}.strip figure:first-child{grid-column:1/-1;aspect-ratio:16/10}
+  .branches,.tailor .wrap,.gown,.close .wrap{grid-template-columns:minmax(0,1fr)}
+  .gown figure{aspect-ratio:4/3}
+  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 12px 30px -10px hsl(160 60% 10% / .6)}
+}
+</style>
+</head>
+<body>
+<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of Crescent Cleaners.</div>
+<header class="bar">
+  <a class="mark" href="#top"><i aria-hidden="true"></i>Crescent Cleaners</a>
+  <nav aria-label="Sections"><a href="#services">Services</a><a href="#tailoring">Tailoring</a><a href="#pickup">Pickup</a></nav>
+</header>
+<main id="top">
+<section class="wrap hero">
+  <h1>Free pickup &amp; delivery from <em>Crescent Street</em>.</h1>
+  <p>Dry cleaning, laundry, eco-friendly SystemK4 cleaning and in-house tailoring at 67 Crescent St, Stamford. We bring it to your door in six towns.</p>
+  <div class="acts">
+    <a class="btn" href="https://crescentdrycleaners.com/index.htm#map" rel="noopener">Sign up for pickup</a>
+    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=67%20Crescent%20St%2C%20Stamford%2C%20CT" rel="noopener">Visit the shop</a>
+  </div>
+  <figure class="route" aria-label="Free pickup and delivery towns">
+    <ol data-sc-stagger="90">
+      <li><b>Greenwich</b><span>Free pickup</span></li>
+      <li class="hub"><b>Stamford</b><span>67 Crescent St</span></li>
+      <li><b>Darien</b><span>Free pickup</span></li>
+      <li><b>New Canaan</b><span>Free pickup</span></li>
+      <li><b>Westport</b><span>Free pickup</span></li>
+      <li><b>Weston</b><span>Free pickup</span></li>
+    </ol>
+  </figure>
+</section>
+
+<section class="strip" data-sc-act="flow" aria-label="Photos from Crescent Cleaners">
+  <figure><img src="https://crescentdrycleaners.com/images/building.jpg" alt="Crescent Cleaners shop on Crescent Street" data-sc-parallax="-0.06" width="1200" height="800"></figure>
+  <figure><img src="https://crescentdrycleaners.com/images/delivery.jpg" alt="Crescent Cleaners pickup and delivery" loading="lazy" data-sc-parallax="-0.1"></figure>
+  <figure><img src="https://crescentdrycleaners.com/images/linens-0124.jpg" alt="Linens cleaned at Crescent Cleaners" loading="lazy" data-sc-parallax="-0.14"></figure>
+</section>
+
+<section class="wrap lines" id="services">
+  <h2>Everything on the line</h2>
+  <div class="branches" data-sc-stagger="80">
+    <div class="branch"><h3>Cleaning</h3><ul>
+      <li><b>Dry cleaning</b><span>Including eco-friendly SystemK4 dry cleaning.</span></li>
+      <li><b>Laundered shirts</b><span>Washed and finished.</span></li>
+      <li><b>Wash &amp; fold</b><span>Everyday laundry.</span></li>
+    </ul></div>
+    <div class="branch"><h3>Specialty care</h3><ul>
+      <li><b>Leather, suede, Uggs &amp; fur</b><span>Specialty garments.</span></li>
+      <li><b>Linens &amp; household items</b><span>Table linens and household pieces.</span></li>
+      <li><b>Wedding gowns</b><span>Cleaning and preservation.</span></li>
+    </ul></div>
+    <div class="branch"><h3>Tailoring</h3><ul>
+      <li><b>Fittings with Tony the Tailor</b><span>Call Tony at 203-856-5228.</span></li>
+    </ul></div>
+    <div class="branch"><h3>Anytime</h3><ul>
+      <li><b>24-hour drop box</b><span>Drop off when it suits you.</span></li>
+      <li><b>VIP bags</b><span>Ask about a VIP bag for pickup.</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="tailor" id="tailoring">
+  <div class="wrap">
+    <figure><img src="https://crescentdrycleaners.com/images/tailor.jpg" alt="Tailoring at Crescent Cleaners" loading="lazy"></figure>
+    <div data-sc-in>
+      <h2>Tony the Tailor</h2>
+      <p>Bring alterations to the shop during tailoring drop-off hours, or call Tony to set up a fitting.</p>
+      <table class="hours"><tbody>
+        <tr><th>Monday to Friday</th><td>7:30am – 4pm</td></tr>
+        <tr><th>Saturday</th><td>9am – 3pm</td></tr>
+      </tbody></table>
+      <a class="btn" href="tel:+12038565228">Call Tony · 203-856-5228</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap gown">
+  <figure><img src="https://crescentdrycleaners.com/images/wedding-gown.jpg" alt="Wedding gown cleaning and preservation" loading="lazy"></figure>
+  <div data-sc-in>
+    <h2>Wedding gowns, cleaned and preserved</h2>
+    <p>Crescent cleans wedding gowns and preserves them, alongside everyday dry cleaning and laundry.</p>
+  </div>
+</section>
+
+<section class="close" id="pickup">
+  <div class="wrap">
+    <div>
+      <h2>Start free pickup</h2>
+      <p>Use Crescent's form to sign up for pickup and delivery, or to send a comment or question.</p>
+      <div class="acts"><a class="btn" href="https://crescentdrycleaners.com/index.htm#map" rel="noopener">Open the pickup form</a></div>
+    </div>
+    <address>Crescent Cleaners<br><a href="https://www.google.com/maps/search/?api=1&amp;query=67%20Crescent%20St%2C%20Stamford%2C%20CT" rel="noopener">67 Crescent St, Stamford, CT</a></address>
+  </div>
+</section>
+</main>
+<footer>Crescent Cleaners · 67 Crescent St, Stamford, CT<br>Concept preview by Isaac Duah-Acheampong, Issachar Solutions. Details and photos from the business's current public website.</footer>
+<a class="btn dock" href="https://crescentdrycleaners.com/index.htm#map" rel="noopener">Sign up for free pickup</a>
+<script src="../_assets/scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body)</script>
+</body>
+</html>

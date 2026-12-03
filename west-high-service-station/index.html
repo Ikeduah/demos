@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>West High Service Station · Stamford (concept preview)</title>
+<link rel="stylesheet" href="../_assets/scrollcraft.css">
+<style>
+@font-face{font-family:"Big Shoulders Display";src:url(../_assets/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Big Shoulders Display";src:url(../_assets/fonts/big-shoulders-display-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Onest";src:url(../_assets/fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --cobalt:#143c8c; --cobalt-2:#0f2f70; --bone:#f4f1e8; --red:#d42a2a; --ink:#0d1526; --steel:#c9d1df;
+  --sc-canvas:var(--cobalt); --sc-surface:var(--cobalt-2); --sc-ink:var(--bone); --sc-ink-soft:#c7d2ec;
+  --sc-accent:var(--red); --sc-accent-ink:#fff;
+  --sc-font-display:"Big Shoulders Display",system-ui,sans-serif; --sc-font-text:"Onest",system-ui,sans-serif;
+  --sc-shadow-color:222 70% 6%;
+}
+.concept{background:var(--ink);color:var(--steel);font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+.wrap{max-width:84rem;margin:0 auto;padding:0 var(--sc-gutter)}
+
+/* enamel sign */
+.signwrap{padding:clamp(1rem,3vw,2.5rem) var(--sc-gutter) clamp(2.5rem,5vw,4rem);max-width:90rem;margin:0 auto}
+.enamel{background:var(--bone);color:var(--cobalt);border-radius:clamp(18px,3vw,40px);padding:clamp(.6rem,1.2vw,1rem);box-shadow:0 30px 70px -30px rgb(0 0 0 / .7)}
+.enamel-in{background:var(--cobalt);color:var(--bone);border-radius:clamp(12px,2.2vw,30px);padding:clamp(1.6rem,4.5vw,4rem) clamp(1.2rem,4vw,4rem) 0;overflow:hidden;text-align:center}
+.enamel .since{font:700 clamp(1.1rem,2.2vw,1.8rem)/1 var(--sc-font-display);letter-spacing:.35em;text-transform:uppercase;margin:0;padding-left:.35em}
+.enamel h1{font:800 clamp(5rem,19vw,16rem)/.8 var(--sc-font-display);text-transform:uppercase;letter-spacing:-.01em;margin:.2em 0 .08em}
+.band{background:var(--red);margin:0 calc(clamp(1.2rem,4vw,4rem) * -1);padding:clamp(.8rem,1.8vw,1.4rem) 1rem;font:800 clamp(1.7rem,4.4vw,3.8rem)/1 var(--sc-font-display);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.under{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.3rem;padding:0 1.6rem;border-radius:999px;background:var(--red);color:#fff;font:700 1.05rem/1 var(--sc-font-text);text-decoration:none;white-space:nowrap;transition:background .2s,transform .16s var(--sc-ease-out)}
+.btn:hover{background:#b81f1f}.btn:active{transform:translateY(1px)}
+.btn.bone{background:var(--bone);color:var(--cobalt)}.btn.bone:hover{background:#fff}
+
+/* snow photo */
+.snow{position:relative;margin:0;overflow:hidden;height:clamp(20rem,72svh,44rem)}
+.snow img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;background:var(--cobalt-2)}
+.snow figcaption{position:absolute;left:var(--sc-gutter);bottom:clamp(1.2rem,4vw,3rem);max-width:min(34rem,80vw)}
+.snow figcaption b{display:block;font:800 clamp(2.6rem,6vw,5rem)/.9 var(--sc-font-display);text-transform:uppercase;color:#fff;text-shadow:0 2px 30px rgb(0 0 0 / .5)}
+.snow figcaption span{display:inline-block;margin-top:.7rem;background:rgb(13 21 38 / .78);padding:.5rem .8rem;border-radius:6px}
+
+/* years */
+.years{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;padding-block:var(--sc-section)}
+.years .big{font:800 clamp(7rem,22vw,17rem)/.78 var(--sc-font-display);color:var(--bone);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.years p{font-size:clamp(1.2rem,2vw,1.6rem);max-width:30ch;margin:0;line-height:1.35}
+.years p small{display:block;font-size:1rem;color:var(--sc-ink-soft);margin-top:.8rem}
+
+/* emissions price board */
+.board-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-bottom:var(--sc-section)}
+.board{background:#fff;color:var(--ink);border:10px solid var(--red);border-radius:12px;padding:clamp(1.4rem,3vw,2.4rem)}
+.board h2{font:800 clamp(1.8rem,3.4vw,2.6rem)/1 var(--sc-font-display);text-transform:uppercase;letter-spacing:.06em;margin:0;color:var(--cobalt)}
+.board .price{font:800 clamp(7rem,16vw,12rem)/.8 var(--sc-font-display);margin:1rem 0 .4rem;letter-spacing:-.02em}
+.board .terms{display:flex;flex-wrap:wrap;gap:.5rem}
+.board .terms span{background:var(--cobalt);color:#fff;font:700 1.1rem/1 var(--sc-font-display);text-transform:uppercase;letter-spacing:.08em;padding:.55rem .75rem;border-radius:4px}
+.board table{width:100%;border-collapse:collapse;margin-top:1.4rem;font-variant-numeric:tabular-nums}
+.board th{text-align:left;font-weight:500;padding:.55rem 0;border-top:2px solid #e3e6ee}
+.board td{text-align:right;font-weight:700;padding:.55rem 0;border-top:2px solid #e3e6ee}
+.board-row figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--cobalt-2)}
+.board-row img{width:100%;height:100%;object-fit:cover}
+
+/* shop work */
+.shop{background:var(--bone);color:var(--ink);padding-block:var(--sc-section)}
+.shop h2{font:800 clamp(3rem,7vw,6rem)/.86 var(--sc-font-display);text-transform:uppercase;margin:0 0 2.4rem;color:var(--cobalt)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.grid figure{margin:0}
+.grid .ph{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--steel)}
+.grid img{width:100%;height:100%;object-fit:cover}
+.grid figcaption{font:800 1.5rem/1 var(--sc-font-display);text-transform:uppercase;margin-top:.7rem;color:var(--cobalt)}
+.shop .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;margin-bottom:2.4rem;align-items:end}
+.shop .intro p{margin:0;font-size:1.12rem;color:#34405a;max-width:46ch}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1.05rem}
+.hours th{text-align:left;font-weight:500;padding:.55rem 0;border-bottom:2px solid #dcd7c6}
+.hours td{text-align:right;font-weight:700;padding:.55rem 0;border-bottom:2px solid #dcd7c6}
+
+.contact{padding-block:var(--sc-section)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:start}
+.contact h2{font:800 clamp(3rem,7vw,6rem)/.86 var(--sc-font-display);text-transform:uppercase;margin:0}
+.contact ul{list-style:none;margin:0;padding:0}
+.contact li{display:grid;grid-template-columns:6rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid rgb(255 255 255 / .2);font-size:1.15rem;font-weight:600}
+.contact li span{color:var(--sc-ink-soft);font-weight:400;font-size:.95rem}
+.contact a{color:#fff;overflow-wrap:anywhere}
+footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;color:var(--sc-ink-soft)}
+.dock{display:none}
+@media (max-width:860px){
+  .band{letter-spacing:.06em}
+  .years{grid-template-columns:minmax(0,1fr)}
+  .board-row,.shop .intro,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact li{grid-template-columns:4.8rem 1fr}
+  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 12px 30px -10px rgb(0 0 0 / .8)}
+}
+</style>
+</head>
+<body>
+<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of West High Service Station.</div>
+<main>
+<section class="signwrap" aria-label="West High Service Station">
+  <div class="enamel"><div class="enamel-in">
+    <p class="since">Family owned · Since 1926</p>
+    <h1>West High</h1>
+    <div class="band">Service Station</div>
+  </div></div>
+  <div class="under">
+    <a class="btn" href="tel:+12033240288">Call (203) 324-0288</a>
+    <a class="btn bone" href="https://www.google.com/maps/search/?api=1&amp;query=355%20W%20Main%20St%2C%20Stamford%2C%20CT%2006902" rel="noopener">355 W Main St, Stamford</a>
+  </div>
+</section>
+
+<figure class="snow" data-sc-act="flow">
+  <img src="https://www.westhighservice.com/wp-content/uploads/2020/11/snowbanner4.jpg" alt="West High Service Station snow removal" data-sc-parallax="-0.08">
+  <figcaption><b>Commercial snow removal</b><span>Plowing for commercial properties when the snow comes down.</span></figcaption>
+</figure>
+
+<section class="wrap years">
+  <div class="big" data-sc-count="0 100" aria-label="100">100</div>
+  <p>years and counting since West High opened in 1926. Still family owned, still fixing cars in Stamford.<small>Founded 1926, as stated on westhighservice.com.</small></p>
+</section>
+
+<section class="wrap board-row" id="emissions">
+  <div class="board" data-sc-in>
+    <h2>CT emissions testing</h2>
+    <div class="price">$20</div>
+    <div class="terms"><span>Cash only</span><span>No appointment</span></div>
+    <table><tbody>
+      <tr><th>Monday – Friday</th><td>8am – 5pm</td></tr>
+      <tr><th>Saturday</th><td>8am – 1pm</td></tr>
+    </tbody></table>
+  </div>
+  <figure><img src="https://www.westhighservice.com/wp-content/uploads/2020/11/projects-emissions-2.jpg" alt="Emissions testing at West High" loading="lazy"></figure>
+</section>
+
+<section class="shop">
+  <div class="wrap">
+    <h2>In the shop</h2>
+    <div class="intro">
+      <p>ASE-certified auto repair on West Main Street: brakes, alignment, batteries, cooling systems and more.</p>
+      <table class="hours"><tbody>
+        <tr><th>Monday – Friday</th><td>7am – 6:30pm</td></tr>
+        <tr><th>Saturday</th><td>7am – 5pm</td></tr>
+      </tbody></table>
+    </div>
+    <div class="grid" data-sc-stagger="70">
+      <figure><div class="ph"><img src="https://www.westhighservice.com/wp-content/uploads/2020/11/projects-brakes-1.jpg" alt="Brake work" loading="lazy"></div><figcaption>Brakes</figcaption></figure>
+      <figure><div class="ph"><img src="https://www.westhighservice.com/wp-content/uploads/2020/11/projects-alignment.jpg" alt="Wheel alignment" loading="lazy"></div><figcaption>Alignment</figcaption></figure>
+      <figure><div class="ph"><img src="https://www.westhighservice.com/wp-content/uploads/2020/11/projects-battery-1.jpg" alt="Battery service" loading="lazy"></div><figcaption>Batteries</figcaption></figure>
+      <figure><div class="ph"><img src="https://www.westhighservice.com/wp-content/uploads/2020/11/projects-coolant-1.jpg" alt="Coolant service" loading="lazy"></div><figcaption>Cooling</figcaption></figure>
+      <figure><div class="ph"><img src="https://www.westhighservice.com/wp-content/uploads/2020/11/projects-belt-2.jpg" alt="Belt replacement" loading="lazy"></div><figcaption>Belts</figcaption></figure>
+      <figure><div class="ph"><img src="https://www.westhighservice.com/wp-content/uploads/2020/11/projects-gmprogramming.jpg" alt="Vehicle programming" loading="lazy"></div><figcaption>Programming</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <h2>Stop by West Main</h2>
+    <ul>
+      <li><span>Phone</span><a href="tel:+12033240288">(203) 324-0288</a></li>
+      <li><span>Email</span><a href="mailto:steven@westhighservice.com">steven@westhighservice.com</a></li>
+      <li><span>Address</span><a href="https://www.google.com/maps/search/?api=1&amp;query=355%20W%20Main%20St%2C%20Stamford%2C%20CT%2006902" rel="noopener">355 W Main St, Stamford, CT 06902</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>West High Service Station · 355 W Main St, Stamford, CT 06902<br>Concept preview by Isaac Duah-Acheampong, Issachar Solutions. Details and photos from the business's current public website.</footer>
+<a class="btn dock" href="tel:+12033240288">Call West High · (203) 324-0288</a>
+<script src="../_assets/scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body)</script>
+</body>
+</html>

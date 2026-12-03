@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Robert Christie Salon · Fairfield (concept preview)</title>
+<link rel="stylesheet" href="../_assets/scrollcraft.css">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(../_assets/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Onest";src:url(../_assets/fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --plum:#2a1027; --plum-2:#3a1736; --plum-3:#4d2047; --blush:#f3d9df; --blush-soft:#cfa9b8; --copper:#e39a62;
+  --sc-canvas:var(--plum); --sc-surface:var(--plum-2); --sc-ink:var(--blush); --sc-ink-soft:var(--blush-soft);
+  --sc-accent:var(--copper); --sc-accent-ink:var(--plum);
+  --sc-font-display:"Bricolage Grotesque",system-ui,sans-serif; --sc-font-text:"Onest",system-ui,sans-serif;
+  --sc-shadow-color:310 50% 4%;
+}
+.concept{background:#14060f;color:var(--blush-soft);font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+.wrap{max-width:82rem;margin:0 auto;padding:0 var(--sc-gutter)}
+
+.hero{position:relative;min-height:calc(100svh - 2.2rem);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end;gap:0;padding:clamp(1.5rem,4vw,3rem) var(--sc-gutter) clamp(2rem,5vw,4rem);max-width:90rem;margin:0 auto}
+.hero .type{position:relative;z-index:2;padding-bottom:clamp(0rem,4vw,3rem)}
+.hero h1{font:800 clamp(4rem,12.5vw,11rem)/.84 var(--sc-font-display);letter-spacing:-.045em;margin:0;font-variation-settings:"wdth" 75}
+.hero h1 span{display:block;color:var(--copper);margin-left:clamp(1rem,8vw,7rem)}
+.hero .line{font:500 clamp(1.4rem,2.6vw,2.2rem)/1.15 var(--sc-font-display);margin:2rem 0 .9rem;letter-spacing:-.02em}
+.hero .sub{color:var(--blush-soft);max-width:40ch;font-size:1.08rem;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.3rem;padding:0 1.6rem;border-radius:999px;background:var(--copper);color:var(--plum);font:700 1.02rem/1 var(--sc-font-text);text-decoration:none;white-space:nowrap;transition:transform .16s var(--sc-ease-out),background .2s}
+.btn:hover{background:#efad7b}.btn:active{transform:translateY(1px) scale(.99)}
+.btn.ghost{background:transparent;color:var(--blush);box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--blush) 45%,transparent)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--blush)}
+.hero figure{margin:0;position:relative;align-self:stretch;margin-left:clamp(-10rem,-12vw,-2rem);border-radius:999px 999px 24px 24px;overflow:hidden;background:var(--plum-3);min-height:24rem;
+  box-shadow:0 30px 80px -30px hsl(310 60% 3% / .9)}
+.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* pinned: the three dimensions */
+.dims .sc-stage,.dims [data-sc-stage]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5vw,5rem);padding:0 var(--sc-gutter);max-width:90rem;margin:0 auto}
+.dims .pic{position:relative;height:72svh;border-radius:24px;overflow:hidden;background:var(--plum-3)}
+.dims .pic img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover}
+.dims .cards{position:relative;min-height:22rem}
+.dims .cards > div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+.dims .n{font:800 clamp(5rem,13vw,10rem)/.8 var(--sc-font-display);letter-spacing:-.05em;color:var(--copper);margin:0 0 1rem}
+.dims h2{font:700 clamp(2rem,4vw,3.2rem)/1 var(--sc-font-display);letter-spacing:-.03em;margin:0 0 1rem}
+.dims p{color:var(--blush-soft);max-width:36ch;font-size:1.1rem;margin:0}
+
+.chair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:var(--sc-section)}
+.chair figure{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--plum-3)}
+.chair img{width:100%;height:100%;object-fit:cover}
+.chair figcaption{font-size:.78rem;color:var(--blush-soft);padding:.6rem .2rem 0}
+.chair h2{font:800 clamp(2.4rem,5.4vw,4.6rem)/.95 var(--sc-font-display);letter-spacing:-.04em;margin:0 0 1.2rem}
+.chair p{color:var(--blush-soft);font-size:1.12rem;max-width:42ch;margin:0}
+
+.visit{background:var(--blush);color:var(--plum);padding-block:var(--sc-section)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem;align-items:end}
+.visit h2{font:800 clamp(3rem,8vw,7rem)/.86 var(--sc-font-display);letter-spacing:-.05em;margin:0}
+.visit dl{margin:0}
+.visit dl div{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid color-mix(in oklab,var(--plum) 18%,transparent);font-size:1.15rem}
+.visit dt{color:color-mix(in oklab,var(--plum) 65%,var(--blush));font-size:.95rem;padding-top:.15rem}
+.visit dd{margin:0;font-weight:600}.visit dd a{color:var(--plum)}
+.visit .btn{background:var(--plum);color:var(--blush);margin-top:1.8rem}.visit .btn:hover{background:var(--plum-3)}
+footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;color:var(--blush-soft)}
+.dock{display:none}
+@media (max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);min-height:auto;padding-top:1rem}
+  .hero figure{order:-1;margin:0 0 -4rem;min-height:0;aspect-ratio:4/5;max-height:62svh;border-radius:999px 999px 20px 20px}
+  .hero h1 span{margin-left:2.2rem}
+  .dims .sc-stage,.dims [data-sc-stage]{grid-template-columns:minmax(0,1fr);grid-template-rows:42svh auto;align-content:center;gap:1.2rem;padding-top:1rem}
+  .dims .pic{height:42svh}
+  .dims .cards{min-height:16rem}
+  .dims .n{font-size:4.2rem;margin-bottom:.4rem}
+  .chair,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  .visit dl div{grid-template-columns:5.5rem 1fr}
+  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 12px 30px -10px hsl(310 60% 3% / .9)}
+}
+</style>
+</head>
+<body>
+<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of Robert Christie Salon.</div>
+<main>
+<section class="hero">
+  <div class="type" data-sc-in>
+    <h1>Robert<span>Christie</span></h1>
+    <p class="line">Let us help you shine.</p>
+    <p class="sub">A full service hair salon at 113 Post Road, Fairfield. Original hair designs, multi-dimensional coloring and hair re-texturizing.</p>
+    <div class="acts">
+      <a class="btn" href="tel:+12032556668">Call to book · 203-255-6668</a>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=113%20Post%20Rd%2C%20Fairfield%2C%20CT%2006824" rel="noopener">Directions</a>
+    </div>
+  </div>
+  <figure><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EeX2Tx9cVg2URO3QfdOMI072AG/hf_20261203_143052_36141615-c064-4e64-b238-c7d5deec90d1.png" alt="A fan of hair colour swatches in copper, honey, ash, espresso and platinum" width="1024" height="1280" fetchpriority="high"></figure>
+</section>
+
+<section class="dims" data-sc-act="pin" data-sc-span="3" aria-label="Services">
+  <div data-sc-stage>
+    <div class="pic"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EeX2Tx9cVg2URO3QfdOMI072AG/hf_20261203_143052_36141615-c064-4e64-b238-c7d5deec90d1.png" alt="" data-sc-parallax="-0.08" loading="lazy"></div>
+    <div class="cards">
+      <div data-sc-cue="0 0.36 0 0.1"><p class="n">Design</p><h2>Original hair designs</h2><p>Cuts and styles designed for you, not pulled from a template.</p></div>
+      <div data-sc-cue="0.33 0.69"><p class="n">Colour</p><h2>Multi-dimensional coloring</h2><p>Color with depth: more than one tone, worked together.</p></div>
+      <div data-sc-cue="0.66 1 0.2 0.1"><p class="n">Texture</p><h2>Hair treatments &amp; re-texturizing</h2><p>Treatments, including hair re-texturizing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap chair">
+  <figure><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EeX2Tx9cVg2URO3QfdOMI072AG/hf_20261203_141251_dadb1020-35da-40b6-91d4-e876b7be68fb.png" alt="An empty salon chair facing a round mirror" loading="lazy"><figcaption>Illustrative images, not photos of the salon.</figcaption></figure>
+  <div data-sc-in>
+    <h2>Your chair on Post Road</h2>
+    <p>Call the salon to talk through what you'd like and book a time.</p>
+  </div>
+</section>
+
+<section class="visit">
+  <div class="wrap">
+    <h2>Come shine.</h2>
+    <div>
+      <dl>
+        <div><dt>Address</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=113%20Post%20Rd%2C%20Fairfield%2C%20CT%2006824" rel="noopener">113 Post Rd, Fairfield, CT 06824</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+12032556668">203-255-6668</a></dd></div>
+        <div><dt>Booking</dt><dd>By phone</dd></div>
+      </dl>
+      <a class="btn" href="tel:+12032556668">Call the salon</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Robert Christie Salon · 113 Post Rd, Fairfield, CT 06824<br>Concept preview by Isaac Duah-Acheampong, Issachar Solutions. Details from the business's current public website and listing.</footer>
+<a class="btn dock" href="tel:+12032556668">Call Robert Christie Salon</a>
+<script src="../_assets/scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body)</script>
+</body>
+</html>

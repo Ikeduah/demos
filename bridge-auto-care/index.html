@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bridge Auto Care · Westport (concept preview)</title>
+<link rel="stylesheet" href="../_assets/scrollcraft.css">
+<style>
+@font-face{font-family:"Overpass";src:url(../_assets/fonts/overpass-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Overpass";src:url(../_assets/fonts/overpass-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Overpass";src:url(../_assets/fonts/overpass-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{
+  --green:#0b5a3a; --green-2:#08482e; --white:#ffffff; --asphalt:#1d2023; --asphalt-2:#2a2e32; --yellow:#f5c400; --mist:#c9d3cf;
+  --sc-canvas:var(--asphalt); --sc-surface:var(--asphalt-2); --sc-ink:#f1f3f2; --sc-ink-soft:#aeb7b3;
+  --sc-accent:var(--yellow); --sc-accent-ink:#111;
+  --sc-font-display:"Overpass",system-ui,sans-serif; --sc-font-text:"Overpass",system-ui,sans-serif;
+  --sc-shadow-color:150 30% 3%;
+}
+.concept{background:#0f1113;color:var(--mist);font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+.wrap{max-width:84rem;margin:0 auto;padding:0 var(--sc-gutter)}
+.road{padding:clamp(1rem,3vw,2.5rem) var(--sc-gutter) 0;max-width:90rem;margin:0 auto}
+
+/* the guide sign */
+.sign{background:var(--green);color:var(--white);border-radius:clamp(14px,2vw,26px);padding:clamp(.5rem,1vw,.8rem);box-shadow:0 30px 60px -30px rgb(0 0 0 / .8)}
+.sign-in{border:clamp(4px,.6vw,7px) solid var(--white);border-radius:clamp(10px,1.5vw,20px);padding:clamp(1.4rem,4vw,3.6rem) clamp(1.2rem,4vw,4rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.plate{display:inline-block;background:var(--white);color:var(--green);font:800 clamp(.8rem,1.4vw,1.05rem)/1 var(--sc-font-display);letter-spacing:.06em;text-transform:uppercase;padding:.55rem .8rem .4rem;border-radius:6px;margin-bottom:clamp(1rem,2.5vw,2rem)}
+.sign h1{font:900 clamp(3rem,9.6vw,8.6rem)/.88 var(--sc-font-display);letter-spacing:-.025em;margin:0}
+.sign .addr{font:800 clamp(1.5rem,3.6vw,3rem)/1.05 var(--sc-font-display);margin:clamp(1rem,2.5vw,2rem) 0 0}
+.sign .town{font:400 clamp(1.3rem,2.8vw,2.3rem)/1.1 var(--sc-font-display);margin:.35rem 0 0}
+.go{display:grid;gap:.8rem;justify-items:stretch;min-width:min(22rem,100%)}
+.arrow{display:flex;align-items:center;justify-content:center;gap:1rem;background:var(--white);color:var(--green);border-radius:12px;min-height:5.5rem;padding:0 1.6rem;text-decoration:none;font:900 clamp(1.3rem,2.2vw,1.8rem)/1 var(--sc-font-display);transition:transform .18s var(--sc-ease-out)}
+.arrow svg{width:3.2rem;height:3.2rem;flex:none}
+.arrow:hover{transform:translateX(4px)}
+.call{display:flex;align-items:center;justify-content:center;border:3px solid var(--white);border-radius:12px;min-height:4rem;color:var(--white);text-decoration:none;font:800 1.3rem/1 var(--sc-font-display);transition:background .2s}
+.call:hover{background:var(--green-2)}
+.post{display:flex;justify-content:space-around;max-width:60rem;margin:0 auto}
+.post i{display:block;width:clamp(12px,1.4vw,18px);height:clamp(2.5rem,6vw,5rem);background:linear-gradient(90deg,#7d8489,#c4cacd 45%,#6d7377)}
+
+/* hours: yellow warning panel */
+.hours-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:var(--sc-section)}
+.warn{background:var(--yellow);color:#111;border-radius:18px;padding:.55rem}
+.warn-in{border:5px solid #111;border-radius:13px;padding:clamp(1.4rem,3vw,2.4rem)}
+.warn h2{font:900 clamp(2rem,4vw,3rem)/1 var(--sc-font-display);text-transform:uppercase;margin:0 0 1.2rem;letter-spacing:-.01em}
+.warn table{width:100%;border-collapse:collapse;font:800 clamp(1.15rem,2vw,1.5rem)/1.2 var(--sc-font-display);font-variant-numeric:tabular-nums}
+.warn th{text-align:left;padding:.6rem 0;border-bottom:3px solid #111}
+.warn td{text-align:right;padding:.6rem 0;border-bottom:3px solid #111}
+.warn tr:last-child th,.warn tr:last-child td{border-bottom:0}
+.renamed h2{font:900 clamp(2.4rem,5.4vw,4.4rem)/.95 var(--sc-font-display);margin:0 0 1.2rem;letter-spacing:-.02em}
+.renamed s{color:var(--sc-ink-soft);text-decoration-thickness:.12em;text-decoration-color:var(--yellow)}
+.renamed p{color:var(--sc-ink-soft);font-size:1.15rem;max-width:42ch;margin:0}
+
+.bay{position:relative;margin:0}
+.bay img{width:100%;height:clamp(22rem,70svh,44rem);object-fit:cover;background:var(--asphalt-2)}
+.bay figcaption{position:absolute;right:var(--sc-gutter);bottom:1rem;font-size:.78rem;color:#fff;background:rgb(0 0 0 / .55);padding:.3rem .6rem;border-radius:4px}
+
+/* credentials as small route markers */
+.markers{padding-block:var(--sc-section)}
+.markers h2{font:900 clamp(2.2rem,4.6vw,3.6rem)/1 var(--sc-font-display);margin:0 0 2.4rem;letter-spacing:-.02em;max-width:18ch}
+.mk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.mk div{background:var(--green);border-radius:12px;padding:.4rem}
+.mk div > span{display:block;border:3px solid #fff;border-radius:9px;padding:1.3rem 1.1rem 1.4rem;min-height:100%}
+.mk b{display:block;font:900 1.6rem/1 var(--sc-font-display);margin-bottom:.5rem}
+.mk em{font-style:normal;color:#d7e6df;font-size:.98rem}
+
+.contact{background:var(--green);padding-block:var(--sc-section)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:start}
+.contact h2{font:900 clamp(2.6rem,6vw,5rem)/.9 var(--sc-font-display);margin:0;letter-spacing:-.02em}
+.contact ul{list-style:none;margin:0;padding:0}
+.contact li{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:1rem 0;border-bottom:2px solid rgb(255 255 255 / .3);font:800 1.3rem/1.3 var(--sc-font-display)}
+.contact li span{font:400 .95rem/1.6 var(--sc-font-text);color:#d7e6df}
+.contact a{color:#fff}
+.contact .note{margin-top:1.4rem;color:#d7e6df;font-size:1rem}
+footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;color:var(--sc-ink-soft)}
+.dock{display:none}
+@media (max-width:860px){
+  .sign-in{grid-template-columns:minmax(0,1fr)}
+  .arrow{min-height:4.4rem}
+  .hours-row,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .mk{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact li{grid-template-columns:5rem 1fr;font-size:1.15rem}
+  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;background:var(--yellow);color:#111;border:0;box-shadow:0 12px 30px -10px rgb(0 0 0 / .8)}
+}
+</style>
+</head>
+<body>
+<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of Bridge Auto Care, LLC.</div>
+<main>
+<section class="road" aria-label="Bridge Auto Care">
+  <div class="sign">
+    <div class="sign-in">
+      <div>
+        <span class="plate">Formerly East Avenue Automotive</span>
+        <h1>Bridge Auto Care</h1>
+        <p class="addr">558 Riverside Ave</p>
+        <p class="town">Westport, CT 06880</p>
+      </div>
+      <div class="go">
+        <a class="arrow" href="https://www.google.com/maps/search/?api=1&amp;query=558%20Riverside%20Ave%2C%20Westport%2C%20CT%2006880" rel="noopener"><span>Directions</span><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M26 8l18 16-18 16V29H4V19h22z"/></svg></a>
+        <a class="call" href="tel:+12036423388">Call (203) 642-3388</a>
+      </div>
+    </div>
+  </div>
+  <div class="post" aria-hidden="true"><i></i><i></i></div>
+</section>
+
+<section class="wrap hours-row">
+  <div class="warn" data-sc-in><div class="warn-in">
+    <h2>Shop hours</h2>
+    <table><tbody>
+      <tr><th>Mon – Fri</th><td>8am – 5pm</td></tr>
+      <tr><th>Saturday</th><td>9am – 2pm</td></tr>
+      <tr><th>Sunday</th><td>Closed</td></tr>
+    </tbody></table>
+  </div></div>
+  <div class="renamed" data-sc-in>
+    <h2><s>East Avenue Automotive</s><br>is now Bridge Auto Care.</h2>
+    <p>Same family-owned shop, new name and a new home at 558 Riverside Ave in Westport.</p>
+  </div>
+</section>
+
+<figure class="bay">
+  <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EeX2Tx9cVg2URO3QfdOMI072AG/hf_20261203_141251_958e1ec5-c059-40c4-b401-d0b891f83c69.png" alt="A car on a lift in a clean repair bay" loading="lazy" data-sc-parallax="-0.04">
+  <figcaption>Illustrative image, not a photo of the shop</figcaption>
+</figure>
+
+<section class="wrap markers">
+  <h2>Foreign and domestic repair</h2>
+  <div class="mk" data-sc-stagger="70">
+    <div><span><b>Since 2010</b><em>Family-owned</em></span></div>
+    <div><span><b>ASE</b><em>Certified</em></span></div>
+    <div><span><b>NAPA</b><em>AutoCare Center</em></span></div>
+    <div><span><b>All makes</b><em>Foreign &amp; domestic</em></span></div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <h2>Pull in or call ahead</h2>
+    <div>
+      <ul>
+        <li><span>Shop</span><a href="tel:+12036423388">(203) 642-3388</a></li>
+        <li><span>Also</span><a href="tel:+12033495858">(203) 349-5858</a></li>
+        <li><span>Address</span><a href="https://www.google.com/maps/search/?api=1&amp;query=558%20Riverside%20Ave%2C%20Westport%2C%20CT%2006880" rel="noopener">558 Riverside Ave, Westport, CT 06880</a></li>
+      </ul>
+      <p class="note">Prefer to write? <a href="https://www.eastavenueautomotive.com/Contact" rel="noopener">Send a message on the shop's contact page</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Bridge Auto Care, LLC · 558 Riverside Ave, Westport, CT 06880<br>Concept preview by Isaac Duah-Acheampong, Issachar Solutions. Details from the business's current public website.</footer>
+<a class="call dock" href="tel:+12036423388">Call Bridge Auto Care</a>
+<script src="../_assets/scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body)</script>
+</body>
+</html>
