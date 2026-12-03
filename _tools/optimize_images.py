@@ -17,6 +17,12 @@ from urllib.parse import quote
 
 CDN = "https://wsrv.nl/?url="
 WIDTHS = [480, 800, 1200, 1800]
+# Hosts that refuse wsrv.nl but resize on their own with ?w= (WordPress/Jetpack style).
+NATIVE_RESIZE = ("sunburstplumbing.co",)
+
+
+def native(url, w):
+    return f"{url.split('?')[0]}?w={w}"
 
 
 def wsrv(url, w):
@@ -28,6 +34,7 @@ def rewrite_img(tag):
     if not m or m.group(1).startswith(CDN) or "srcset=" in tag:
         return tag
     url = m.group(1).replace("&amp;", "&")
+    make = native if any(h in url for h in NATIVE_RESIZE) else wsrv
     hint = re.search(r'\sdata-w="(\d+)"', tag)
     if hint:
         w = int(hint.group(1))
@@ -36,8 +43,8 @@ def rewrite_img(tag):
     else:
         widths = WIDTHS
         default = 1200
-    srcset = ", ".join(f"{wsrv(url, x)} {x}w" for x in widths)
-    new = tag.replace(m.group(0), f' src="{wsrv(url, default)}" srcset="{srcset}"', 1)
+    srcset = ", ".join(f"{make(url, x)} {x}w" for x in widths)
+    new = tag.replace(m.group(0), f' src="{make(url, default)}" srcset="{srcset}"', 1)
     if "sizes=" not in new:
         new = new.replace("<img", '<img sizes="100vw"', 1)
     if "decoding=" not in new:

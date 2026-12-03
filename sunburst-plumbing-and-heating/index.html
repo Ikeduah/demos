@@ -2,139 +2,240 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="preconnect" href="https://wsrv.nl" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Sunburst Plumbing &amp; Heating · Ridgefield (concept preview)</title>
+<link rel="preload" href="../_assets/fonts/antonio-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../_assets/scrollcraft.css">
 <style>
-@font-face{font-family:"Lexend";src:url(../_assets/fonts/lexend-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Lexend";src:url(../_assets/fonts/lexend-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Lexend";src:url(../_assets/fonts/lexend-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Antonio";src:url(../_assets/fonts/antonio-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Antonio";src:url(../_assets/fonts/antonio-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Figtree";src:url(../_assets/fonts/figtree-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url(../_assets/fonts/figtree-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Figtree";src:url(../_assets/fonts/figtree-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
-  --sky:#cfe9f8; --sky-2:#b4dcf3; --sun:#ffc21a; --sun-2:#ffd75e; --navy:#0f2a4a; --navy-soft:#3b5675; --white:#fff;
-  --sc-canvas:var(--sky); --sc-surface:#fff; --sc-ink:var(--navy); --sc-ink-soft:var(--navy-soft);
-  --sc-accent:var(--sun); --sc-accent-ink:var(--navy);
-  --sc-font-display:"Lexend",system-ui,sans-serif; --sc-font-text:"Lexend",system-ui,sans-serif;
-  --sc-shadow-color:205 60% 20%;
+  /* taken from the Sunburst logo: royal blue wordmark, orange sun */
+  --blue:#1428a0; --blue-2:#0c1a6e; --blue-3:#2238c4; --sun:#ff6b17; --sun-2:#ff8a45;
+  --paper:#f6f8fd; --line:#dde3f2; --ink:#0d1433; --soft:#4b5577;
+  --sc-canvas:#fff; --sc-surface:#fff; --sc-ink:var(--ink); --sc-ink-soft:var(--soft);
+  --sc-accent:var(--blue); --sc-accent-ink:#fff;
+  --sc-font-display:"Antonio",system-ui,sans-serif; --sc-font-text:"Figtree",system-ui,sans-serif;
+  --sc-shadow-color:230 70% 20%;
+  --disp:"Antonio",system-ui,sans-serif;
 }
-.concept{background:var(--navy);color:#cfe1f0;font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+::selection{background:var(--sun);color:var(--blue-2)}
+body{font-family:"Figtree",system-ui,sans-serif;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.concept{background:var(--blue-2);color:#cfd7f5;font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+.concept a{color:inherit;margin-left:.5em}
 .wrap{max-width:84rem;margin:0 auto;padding:0 var(--sc-gutter)}
-header.top{display:flex;justify-content:space-between;align-items:center;padding:1rem var(--sc-gutter);max-width:90rem;margin:0 auto}
-.logo-plate{background:#fff;border-radius:14px;padding:.45rem .8rem;display:inline-flex;box-shadow:0 6px 16px -8px hsl(205 60% 20% / .4)}
-.logo-plate img{height:48px;width:auto}
-.top .tel{font-weight:700;text-decoration:none;color:var(--navy)}
 
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;padding:clamp(1rem,4vw,3rem) var(--sc-gutter) clamp(3rem,6vw,5rem);max-width:90rem;margin:0 auto}
-.hero h1{font:700 clamp(2.6rem,5.6vw,5.2rem)/1 var(--sc-font-display);letter-spacing:-.04em;margin:0;text-wrap:balance}
-.hero h1 mark{background:var(--sun);color:var(--navy);padding:0 .12em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.hero p{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--navy-soft);max-width:42ch;margin:1.3rem 0 0}
-.acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.3rem;padding:0 1.5rem;border-radius:16px;background:var(--navy);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .16s var(--sc-ease-out),background .2s}
-.btn:hover{background:#163a63}.btn:active{transform:translateY(1px)}
-.btn.sun{background:var(--sun);color:var(--navy)}.btn.sun:hover{background:var(--sun-2)}
-.truck{margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/3;background:var(--sky-2);box-shadow:0 30px 60px -30px hsl(205 60% 20% / .55)}
-.truck img{width:100%;height:100%;object-fit:cover}
+.nav{position:sticky;top:0;z-index:40;background:rgb(255 255 255 / .92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:4.4rem}
+.mark{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.mark b{font:700 1.85rem/1 var(--disp);letter-spacing:.04em;color:var(--blue)}
+.mark span{font-weight:600;font-size:.86rem;color:var(--sun);margin-top:.15rem;letter-spacing:.01em}
+.nav nav{display:flex;align-items:center;gap:1.8rem;font-weight:600;font-size:.95rem}
+.nav nav a{color:var(--soft);text-decoration:none}.nav nav a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.2rem;padding:0 1.5rem;border-radius:999px;background:var(--blue);color:#fff;font:600 1.2rem/1 var(--disp);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .2s,transform .15s var(--sc-ease-out)}
+.btn:hover{background:var(--blue-3)}.btn:active{transform:translateY(1px)}
+.btn.sun{background:var(--sun);color:var(--blue-2)}.btn.sun:hover{background:var(--sun-2)}
+.btn.line{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.btn.line:hover{background:var(--blue);color:#fff}
+.nav .btn{min-height:2.6rem;padding:0 1.1rem;font-size:1.05rem}
+.nav nav a.btn,.nav nav a.btn:hover{color:#fff}
 
-/* pinned house cutaway */
-.house{background:var(--navy);color:#fff}
-.house .sc-stage,.house [data-sc-stage]{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,4rem);padding:0 var(--sc-gutter);max-width:92rem;margin:0 auto}
-.cut{position:relative;height:min(76svh,44rem);border-radius:28px;overflow:hidden;background:var(--sky-2)}
-.cut img{position:absolute;left:0;top:0;width:150%;height:150%;max-width:none;object-fit:cover;
-  transform:translate(calc(var(--sc-p,0) * -33%),calc(var(--sc-p,0) * -22%));will-change:transform}
-.cut small{position:absolute;left:1rem;bottom:.8rem;font-size:.75rem;background:rgb(15 42 74 / .7);padding:.25rem .55rem;border-radius:6px}
-.steps{position:relative;min-height:18rem}
-.steps > div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
-.steps h2{font:700 clamp(2rem,4vw,3.4rem)/1 var(--sc-font-display);letter-spacing:-.035em;margin:0 0 1rem}
-.steps h2 span{display:inline-block;background:var(--sun);color:var(--navy);border-radius:10px;padding:.05em .25em}
-.steps p{color:#c6d8ea;font-size:1.12rem;max-width:34ch;margin:0}
+/* hero */
+.hero{padding-block:clamp(3rem,7vw,6.5rem) clamp(2.5rem,5vw,4rem);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(2rem,5vw,5rem);align-items:end}
+.hero h1{font:700 clamp(3.6rem,9.5vw,8.8rem)/.9 var(--disp);text-transform:uppercase;letter-spacing:-.005em;margin:0;color:var(--blue-2)}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero .side p{font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.6;color:var(--soft);margin:0 0 1.8rem;max-width:40ch}
+.hero .acts{display:flex;flex-wrap:wrap;gap:.7rem}
 
-.area{padding-block:var(--sc-section)}
-.area h2{font:700 clamp(2.2rem,4.6vw,3.8rem)/1 var(--sc-font-display);letter-spacing:-.035em;margin:0 0 2rem;max-width:20ch}
-.counties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.counties div{background:#fff;border-radius:22px;padding:clamp(1.4rem,3vw,2.2rem)}
-.counties b{display:block;font:700 clamp(1.6rem,3vw,2.4rem)/1 var(--sc-font-display);letter-spacing:-.03em}
-.counties span{display:block;color:var(--navy-soft);margin-top:.5rem}
+/* the van photo opens to full width as you scroll */
+.vans{margin:0;padding:0 var(--sc-gutter)}
+.vans .frame{max-width:84rem;margin:0 auto;border-radius:24px;overflow:hidden;aspect-ratio:21/8;background:var(--paper)}
+.vans img{width:100%;height:100%;object-fit:cover;display:block}
+.vans figcaption{max-width:84rem;margin:.8rem auto 0;font-size:.85rem;color:var(--soft)}
 
-.visit{background:var(--sun);padding-block:var(--sc-section)}
-.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:start}
-.visit h2{font:700 clamp(2.4rem,5.4vw,4.6rem)/.95 var(--sc-font-display);letter-spacing:-.045em;margin:0 0 1rem}
-.visit p{margin:0;font-size:1.12rem;max-width:40ch}
-.visit ul{list-style:none;margin:0;padding:0}
-.visit li{display:grid;grid-template-columns:6rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:2px solid rgb(15 42 74 / .18);font-size:1.12rem;font-weight:600}
-.visit li span{font-weight:400;color:var(--navy-soft);font-size:.95rem}
-.visit a{color:var(--navy)}
-footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;color:var(--navy-soft)}
+/* free estimates */
+.free{background:var(--blue);color:#fff;padding-block:clamp(5rem,11vw,9rem);margin-top:clamp(4rem,8vw,7rem);overflow:hidden}
+.free .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:2.5rem;align-items:end}
+.free h2{font:700 clamp(3rem,8vw,7.2rem)/.9 var(--disp);text-transform:uppercase;margin:0}
+.free h2 em{font-style:normal;color:var(--sun)}
+.free p{font-size:1.12rem;line-height:1.6;color:#d4dbf7;margin:0 0 1.6rem;max-width:36ch}
+
+/* services with their own job photos */
+.svc{padding-block:clamp(5rem,10vw,8rem)}
+.svc-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.svc-head{position:sticky;top:7rem}
+.svc-head h2{font:700 clamp(2.8rem,5.6vw,5rem)/.92 var(--disp);text-transform:uppercase;color:var(--blue-2);margin:0 0 1.3rem}
+.svc-head p{color:var(--soft);font-size:1.08rem;line-height:1.6;max-width:34ch;margin:0}
+.jobs{display:grid;gap:clamp(1.5rem,3vw,2.5rem)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--paper);border-radius:24px;overflow:hidden}
+.job figure{margin:0;min-height:20rem;background:var(--line)}
+.job img{width:100%;height:100%;object-fit:cover;display:block}
+.job .t{padding:clamp(1.5rem,3vw,2.4rem);display:flex;flex-direction:column;justify-content:flex-end}
+.job h3{font:700 clamp(2rem,3vw,2.6rem)/.95 var(--disp);text-transform:uppercase;color:var(--blue);margin:0 0 .8rem}
+.job p{margin:0;color:var(--soft);line-height:1.6}
+.job.water{background:var(--blue-2);grid-template-columns:minmax(0,1fr)}
+.job.water h3{color:var(--sun)}.job.water p{color:#cfd7f5;max-width:46ch}
+
+/* service area */
+.area{border-top:1px solid var(--line);padding-block:clamp(5rem,10vw,8rem)}
+.area h2{font-weight:600;font-size:1.15rem;color:var(--soft);margin:0 0 1.8rem}
+.counties{list-style:none;margin:0;padding:0}
+.counties li{font:700 clamp(3rem,9vw,8rem)/.98 var(--disp);text-transform:uppercase;color:var(--blue-2);border-bottom:1px solid var(--line);padding:.35rem 0 .5rem;display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.counties li small{font:600 1rem/1 "Figtree",sans-serif;color:var(--sun);text-transform:none;white-space:nowrap}
+
+/* visit */
+.visit{background:var(--paper);padding-block:clamp(4rem,9vw,7rem)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem)}
+.visit h2{font:700 clamp(2.6rem,5vw,4.4rem)/.92 var(--disp);text-transform:uppercase;color:var(--blue-2);margin:0 0 1.2rem}
+.visit .lead{color:var(--soft);font-size:1.08rem;line-height:1.6;max-width:38ch;margin:0 0 1.8rem}
+.reach{list-style:none;margin:0;padding:0;background:#fff;border-radius:24px;padding:clamp(1.2rem,3vw,2.2rem)}
+.reach li{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);font-size:1.1rem;font-weight:600}
+.reach li:last-child{border-bottom:0}
+.reach span{font-weight:400;color:var(--soft);font-size:.95rem}
+.reach a{color:var(--blue);text-underline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:.7rem}
+
+.close{background:var(--sun);color:var(--blue-2);padding-block:clamp(4rem,8vw,6.5rem)}
+.close .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:2rem}
+.close h2{font:700 clamp(3rem,7vw,6.4rem)/.9 var(--disp);text-transform:uppercase;margin:0}
+footer{padding:2.4rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;color:var(--soft)}
 .dock{display:none}
-@media (max-width:860px){
-  .top .tel{display:none}
-  .hero{grid-template-columns:minmax(0,1fr)}
-  .truck{order:-1;aspect-ratio:16/10}
-  .house .sc-stage,.house [data-sc-stage]{grid-template-columns:minmax(0,1fr);grid-template-rows:46svh auto;align-content:center;gap:1rem}
-  .cut{height:46svh}
-  .steps{min-height:14rem}
-  .counties,.visit .wrap{grid-template-columns:minmax(0,1fr)}
-  .visit li{grid-template-columns:5rem 1fr}
-  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 12px 30px -10px hsl(205 60% 15% / .6)}
+
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    @keyframes rv{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+    .vans .frame{animation:open linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
+    @keyframes open{from{clip-path:inset(0 14% round 24px)}to{clip-path:inset(0 0 round 24px)}}
+    .vans img{animation:drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    @keyframes drift{from{transform:scale(1.14)}to{transform:scale(1)}}
+    .job figure img{animation:unveil linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+    @keyframes unveil{from{clip-path:inset(100% 0 0 0);transform:scale(1.15)}to{clip-path:inset(0);transform:none}}
+    .counties li{animation:slide linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    @keyframes slide{from{opacity:0;transform:translateX(-12%)}to{opacity:1;transform:none}}
+    .free h2{animation:rise linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+    @keyframes rise{from{opacity:.1;transform:translateY(70px)}to{opacity:1;transform:none}}
+  }
+}
+@media (max-width:900px){
+  .nav nav a:not(.btn){display:none}
+  .hero,.free .wrap,.svc-grid,.cols{grid-template-columns:minmax(0,1fr)}
+  .vans .frame{aspect-ratio:16/9}
+  .svc-head{position:static}
+  .job{grid-template-columns:minmax(0,1fr)}
+  .job figure{min-height:0;aspect-ratio:4/3}
+  .counties li{flex-direction:column;align-items:flex-start;gap:.3rem}
+  .reach li{grid-template-columns:5rem minmax(0,1fr)}
+  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 14px 30px -12px hsl(230 70% 12% / .6)}
 }
 </style>
 </head>
 <body>
-<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of Sunburst Plumbing &amp; Heating, Inc. <a href="pro/" style="color:inherit;margin-left:.5em">See the simple version</a></div>
-<header class="top">
-  <span class="logo-plate"><img loading="lazy" decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fsunburstplumbing.co%2Ffiles%2F2021%2F08%2Fsunburst-logo-update_copy.png&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fsunburstplumbing.co%2Ffiles%2F2021%2F08%2Fsunburst-logo-update_copy.png&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fsunburstplumbing.co%2Ffiles%2F2021%2F08%2Fsunburst-logo-update_copy.png&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fsunburstplumbing.co%2Ffiles%2F2021%2F08%2Fsunburst-logo-update_copy.png&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fsunburstplumbing.co%2Ffiles%2F2021%2F08%2Fsunburst-logo-update_copy.png&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Sunburst Plumbing &amp; Heating" height="48"></span>
-  <a class="tel" href="tel:+12034310209">(203) 431-0209</a>
+<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of Sunburst Plumbing &amp; Heating, Inc. <a href="pro/">See the simple version</a></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Sunburst Plumbing and Heating, home"><b>SUNBURST</b><span>Plumbing &amp; Heating</span></a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#area">Service area</a>
+      <a href="#visit">Contact</a>
+      <a class="btn" href="tel:+12034310209">(203) 431-0209</a>
+    </nav>
+  </div>
 </header>
-<main>
-<section class="hero">
-  <div data-sc-in>
-    <h1>Heat, water and plumbing, <mark>locally owned</mark> in Ridgefield.</h1>
-    <p>Heating systems, water systems, plumbing installs and repairs, and remodeling across Fairfield, Litchfield and Western New Haven counties.</p>
+<main id="top">
+<section class="wrap hero">
+  <h1>Find the source. <em>Fix it fast.</em></h1>
+  <div class="side">
+    <p>A locally owned plumbing and heating company in Ridgefield. We inspect your water heater, boiler or plumbing system, fix what's wrong, and install brand-new systems when it's time.</p>
     <div class="acts">
       <a class="btn sun" href="tel:+12034310209">Call for a free estimate</a>
-      <a class="btn" href="https://sunburstplumbing.co/contact-us/" rel="noopener">Email us</a>
-    </div>
-  </div>
-  <figure class="truck"><img decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fsunburstplumbing.co%2Ffiles%2F2023%2F11%2FTruckpic.jpg%3Fw%3D1600%26a%3Dt&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fsunburstplumbing.co%2Ffiles%2F2023%2F11%2FTruckpic.jpg%3Fw%3D1600%26a%3Dt&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fsunburstplumbing.co%2Ffiles%2F2023%2F11%2FTruckpic.jpg%3Fw%3D1600%26a%3Dt&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fsunburstplumbing.co%2Ffiles%2F2023%2F11%2FTruckpic.jpg%3Fw%3D1600%26a%3Dt&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fsunburstplumbing.co%2Ffiles%2F2023%2F11%2FTruckpic.jpg%3Fw%3D1600%26a%3Dt&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="A Sunburst Plumbing &amp; Heating truck" fetchpriority="high"></figure>
-</section>
-
-<section class="house" data-sc-act="pin" data-sc-span="3.2" aria-label="Services">
-  <div data-sc-stage>
-    <div class="cut"><img decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3EeX2Tx9cVg2URO3QfdOMI072AG%2Fhf_20261203_143052_6a42e369-6a35-4f11-8c35-2f759a910dea.png&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3EeX2Tx9cVg2URO3QfdOMI072AG%2Fhf_20261203_143052_6a42e369-6a35-4f11-8c35-2f759a910dea.png&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3EeX2Tx9cVg2URO3QfdOMI072AG%2Fhf_20261203_143052_6a42e369-6a35-4f11-8c35-2f759a910dea.png&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3EeX2Tx9cVg2URO3QfdOMI072AG%2Fhf_20261203_143052_6a42e369-6a35-4f11-8c35-2f759a910dea.png&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3EeX2Tx9cVg2URO3QfdOMI072AG%2Fhf_20261203_143052_6a42e369-6a35-4f11-8c35-2f759a910dea.png&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Cutaway illustration of a house with its boiler, water heater, pipes and radiators" loading="lazy"><small>Illustration</small></div>
-    <div class="steps">
-      <div data-sc-cue="0 0.27 0 0.1"><h2><span>Heating</span> systems</h2><p>Heating system installs and repairs.</p></div>
-      <div data-sc-cue="0.25 0.52"><h2><span>Water</span> systems</h2><p>Water system service for your home.</p></div>
-      <div data-sc-cue="0.5 0.77"><h2><span>Plumbing</span> installs &amp; repairs</h2><p>New plumbing installed, and plumbing fixed.</p></div>
-      <div data-sc-cue="0.75 1 0.2 0.1"><h2><span>Remodeling</span></h2><p>Plumbing for your remodel. Free estimates.</p></div>
+      <a class="btn line" href="https://sunburstplumbing.co/contact-us/" rel="noopener">Email us</a>
     </div>
   </div>
 </section>
 
-<section class="wrap area">
-  <h2>Serving three counties from Danbury Road</h2>
-  <div class="counties" data-sc-stagger="80">
-    <div><b>Fairfield</b><span>County</span></div>
-    <div><b>Litchfield</b><span>County</span></div>
-    <div><b>Western New Haven</b><span>County</span></div>
-  </div>
-</section>
+<figure class="vans">
+  <div class="frame"><img decoding="async" src="https://sunburstplumbing.co/files/2023/11/Truckpic.jpg?w=1200" srcset="https://sunburstplumbing.co/files/2023/11/Truckpic.jpg?w=480 480w, https://sunburstplumbing.co/files/2023/11/Truckpic.jpg?w=800 800w, https://sunburstplumbing.co/files/2023/11/Truckpic.jpg?w=1200 1200w, https://sunburstplumbing.co/files/2023/11/Truckpic.jpg?w=1800 1800w" alt="Two white Sunburst Plumbing &amp; Heating vans parked nose to nose" width="1600" height="610" fetchpriority="high" sizes="100vw"></div>
+  <figcaption>The Sunburst vans. Photo from the company's website.</figcaption>
+</figure>
 
-<section class="visit">
+<section class="free">
   <div class="wrap">
+    <h2>Free estimates on <em>all services.</em></h2>
     <div>
-      <h2>Free estimates</h2>
-      <p>Call during office hours, Monday to Friday, 8:30am to 4:30pm, or use the form on the contact page to email us.</p>
+      <p>Reliable, dependable service at affordable rates. Call during office hours to set one up.</p>
+      <a class="btn sun" href="tel:+12034310209">Call (203) 431-0209</a>
     </div>
-    <ul>
+  </div>
+</section>
+
+<section class="wrap svc" id="services">
+  <div class="svc-grid">
+    <div class="svc-head">
+      <h2 class="rv">Heating, water and plumbing</h2>
+      <p class="rv">From a failing water heater to plumbing reworked for a new bathroom or kitchen. The photos are from Sunburst's own jobs.</p>
+    </div>
+    <div class="jobs">
+      <article class="job rv">
+        <figure><img decoding="async" src="https://sunburstplumbing.co/files/2023/11/1699018480983_heating_sysytems.jpg?w=1200" srcset="https://sunburstplumbing.co/files/2023/11/1699018480983_heating_sysytems.jpg?w=480 480w, https://sunburstplumbing.co/files/2023/11/1699018480983_heating_sysytems.jpg?w=800 800w, https://sunburstplumbing.co/files/2023/11/1699018480983_heating_sysytems.jpg?w=1200 1200w, https://sunburstplumbing.co/files/2023/11/1699018480983_heating_sysytems.jpg?w=1800 1800w" alt="A water heater in a basement" loading="lazy" sizes="(max-width:900px) 100vw, 30vw"></figure>
+        <div class="t"><h3>Heating systems</h3><p>Boilers and water heaters inspected, repaired, or replaced with a brand-new system.</p></div>
+      </article>
+      <article class="job rv">
+        <figure><img decoding="async" src="https://sunburstplumbing.co/files/2023/11/1699018464315_plumbing_installs_repairs_.jpg?w=1200" srcset="https://sunburstplumbing.co/files/2023/11/1699018464315_plumbing_installs_repairs_.jpg?w=480 480w, https://sunburstplumbing.co/files/2023/11/1699018464315_plumbing_installs_repairs_.jpg?w=800 800w, https://sunburstplumbing.co/files/2023/11/1699018464315_plumbing_installs_repairs_.jpg?w=1200 1200w, https://sunburstplumbing.co/files/2023/11/1699018464315_plumbing_installs_repairs_.jpg?w=1800 1800w" alt="Copper supply pipes exposed in an open bathroom wall" loading="lazy" sizes="(max-width:900px) 100vw, 30vw"></figure>
+        <div class="t"><h3>Plumbing installs &amp; repairs</h3><p>We find the source of the problem and fix it fast.</p></div>
+      </article>
+      <article class="job rv">
+        <figure><img decoding="async" src="https://sunburstplumbing.co/files/2023/11/Plumbing_Remodeling.jpg?w=1200" srcset="https://sunburstplumbing.co/files/2023/11/Plumbing_Remodeling.jpg?w=480 480w, https://sunburstplumbing.co/files/2023/11/Plumbing_Remodeling.jpg?w=800 800w, https://sunburstplumbing.co/files/2023/11/Plumbing_Remodeling.jpg?w=1200 1200w, https://sunburstplumbing.co/files/2023/11/Plumbing_Remodeling.jpg?w=1800 1800w" alt="A gold faucet set on a painted vessel sink" loading="lazy" sizes="(max-width:900px) 100vw, 30vw"></figure>
+        <div class="t"><h3>Remodeling</h3><p>Plumbing reworked for your bathroom or kitchen remodel.</p></div>
+      </article>
+      <article class="job water rv">
+        <div class="t"><h3>Water systems</h3><p>Water systems are part of the service list too. Call to talk through what your home needs.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="wrap area" id="area">
+  <h2>Serving homes across three counties</h2>
+  <ul class="counties">
+    <li>Fairfield <small>County</small></li>
+    <li>Litchfield <small>County</small></li>
+    <li>Western New Haven <small>County</small></li>
+  </ul>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap cols">
+    <div>
+      <h2 class="rv">Call during office hours</h2>
+      <p class="lead rv">Monday to Friday, 8:30am to 4:30pm. Or send a note through the contact form on the website.</p>
+      <div class="acts rv">
+        <a class="btn" href="tel:+12034310209">Call (203) 431-0209</a>
+        <a class="btn line" href="https://sunburstplumbing.co/contact-us/" rel="noopener">Contact form</a>
+      </div>
+    </div>
+    <ul class="reach rv">
       <li><span>Phone</span><a href="tel:+12034310209">(203) 431-0209</a></li>
       <li><span>Hours</span>Mon – Fri, 8:30am – 4:30pm</li>
       <li><span>Office</span><a href="https://www.google.com/maps/search/?api=1&amp;query=703%20Danbury%20Road%2C%20Ridgefield%2C%20CT%2006877" rel="noopener">703 Danbury Road, Suite 5, Ridgefield, CT 06877</a></li>
-      <li><span>Email</span><a href="https://sunburstplumbing.co/contact-us/" rel="noopener">Contact form</a></li>
     </ul>
   </div>
 </section>
+
+<section class="close">
+  <div class="wrap">
+    <h2 class="rv">Get a free estimate.</h2>
+    <a class="btn" href="tel:+12034310209">Call (203) 431-0209</a>
+  </div>
+</section>
 </main>
-<footer>Sunburst Plumbing &amp; Heating, Inc. · 703 Danbury Road, Suite 5, Ridgefield, CT 06877<br>Concept preview by Isaac Duah-Acheampong, Issachar Solutions. Details, logo and truck photo from the business's current public website.</footer>
+<footer>Sunburst Plumbing &amp; Heating, Inc. · 703 Danbury Road, Suite 5, Ridgefield, CT 06877<br>Concept preview by Isaac Duah-Acheampong, Issachar Solutions. Details and photos from the business's current public website.</footer>
 <a class="btn sun dock" href="tel:+12034310209">Call Sunburst · (203) 431-0209</a>
 <script src="../_assets/scrollcraft.js"></script>
 <script>ScrollCraft.mount(document.body)</script>

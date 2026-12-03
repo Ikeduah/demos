@@ -6,152 +6,208 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Isabelle et Vincent · French bakery, Fairfield (concept preview)</title>
+<link rel="preload" href="../_assets/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../_assets/scrollcraft.css">
 <style>
 @font-face{font-family:"Bodoni Moda";src:url(../_assets/fonts/bodoni-moda-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Bodoni Moda";src:url(../_assets/fonts/bodoni-moda-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Kalam";src:url(../_assets/fonts/kalam-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Kalam";src:url(../_assets/fonts/kalam-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Onest";src:url(../_assets/fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(../_assets/fonts/bodoni-moda-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(../_assets/fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(../_assets/fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{
-  --slate:#1e2826; --slate-2:#26322f; --chalk:#f2f0ea; --chalk-soft:#b9c2bd; --pistachio:#b8d38f; --raspberry:#e0607e; --frame:#6b4a2e;
-  --sc-canvas:var(--slate); --sc-surface:var(--slate-2); --sc-ink:var(--chalk); --sc-ink-soft:var(--chalk-soft);
-  --sc-accent:var(--pistachio); --sc-accent-ink:var(--slate);
-  --sc-font-display:"Bodoni Moda",Georgia,serif; --sc-font-text:"Onest",system-ui,sans-serif;
-  --sc-shadow-color:160 30% 4%;
+  /* the bakery's own site runs on deep brown; the accent is the red of their entremets */
+  --choc:#2b1916; --choc-2:#3b2420; --choc-3:#4c302a; --line:#5a3c35;
+  --cream:#f5ebe2; --soft:#cdb9ad; --red:#c8343c; --red-2:#db4a52;
+  --sc-canvas:var(--choc); --sc-surface:var(--choc-2); --sc-ink:var(--cream); --sc-ink-soft:var(--soft);
+  --sc-accent:var(--red); --sc-accent-ink:#fff;
+  --sc-font-display:"Bodoni Moda",Georgia,serif; --sc-font-text:"Hanken Grotesk",system-ui,sans-serif;
+  --sc-shadow-color:10 40% 5%;
+  --serif:"Bodoni Moda",Georgia,serif;
+  color-scheme:dark;
 }
-.concept{background:#111816;color:var(--chalk-soft);font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+html{scrollbar-color:var(--choc-3) var(--choc)}
+::selection{background:var(--red);color:#fff}
+body{font-family:"Hanken Grotesk",system-ui,sans-serif;background:var(--choc);color:var(--cream)}
+:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.concept{background:#1c100e;color:#bfaaa0;font-size:.8rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+.concept a{color:inherit;margin-left:.5em}
 .wrap{max-width:84rem;margin:0 auto;padding:0 var(--sc-gutter)}
-.chalk{font-family:"Kalam",cursive}
 
-/* the ardoise */
-.board-zone{padding:clamp(1rem,3vw,2.5rem) var(--sc-gutter) clamp(3rem,6vw,5rem);max-width:92rem;margin:0 auto}
-.ardoise{border:clamp(10px,1.4vw,18px) solid var(--frame);border-radius:6px;background:var(--slate-2);box-shadow:inset 0 0 60px rgb(0 0 0 / .45),0 30px 60px -30px rgb(0 0 0 / .8);
-  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.5rem,4vw,4rem);padding:clamp(1.4rem,4vw,3.6rem);align-items:center}
-.ardoise h1{font:italic 400 clamp(3.4rem,9.4vw,8.6rem)/.9 var(--sc-font-display);letter-spacing:-.02em;margin:0}
-.ardoise h1 b{display:block;font-style:normal;font-weight:700;font-size:.42em;letter-spacing:.32em;text-transform:uppercase;margin:.5em 0 0 .1em;color:var(--pistachio)}
-.ardoise .say{font:400 clamp(1.5rem,2.8vw,2.3rem)/1.2 "Kalam",cursive;margin:1.6rem 0 0;color:var(--chalk)}
-.ardoise .say span{color:var(--raspberry)}
-.open{display:inline-block;margin-top:1.4rem;font:700 clamp(1.15rem,2vw,1.5rem)/1.3 "Kalam",cursive;border:2px solid var(--chalk);border-radius:40% 6% 38% 8% / 10% 40% 8% 36%;padding:.5rem 1.1rem}
-.acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.3rem;padding:0 1.5rem;border-radius:999px;background:var(--pistachio);color:var(--slate);font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .16s var(--sc-ease-out),background .2s}
-.btn:hover{background:#c9e0a5}.btn:active{transform:translateY(1px)}
-.btn.ghost{background:transparent;color:var(--chalk);box-shadow:inset 0 0 0 1.5px var(--chalk-soft)}.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--chalk)}
-.pinned{margin:0;position:relative;aspect-ratio:4/5;background:#2f3b38;transform:rotate(2deg);box-shadow:0 20px 40px -20px rgb(0 0 0 / .9);border:10px solid #fbfaf6;border-bottom-width:42px}
-.pinned img{width:100%;height:100%;object-fit:cover}
+.nav{position:sticky;top:0;z-index:40;background:rgb(43 25 22 / .88);backdrop-filter:blur(12px);border-bottom:1px solid rgb(90 60 53 / .6)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:4.4rem}
+.word{font:italic 400 1.6rem/1 var(--serif);color:var(--cream);text-decoration:none;white-space:nowrap}
+.nav nav{display:flex;align-items:center;gap:1.8rem;font-size:.95rem}
+.nav nav a{color:var(--soft);text-decoration:none}.nav nav a:hover{color:var(--cream)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:0 1.5rem;border-radius:999px;background:var(--red);color:#fff;font-weight:600;font-size:1rem;letter-spacing:.01em;text-decoration:none;white-space:nowrap;transition:background .2s,transform .15s var(--sc-ease-out)}
+.btn:hover{background:var(--red-2)}.btn:active{transform:translateY(1px)}
+.btn.line{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px var(--soft)}
+.btn.line:hover{box-shadow:inset 0 0 0 1px var(--cream)}
+.nav .btn{min-height:2.5rem;padding:0 1.1rem;font-size:.92rem}
+.nav nav a.btn,.nav nav a.btn:hover{color:#fff}
 
-/* menu written on the slate */
-.menu{padding-block:var(--sc-section)}
-.menu .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,6rem);align-items:start}
-.menu h2{font:italic 400 clamp(3rem,7vw,6rem)/.9 var(--sc-font-display);margin:0}
-.menu .note{color:var(--chalk-soft);margin:1.2rem 0 0;max-width:30ch}
-.items{list-style:none;margin:0;padding:0;columns:2;column-gap:3rem}
-.items li{font:400 clamp(1.7rem,3.2vw,2.6rem)/1.2 "Kalam",cursive;padding:.4rem 0;break-inside:avoid;border-bottom:1px dashed rgb(242 240 234 / .2)}
-.items li:nth-child(3n+1){color:var(--chalk)}.items li:nth-child(3n+2){color:var(--pistachio)}.items li:nth-child(3n){color:#f3b3c3}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:clamp(2.5rem,6vw,5rem)}
+.hero h1{font:700 clamp(3.2rem,7.4vw,7rem)/.98 var(--serif);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.hero h1 em{font-weight:400;color:var(--red-2);display:block;padding-bottom:.08em}
+.hero .lede{font-size:clamp(1.05rem,1.35vw,1.2rem);line-height:1.65;color:var(--soft);max-width:44ch;margin:1.8rem 0 0}
+.open{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.6rem;font-weight:600;color:var(--cream)}
+.open::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--red-2)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.hero figure{margin:0;border-radius:200px 200px 18px 18px;overflow:hidden;aspect-ratio:4/5;background:var(--choc-2)}
+.hero figure img{width:100%;height:100%;object-fit:cover;display:block}
 
-/* photo rail */
-.rail-act{background:#141b19}
-.rail-act .sc-stage,.rail-act [data-sc-stage]{display:flex;align-items:center}
-.rail{display:flex;gap:1rem;padding:0 var(--sc-gutter);width:max-content;align-items:center}
-.rail figure{margin:0;flex:none;height:min(66svh,34rem);aspect-ratio:3/4;overflow:hidden;background:#2f3b38}
-.rail figure:nth-child(even){aspect-ratio:4/3;height:min(52svh,28rem)}
-.rail img{width:100%;height:100%;object-fit:cover}
+/* scratch statement */
+.scratch{padding-block:clamp(6rem,13vw,11rem);text-align:center}
+.scratch p{font:400 italic clamp(2.2rem,5.4vw,5rem)/1.08 var(--serif);margin:0 auto;max-width:20ch;text-wrap:balance}
+.scratch p b{font-style:normal;font-weight:700}
+.scratch small{display:block;margin:2rem auto 0;font-size:1.08rem;color:var(--soft);max-width:46ch;line-height:1.6}
 
-.events{padding-block:var(--sc-section);text-align:center}
-.events h2{font:italic 400 clamp(2.6rem,6vw,5rem)/.95 var(--sc-font-display);margin:0 auto 1rem;max-width:16ch}
-.events p{color:var(--chalk-soft);max-width:46ch;margin:0 auto 1.6rem;font-size:1.1rem}
+/* the case: a horizontal rail of their own photos */
+.case h2{font:700 clamp(2.4rem,4.8vw,4.2rem)/1 var(--serif);margin:0;padding:0 var(--sc-gutter)}
+.case .head{width:100%;box-sizing:border-box;max-width:84rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem 2rem;padding-bottom:2rem}
+.case .head h2{padding:0}
+.case .head p{color:var(--soft);margin:0;max-width:34ch;line-height:1.6}
+.case .head{padding-inline:var(--sc-gutter)}
+.track{display:flex;gap:clamp(1rem,2vw,1.6rem);padding:0 var(--sc-gutter) 1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--sc-gutter)}
+.item{flex:none;width:clamp(16rem,30vw,26rem);margin:0;scroll-snap-align:start}
+.item .ph{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--choc-2)}
+.item img{width:100%;height:100%;object-fit:cover;display:block}
+.item figcaption{font:italic 400 1.7rem/1.1 var(--serif);margin-top:.9rem}
 
-.visit{background:var(--chalk);color:var(--slate);padding-block:var(--sc-section)}
-.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:start}
-.visit h2{font:italic 400 clamp(3rem,7vw,6rem)/.9 var(--sc-font-display);margin:0}
-.visit ul{list-style:none;margin:0;padding:0}
-.visit li{display:grid;grid-template-columns:6rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid #d7d3c8;font-size:1.15rem;font-weight:600}
-.visit li span{font-weight:400;color:#56605c;font-size:.95rem}
-.visit a{color:var(--slate)}
-.visit .btn{background:var(--slate);color:var(--chalk);margin-top:1.6rem}.visit .btn:hover{background:#34423e}
-footer{padding:2.2rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;color:var(--chalk-soft)}
+/* inside + more */
+.inside{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:clamp(6rem,11vw,9rem)}
+.inside figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:3/2;background:var(--choc-2)}
+.inside img{width:100%;height:115%;object-fit:cover;display:block}
+.inside h2{font:700 clamp(2.4rem,4.6vw,4rem)/1 var(--serif);margin:0 0 1.2rem}
+.inside p{color:var(--soft);line-height:1.65;font-size:1.08rem;margin:0 0 1.4rem;max-width:40ch}
+.menu{list-style:none;margin:0 0 2rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.menu li{border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-size:.95rem}
+
+/* visit */
+.visit{background:var(--choc-2);padding-block:clamp(4.5rem,9vw,7rem)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.visit figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--choc-3)}
+.visit img{width:100%;height:100%;object-fit:cover;display:block}
+.visit figcaption{font-size:.8rem;color:var(--soft);margin-top:.6rem}
+.visit h2{font:700 clamp(2.4rem,4.8vw,4.2rem)/1 var(--serif);margin:0 0 1.8rem}
+.visit h2 em{font-weight:400;color:var(--red-2)}
+.reach{list-style:none;margin:0 0 2rem;padding:0}
+.reach li{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);font-size:1.1rem}
+.reach span{color:var(--soft);font-size:.95rem}
+.reach a{color:var(--cream);text-decoration-color:var(--red-2);text-underline-offset:4px}
+.acts{display:flex;flex-wrap:wrap;gap:.7rem}
+footer{padding:2.4rem var(--sc-gutter) 6rem;text-align:center;font-size:.85rem;color:var(--soft)}
 .dock{display:none}
-@media (max-width:860px){
-  .ardoise{grid-template-columns:minmax(0,1fr)}
-  .pinned{max-width:20rem;justify-self:center;aspect-ratio:1;border-bottom-width:28px}
-  .menu .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
-  .items{columns:1}
-  .visit li{grid-template-columns:5rem 1fr}
-  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 12px 30px -10px rgb(0 0 0 / .8)}
+
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    @keyframes rv{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
+    .hero figure img{animation:zoom linear both;animation-timeline:scroll(root);animation-range:0 90svh}
+    @keyframes zoom{to{transform:scale(1.14)}}
+    .scratch p{animation:ink linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+    @keyframes ink{from{opacity:.12;filter:blur(6px);transform:translateY(40px)}to{opacity:1;filter:none;transform:none}}
+    .inside img{animation:par linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    @keyframes par{from{transform:translateY(-12%)}to{transform:translateY(0)}}
+    /* the case slides sideways while the page scrolls down */
+    .case{height:300svh;view-timeline-name:--case}
+    .case .stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+    .case .track{overflow:visible;width:max-content;scroll-snap-type:none;animation:pan linear both;animation-timeline:--case;animation-range:contain 0% contain 100%}
+    @keyframes pan{to{transform:translateX(calc(-100% + 100vw))}}
+    .item .ph img{animation:breathe linear both;animation-timeline:--case;animation-range:contain 0% contain 100%}
+    @keyframes breathe{from{transform:scale(1.12)}to{transform:scale(1)}}
+  }
+}
+@media (max-width:900px){
+  .nav nav a:not(.btn){display:none}
+  .word{font-size:1.35rem}
+  .hero,.inside,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero figure{order:-1;aspect-ratio:1/1;border-radius:160px 160px 16px 16px}
+  .item{width:72vw}
+  .reach li{grid-template-columns:5rem minmax(0,1fr)}
+  .dock{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;box-shadow:0 14px 30px -10px rgb(0 0 0 / .7)}
 }
 </style>
 </head>
 <body>
-<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of Isabelle et Vincent. <a href="pro/" style="color:inherit;margin-left:.5em">See the simple version</a></div>
-<main>
-<section class="board-zone">
-  <div class="ardoise">
-    <div>
-      <h1>Isabelle et Vincent<b>French bakery</b></h1>
-      <p class="say">A taste of Paris on <span>Post Road</span>.</p>
-      <span class="open">Open every day · 6am to 4pm</span>
-      <div class="acts">
-        <a class="btn" href="tel:+12032928022">Call 203-292-8022</a>
-        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=1903%20Post%20Road%2C%20Fairfield%2C%20CT%2006824" rel="noopener">1903 Post Road, Fairfield</a>
-      </div>
+<div class="concept" role="note">Concept preview made by Isaac Duah-Acheampong. Not the official website of Isabelle et Vincent. <a href="pro/">See the simple version</a></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="word" href="#top">Isabelle et Vincent</a>
+    <nav aria-label="Main">
+      <a href="#case">In the case</a>
+      <a href="#visit">Visit</a>
+      <a class="btn" href="tel:+12032928022">Call 203-292-8022</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<section class="wrap hero">
+  <div>
+    <h1>A taste of Paris <em>on Post Road.</em></h1>
+    <p class="lede">A traditional French bakery and a staple in Fairfield. Authentic French and European pastries, desserts, breads and more.</p>
+    <span class="open">Open every day, 6am to 4pm</span>
+    <div class="acts">
+      <a class="btn" href="tel:+12032928022">Call the bakery</a>
+      <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=1903%20Post%20Road%2C%20Fairfield%2C%20CT%2006824" rel="noopener">1903 Post Road</a>
     </div>
-    <figure class="pinned"><img decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F0967fe08-6655-4cf4-a667-96b5f872df0c%2FDSC_0270.JPG%3Fformat%3D1000w&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F0967fe08-6655-4cf4-a667-96b5f872df0c%2FDSC_0270.JPG%3Fformat%3D1000w&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F0967fe08-6655-4cf4-a667-96b5f872df0c%2FDSC_0270.JPG%3Fformat%3D1000w&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F0967fe08-6655-4cf4-a667-96b5f872df0c%2FDSC_0270.JPG%3Fformat%3D1000w&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F0967fe08-6655-4cf4-a667-96b5f872df0c%2FDSC_0270.JPG%3Fformat%3D1000w&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Inside Isabelle et Vincent bakery" fetchpriority="high"></figure>
+  </div>
+  <figure><img decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fa3ec5cc0-1b78-4a41-b17e-e852331a97f3%2FDSC_0867.JPG&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fa3ec5cc0-1b78-4a41-b17e-e852331a97f3%2FDSC_0867.JPG&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fa3ec5cc0-1b78-4a41-b17e-e852331a97f3%2FDSC_0867.JPG&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fa3ec5cc0-1b78-4a41-b17e-e852331a97f3%2FDSC_0867.JPG&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fa3ec5cc0-1b78-4a41-b17e-e852331a97f3%2FDSC_0867.JPG&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Red glazed entremets with white chocolate ribbons on gold boards" fetchpriority="high" sizes="(max-width:900px) 100vw, 45vw"></figure>
+</section>
+
+<section class="wrap scratch">
+  <p>All made <b>from scratch,</b> in house, with traditional recipes from France.</p>
+  <small class="rv">The owners and staff take pride in baking and serving with quality and care.</small>
+</section>
+
+<section class="case" id="case" aria-label="In the case">
+  <div class="stick">
+    <div class="head">
+      <h2 class="rv">In the case</h2>
+      <p class="rv">Photos from the bakery. What's out changes, so stop in to see today's case.</p>
+    </div>
+    <div class="track">
+      <figure class="item"><div class="ph"><img decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F25f8c921-409d-402c-beee-fdf3f23d6c0d%2FDSC_1012.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F25f8c921-409d-402c-beee-fdf3f23d6c0d%2FDSC_1012.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F25f8c921-409d-402c-beee-fdf3f23d6c0d%2FDSC_1012.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F25f8c921-409d-402c-beee-fdf3f23d6c0d%2FDSC_1012.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F25f8c921-409d-402c-beee-fdf3f23d6c0d%2FDSC_1012.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="A stack of baguettes" loading="lazy" sizes="(max-width:900px) 72vw, 30vw"></div><figcaption>Breads</figcaption></figure>
+      <figure class="item"><div class="ph"><img decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F90064dad-881a-4a6d-bd3e-f3106ca738f1%2FDSC_0929.JPG&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F90064dad-881a-4a6d-bd3e-f3106ca738f1%2FDSC_0929.JPG&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F90064dad-881a-4a6d-bd3e-f3106ca738f1%2FDSC_0929.JPG&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F90064dad-881a-4a6d-bd3e-f3106ca738f1%2FDSC_0929.JPG&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F90064dad-881a-4a6d-bd3e-f3106ca738f1%2FDSC_0929.JPG&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Green macarons drizzled with white chocolate" loading="lazy" sizes="(max-width:900px) 72vw, 30vw"></div><figcaption>Macarons</figcaption></figure>
+      <figure class="item"><div class="ph"><img decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F5320c445-a600-4682-bcf9-c105fdd9daba%2FDSC_1000.JPG&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F5320c445-a600-4682-bcf9-c105fdd9daba%2FDSC_1000.JPG&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F5320c445-a600-4682-bcf9-c105fdd9daba%2FDSC_1000.JPG&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F5320c445-a600-4682-bcf9-c105fdd9daba%2FDSC_1000.JPG&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F5320c445-a600-4682-bcf9-c105fdd9daba%2FDSC_1000.JPG&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Chocolate cupcakes topped with raspberries" loading="lazy" sizes="(max-width:900px) 72vw, 30vw"></div><figcaption>Desserts</figcaption></figure>
+      <figure class="item"><div class="ph"><img decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F503b01ba-4904-46d9-82d0-b71af136f6aa%2FDSC_0882.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F503b01ba-4904-46d9-82d0-b71af136f6aa%2FDSC_0882.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F503b01ba-4904-46d9-82d0-b71af136f6aa%2FDSC_0882.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F503b01ba-4904-46d9-82d0-b71af136f6aa%2FDSC_0882.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F503b01ba-4904-46d9-82d0-b71af136f6aa%2FDSC_0882.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Flower-shaped jam cookies dusted with sugar" loading="lazy" sizes="(max-width:900px) 72vw, 30vw"></div><figcaption>Pastries</figcaption></figure>
+      <figure class="item"><div class="ph"><img decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fe269902c-af4c-491f-917d-f6a022a3a4c6%2FDSC_0971.JPG&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fe269902c-af4c-491f-917d-f6a022a3a4c6%2FDSC_0971.JPG&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fe269902c-af4c-491f-917d-f6a022a3a4c6%2FDSC_0971.JPG&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fe269902c-af4c-491f-917d-f6a022a3a4c6%2FDSC_0971.JPG&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fe269902c-af4c-491f-917d-f6a022a3a4c6%2FDSC_0971.JPG&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="A berry-topped cream cake beside a sprinkle cake" loading="lazy" sizes="(max-width:900px) 72vw, 30vw"></div><figcaption>Cakes</figcaption></figure>
+      <figure class="item"><div class="ph"><img decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F2673dca6-719e-4c59-868d-2eda6a254849%2FDSC_0921.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F2673dca6-719e-4c59-868d-2eda6a254849%2FDSC_0921.jpg&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F2673dca6-719e-4c59-868d-2eda6a254849%2FDSC_0921.jpg&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F2673dca6-719e-4c59-868d-2eda6a254849%2FDSC_0921.jpg&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F2673dca6-719e-4c59-868d-2eda6a254849%2FDSC_0921.jpg&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="Vanilla macarons with rainbow sprinkles" loading="lazy" sizes="(max-width:900px) 72vw, 30vw"></div><figcaption>More macarons</figcaption></figure>
+    </div>
   </div>
 </section>
 
-<section class="menu">
-  <div class="wrap">
-    <div data-sc-in>
-      <h2>On the board</h2>
-      <p class="note">Baked and served with quality and care. Stop in to see what's in the case today.</p>
-    </div>
-    <ul class="items" data-sc-stagger="120">
-      <li>Pastries</li>
-      <li>Desserts</li>
-      <li>Macarons</li>
-      <li>Breads</li>
-      <li>Cakes</li>
-      <li>Sandwiches</li>
-      <li>Quiche</li>
+<section class="wrap inside">
+  <figure class="rv"><img decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fa3d8819c-bca7-42ad-8537-b3cd3adf9a85%2FDSC_0142.JPG&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fa3d8819c-bca7-42ad-8537-b3cd3adf9a85%2FDSC_0142.JPG&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fa3d8819c-bca7-42ad-8537-b3cd3adf9a85%2FDSC_0142.JPG&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fa3d8819c-bca7-42ad-8537-b3cd3adf9a85%2FDSC_0142.JPG&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fa3d8819c-bca7-42ad-8537-b3cd3adf9a85%2FDSC_0142.JPG&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="The bakery's dining room with marble tables, a chandelier and a terracotta wall" loading="lazy" sizes="(max-width:900px) 100vw, 55vw"></figure>
+  <div>
+    <h2 class="rv">A Fairfield favorite</h2>
+    <p class="rv">Beyond the pastry case there are sandwiches and quiche, and the bakery also hosts events and offers venue rental.</p>
+    <ul class="menu rv">
+      <li>Pastries</li><li>Desserts</li><li>Macarons</li><li>Breads</li><li>Cakes</li><li>Sandwiches</li><li>Quiche</li><li>Events &amp; venue rental</li>
     </ul>
+    <a class="btn line rv" href="tel:+12032928022">Ask about events</a>
   </div>
 </section>
 
-<section class="rail-act" data-sc-act="pan" data-sc-span="2.2" aria-label="Photos from the bakery">
-  <div data-sc-stage>
-    <div class="rail" data-sc-pan="0.05">
-      <figure><img decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F25f8c921-409d-402c-beee-fdf3f23d6c0d%2FDSC_1012.jpg%3Fformat%3D1000w&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F25f8c921-409d-402c-beee-fdf3f23d6c0d%2FDSC_1012.jpg%3Fformat%3D1000w&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F25f8c921-409d-402c-beee-fdf3f23d6c0d%2FDSC_1012.jpg%3Fformat%3D1000w&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F25f8c921-409d-402c-beee-fdf3f23d6c0d%2FDSC_1012.jpg%3Fformat%3D1000w&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F25f8c921-409d-402c-beee-fdf3f23d6c0d%2FDSC_1012.jpg%3Fformat%3D1000w&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="From the bakery" loading="lazy"></figure>
-      <figure><img decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F2673dca6-719e-4c59-868d-2eda6a254849%2FDSC_0921.jpg%3Fformat%3D1000w&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F2673dca6-719e-4c59-868d-2eda6a254849%2FDSC_0921.jpg%3Fformat%3D1000w&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F2673dca6-719e-4c59-868d-2eda6a254849%2FDSC_0921.jpg%3Fformat%3D1000w&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F2673dca6-719e-4c59-868d-2eda6a254849%2FDSC_0921.jpg%3Fformat%3D1000w&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F2673dca6-719e-4c59-868d-2eda6a254849%2FDSC_0921.jpg%3Fformat%3D1000w&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="From the bakery" loading="lazy"></figure>
-      <figure><img decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F503b01ba-4904-46d9-82d0-b71af136f6aa%2FDSC_0882.jpg%3Fformat%3D1000w&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F503b01ba-4904-46d9-82d0-b71af136f6aa%2FDSC_0882.jpg%3Fformat%3D1000w&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F503b01ba-4904-46d9-82d0-b71af136f6aa%2FDSC_0882.jpg%3Fformat%3D1000w&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F503b01ba-4904-46d9-82d0-b71af136f6aa%2FDSC_0882.jpg%3Fformat%3D1000w&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F503b01ba-4904-46d9-82d0-b71af136f6aa%2FDSC_0882.jpg%3Fformat%3D1000w&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="From the bakery" loading="lazy"></figure>
-      <figure><img decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F5320c445-a600-4682-bcf9-c105fdd9daba%2FDSC_1000.JPG%3Fformat%3D1000w&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F5320c445-a600-4682-bcf9-c105fdd9daba%2FDSC_1000.JPG%3Fformat%3D1000w&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F5320c445-a600-4682-bcf9-c105fdd9daba%2FDSC_1000.JPG%3Fformat%3D1000w&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F5320c445-a600-4682-bcf9-c105fdd9daba%2FDSC_1000.JPG%3Fformat%3D1000w&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F5320c445-a600-4682-bcf9-c105fdd9daba%2FDSC_1000.JPG%3Fformat%3D1000w&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="From the bakery" loading="lazy"></figure>
-      <figure><img decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F90064dad-881a-4a6d-bd3e-f3106ca738f1%2FDSC_0929.JPG%3Fformat%3D1000w&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F90064dad-881a-4a6d-bd3e-f3106ca738f1%2FDSC_0929.JPG%3Fformat%3D1000w&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F90064dad-881a-4a6d-bd3e-f3106ca738f1%2FDSC_0929.JPG%3Fformat%3D1000w&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F90064dad-881a-4a6d-bd3e-f3106ca738f1%2FDSC_0929.JPG%3Fformat%3D1000w&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F90064dad-881a-4a6d-bd3e-f3106ca738f1%2FDSC_0929.JPG%3Fformat%3D1000w&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="From the bakery" loading="lazy"></figure>
-      <figure><img decoding="async" sizes="100vw" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fe269902c-af4c-491f-917d-f6a022a3a4c6%2FDSC_0971.JPG%3Fformat%3D1000w&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fe269902c-af4c-491f-917d-f6a022a3a4c6%2FDSC_0971.JPG%3Fformat%3D1000w&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fe269902c-af4c-491f-917d-f6a022a3a4c6%2FDSC_0971.JPG%3Fformat%3D1000w&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fe269902c-af4c-491f-917d-f6a022a3a4c6%2FDSC_0971.JPG%3Fformat%3D1000w&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2Fe269902c-af4c-491f-917d-f6a022a3a4c6%2FDSC_0971.JPG%3Fformat%3D1000w&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="From the bakery" loading="lazy"></figure>
-    </div>
-  </div>
-</section>
-
-<section class="wrap events">
-  <h2>Events &amp; venue rental</h2>
-  <p>Isabelle et Vincent hosts events and offers the bakery as a venue. Call to ask about dates and details.</p>
-  <a class="btn" href="https://www.isabelleetvincentbakery.com/" rel="noopener">See events on the bakery's site</a>
-</section>
-
-<section class="visit">
+<section class="visit" id="visit">
   <div class="wrap">
-    <h2>Visit us</h2>
+    <figure class="rv"><img decoding="async" src="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F0967fe08-6655-4cf4-a667-96b5f872df0c%2FDSC_0270.JPG&amp;w=1200&amp;we&amp;output=webp&amp;q=78" srcset="https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F0967fe08-6655-4cf4-a667-96b5f872df0c%2FDSC_0270.JPG&amp;w=480&amp;we&amp;output=webp&amp;q=78 480w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F0967fe08-6655-4cf4-a667-96b5f872df0c%2FDSC_0270.JPG&amp;w=800&amp;we&amp;output=webp&amp;q=78 800w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F0967fe08-6655-4cf4-a667-96b5f872df0c%2FDSC_0270.JPG&amp;w=1200&amp;we&amp;output=webp&amp;q=78 1200w, https://wsrv.nl/?url=https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F66e8b68ff515b433244b2b63%2F0967fe08-6655-4cf4-a667-96b5f872df0c%2FDSC_0270.JPG&amp;w=1800&amp;we&amp;output=webp&amp;q=78 1800w" alt="The bakery building on Post Road" loading="lazy" sizes="(max-width:900px) 100vw, 45vw"><figcaption>Photos from the bakery's website</figcaption></figure>
     <div>
-      <ul>
+      <h2 class="rv">Come by <em>any day.</em></h2>
+      <ul class="reach rv">
+        <li><span>Hours</span>Every day, 6:00am – 4:00pm</li>
         <li><span>Address</span><a href="https://www.google.com/maps/search/?api=1&amp;query=1903%20Post%20Road%2C%20Fairfield%2C%20CT%2006824" rel="noopener">1903 Post Road, Fairfield, CT 06824</a></li>
         <li><span>Phone</span><a href="tel:+12032928022">203-292-8022</a></li>
-        <li><span>Hours</span>Every day, 6am – 4pm</li>
       </ul>
-      <a class="btn" href="tel:+12032928022">Call the bakery</a>
+      <div class="acts rv">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=1903%20Post%20Road%2C%20Fairfield%2C%20CT%2006824" rel="noopener">Get directions</a>
+        <a class="btn line" href="tel:+12032928022">Call 203-292-8022</a>
+      </div>
     </div>
   </div>
 </section>
 </main>
 <footer>Isabelle et Vincent · 1903 Post Road, Fairfield, CT 06824<br>Concept preview by Isaac Duah-Acheampong, Issachar Solutions. Details and photos from the business's current public website.</footer>
-<a class="btn dock" href="tel:+12032928022">Call Isabelle et Vincent</a>
+<a class="btn dock" href="tel:+12032928022">Call Isabelle et Vincent · 203-292-8022</a>
 <script src="../_assets/scrollcraft.js"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>
