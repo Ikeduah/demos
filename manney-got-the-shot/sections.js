@@ -56,8 +56,9 @@ window.renderSections = function (el, opts) {
     <ol>${D.steps.map(([t, d], i) => `<li><span class="n">${t}</span><p>${esc(d)}</p></li>`).join('')}</ol>
   </section>
   <section class="s-work" id="work">
-    <div class="head"><h2>The work</h2><div class="tabs" role="tablist">${D.work.map((w, i) => `<button role="tab" aria-selected="${i === 0}" data-i="${i}">${w.cat}</button>`).join('')}</div></div>
-    ${D.work.map((w, i) => `<div class="rail" data-i="${i}" ${i ? 'hidden' : ''}>${w.clips.map(clip).join('')}</div>`).join('')}
+    ${o.work === 'drift' ? `<div class="head"><h2>The work</h2><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-i="-1">All</button>${D.work.map((w, i) => `<button role="tab" aria-selected="false" data-i="${i}">${w.cat}</button>`).join('')}</div></div>
+    <div class="drift" aria-label="Clips from her events"></div>` : `<div class="head"><h2>The work</h2><div class="tabs" role="tablist">${D.work.map((w, i) => `<button role="tab" aria-selected="${i === 0}" data-i="${i}">${w.cat}</button>`).join('')}</div></div>
+    ${D.work.map((w, i) => `<div class="rail" data-i="${i}" ${i ? 'hidden' : ''}>${w.clips.map(clip).join('')}</div>`).join('')}`}
   </section>
   <section class="s-pack" id="packages">
     ${o.pack === 'rows' ? `
@@ -95,6 +96,7 @@ window.renderSections = function (el, opts) {
     <p class="concept">Concept by Issachar Solutions for Manney Got The Shot. Every clip and photo is her own work, shown here as a concept preview.</p>
   </footer>`;
 
+  if (o.work === 'drift') { mountDrift(el, D); watchVideos(el); return; }
   // tabs
   const tabs = el.querySelectorAll('.tabs button'), rails = el.querySelectorAll('.rail');
   tabs.forEach(b => b.addEventListener('click', () => {
@@ -103,6 +105,87 @@ window.renderSections = function (el, opts) {
     watchVideos(el);
   }));
   watchVideos(el);
+};
+
+// The work as drifting rows: each row slides sideways, the next row the other way.
+// Hover (mouse) or touch stops a row; a finger or trackpad can also slide it by hand.
+// Clips keep playing while they move; only the ones in view play.
+window.mountDrift = function (el, D) {
+  const box = el.querySelector('.drift'), tabs = el.querySelectorAll('.tabs button');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GAP = 12, SPEED = .4; // pixels per frame at 60 fps
+  let rows = [], near = false, current = -1, lastW = 0;
+  const card = n => `<figure class="clip"><video muted loop playsinline preload="none" data-poster="m/g/${n}.jpg" data-src="m/g/${n}.mp4"></video></figure>`;
+  // play or pause each clip as it moves in and out of view
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { fill(v, true); if (!reduce) v.play().catch(() => {}); } else v.pause();
+  }), { threshold: .25 });
+  // still frame first; the video file itself starts loading when the clip is about to show
+  function fill(v, load) {
+    if (!v.poster && v.dataset.poster) v.poster = v.dataset.poster;
+    if (!v.getAttribute('src')) v.src = v.dataset.src;
+    if (load && v.preload !== 'auto') v.preload = 'auto';
+  }
+  // when the section gets close, put every still in place and start loading the first clips of each row
+  function warm() {
+    rows.forEach(st => st.track.querySelectorAll('video').forEach((v, i) => fill(v, i < 3)));
+  }
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !near) { near = true; warm(); } }, { rootMargin: '1400px 0px' }).observe(box);
+  let onScreen = true;
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }, { rootMargin: '200px 0px' }).observe(box);
+
+  function wrap(st) { while (st.x <= -st.copyW) st.x += st.copyW; while (st.x > 0) st.x -= st.copyW; }
+  function bind(st) {
+    const row = st.row; let down = false, lastX = 0;
+    row.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') st.paused = true; });
+    row.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') st.paused = false; });
+    row.addEventListener('pointerdown', e => { st.paused = true; clearTimeout(st.t); down = true; lastX = e.clientX; });
+    row.addEventListener('pointermove', e => { if (!down) return; st.x += e.clientX - lastX; lastX = e.clientX; wrap(st); });
+    const up = e => { if (!down) return; down = false; if (e.pointerType !== 'mouse') st.t = setTimeout(() => { st.paused = false; }, 1500); };
+    row.addEventListener('pointerup', up); row.addEventListener('pointercancel', up);
+    row.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); st.x -= e.deltaX; wrap(st); } }, { passive: false });
+  }
+  function build(i) {
+    current = i;
+    rows.forEach(st => st.track.querySelectorAll('video').forEach(v => { seen.unobserve(v); v.pause(); v.removeAttribute('src'); v.load && v.load(); }));
+    box.innerHTML = '';
+    const list = i < 0 ? D.work.flatMap(w => w.clips) : D.work[i].clips;
+    const parts = list.length >= 4 ? [list.filter((_, k) => k % 2 === 0), list.filter((_, k) => k % 2)] : [list];
+    lastW = box.clientWidth;
+    rows = parts.map((p, r) => {
+      const row = document.createElement('div'), track = document.createElement('div');
+      row.className = 'mrow'; track.className = 'mtrack'; row.appendChild(track); box.appendChild(row);
+      track.innerHTML = p.map(card).join('');
+      const copyW = track.scrollWidth + GAP, W = row.clientWidth;
+      const st = { row, track, copyW, x: 0, dir: r % 2 ? 1 : -1, paused: false, moving: false };
+      if (copyW - GAP > W) {
+        const copies = Math.ceil(W / copyW) + 2;
+        track.innerHTML = Array.from({ length: copies }, () => p.map(card).join('')).join('');
+        if (!reduce) { st.moving = true; st.x = st.dir > 0 ? -copyW / 2 : 0; bind(st); } else row.classList.add('scroll');
+      } else row.classList.add('static');
+      track.querySelectorAll('video').forEach(v => seen.observe(v));
+      return st;
+    });
+    if (near) warm();
+  }
+  let last = performance.now();
+  function step(now) {
+    const dt = Math.min(now - last, 50) / 16.7; last = now;
+    if (onScreen) rows.forEach(st => {
+      if (!st.moving) return;
+      if (!st.paused) { st.x += st.dir * SPEED * dt; wrap(st); }
+      st.track.style.transform = `translate3d(${st.x.toFixed(2)}px,0,0)`;
+    });
+    requestAnimationFrame(step);
+  }
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(t => t.setAttribute('aria-selected', t === b));
+    build(+b.dataset.i);
+  }));
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(box.clientWidth - lastW) > 40) build(current); }, 250); });
+  build(-1);
+  if (!reduce) requestAnimationFrame(step);
 };
 
 // clips load a screen ahead of time (still frame first, then the video), and only the ones in view play

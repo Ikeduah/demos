@@ -81,6 +81,15 @@ main h2{font-size:clamp(50px,8vw,130px)}
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,21vw,290px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .clip{margin:0;aspect-ratio:9/16;overflow:hidden;background:#000;scroll-snap-align:start;border-radius:12px}
 .clip video{width:100%;height:100%;object-fit:cover;display:block}
+/* the work: rows of clips that drift sideways, edge to edge */
+.drift{display:grid;gap:12px;margin-inline:calc(50% - 50vw)}
+.mrow{overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.mrow:active{cursor:grabbing}
+.mtrack{display:flex;gap:12px;width:max-content;will-change:transform}
+.mrow .clip{flex:0 0 clamp(150px,17vw,250px);background:#1a1a1a;scroll-snap-align:none}
+.mrow.static{cursor:auto}.mrow.static .mtrack{width:auto;justify-content:center}
+.mrow.scroll{overflow-x:auto}
+.mrow video{pointer-events:none}
 .s-pack{background:var(--red);color:#fff}
 .phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:40px}
 .phead p{margin:0;max-width:32ch;font-size:17px;opacity:.9}
@@ -162,7 +171,7 @@ details p{margin:0 0 24px;max-width:62ch;font-size:17px}
 <script src="vendor/lenis.min.js"></script>
 <script>
 {
-renderSections(document.getElementById('more'), { pack: 'rows' }); solidHeader();
+renderSections(document.getElementById('more'), { pack: 'rows', work: 'drift' }); solidHeader();
 // booking buttons open her real booking page (Bazaar) in a new tab
 document.querySelectorAll(`a[href="${MGTS.book}"]`).forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -258,8 +267,6 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
     up('main h2'); up('.s-intro .lede,.phead p', { delay: .1 });
     ScrollTrigger.batch('.s-steps li, .prow, .addons li, .quotes blockquote, details', { start: 'top 90%', once: true,
       onEnter: b => gsap.from(b, { y: 24, opacity: 0, duration: .7, ease, stagger: .08 }) });
-    ScrollTrigger.batch('.rail:not([hidden]) .clip', { start: 'top 92%', once: true,
-      onEnter: b => gsap.from(b, { y: 40, opacity: 0, duration: .8, ease, stagger: .06 }) });
     gsap.from('.s-about img', { clipPath: 'inset(12% 0 12% 0 round 12px)', scale: 1.06, duration: 1.2, ease: 'power3.inOut', scrollTrigger: { trigger: '.s-about', start: 'top 75%', once: true } });
     gsap.from('.s-cta .btn', { scale: .9, opacity: 0, duration: .7, ease, scrollTrigger: { trigger: '.s-cta', start: 'top 80%', once: true } });
     gsap.to('.s-foot .mark', { xPercent: -6, ease: 'none', scrollTrigger: { trigger: '.s-foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
