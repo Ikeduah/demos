@@ -44,7 +44,7 @@ window.MGTS = {
 window.renderSections = function (el, opts) {
   const D = window.MGTS, o = opts || {};
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const clip = n => `<figure class="clip"><video muted loop playsinline preload="none" poster="m/${n}.jpg" data-src="m/${n}.mp4"></video></figure>`;
+  const clip = n => `<figure class="clip"><video muted loop playsinline preload="none" data-poster="m/g/${n}.jpg" data-src="m/g/${n}.mp4"></video></figure>`;
   el.innerHTML = `
   <section class="s-intro" id="what">
     <p class="kicker">Real-time content for weddings and events</p>
@@ -73,7 +73,7 @@ window.renderSections = function (el, opts) {
     <div class="quotes">${D.reviews.map(([q, n]) => `<blockquote><p>${esc(q)}</p><cite>${esc(n)}</cite></blockquote>`).join('')}</div>
   </section>
   <section class="s-about" id="about">
-    <img src="m/p-behind.jpg" alt="Manney filming a bridal party, seen from behind in her MANNEYGOTTHESHOT shirt" loading="lazy">
+    <img src="m/g/p-behind.jpg" width="960" height="1280" decoding="async" alt="Manney filming a bridal party, seen from behind in her MANNEYGOTTHESHOT shirt" loading="lazy">
     <div>
       <h2>Behind the shot</h2>
       <p>Manuela "Manney" Yeboah grew up in a family that filmed everything: birthdays, school events, dance recitals, a study-abroad trip to Israel. She started MGTS in 2020 and made it official in 2023, to keep those moments for other families, one story, one reel, one event at a time.</p>
@@ -105,19 +105,24 @@ window.renderSections = function (el, opts) {
   watchVideos(el);
 };
 
-// play only the clips that are on screen; load each one the first time it shows
+// clips load a screen ahead of time (still frame first, then the video), and only the ones in view play
 window.watchVideos = function (root) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!window._mgtsIO) {
-    window._mgtsIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!window._mgtsNear) {
+    window._mgtsNear = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
       const v = e.target;
-      if (e.isIntersecting) {
-        if (v.dataset.src && !v.src) v.src = v.dataset.src;
-        if (!reduce) v.play().catch(() => {});
-      } else v.pause();
-    }), { rootMargin: '120px' });
+      if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster;
+      if (v.dataset.src && !v.getAttribute('src')) { v.preload = 'auto'; v.src = v.dataset.src; }
+      window._mgtsNear.unobserve(v);
+    }), { rootMargin: '900px 600px' });
+    window._mgtsSeen = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) { if (!v.getAttribute('src') && v.dataset.src) { v.poster = v.dataset.poster || ''; v.src = v.dataset.src; } if (!reduce) v.play().catch(() => {}); }
+      else v.pause();
+    }), { threshold: .2 });
   }
-  (root || document).querySelectorAll('video[data-src]').forEach(v => window._mgtsIO.observe(v));
+  (root || document).querySelectorAll('video[data-src]').forEach(v => { window._mgtsNear.observe(v); window._mgtsSeen.observe(v); });
 };
 
 // header turns solid once the hero has scrolled away

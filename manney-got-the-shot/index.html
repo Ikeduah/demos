@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manney Got The Shot: Front row</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="preload" as="image" href="m/h/bride.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +41,8 @@ header .btn{background:#fff;color:var(--ink)}
 /* hero: video inside the letters */
 .hero{position:relative;height:100svh;overflow:hidden;background:var(--red)}
 .knock{position:absolute;inset:0}
-.knock video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(1.1)}
+.knock video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(1.1);opacity:0}
+.knock video.on{opacity:1}
 .mask{position:absolute;inset:0;background:var(--red);mix-blend-mode:multiply;will-change:transform;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 2vw}
 .mask span{display:block;font:400 clamp(110px,33vw,620px)/.8 "Bebas Neue";color:#fff;white-space:nowrap;letter-spacing:-.005em}
 .mask span:first-child{font-size:clamp(70px,18.5vw,340px)}
@@ -132,6 +134,7 @@ details p{margin:0 0 24px;max-width:62ch;font-size:17px}
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true"><div class="lw" id="lw"></div><button class="skip" id="skip">Skip</button></div>
+<script>/* never let the intro hold the page if the scripts are slow */setTimeout(function(){var l=document.getElementById('loader');if(l&&!window.__mgtsIntro)l.remove()},2500)</script>
 <header>
   <a class="wm" href="#top">MANNEYGOTTHESHOT</a>
   <nav><a href="#work">Work</a><a href="#packages">Packages</a><a href="#about">About</a><a class="btn" href="https://www.manneygottheshot.com/booking" target="_blank" rel="noopener">Book now</a></nav>
@@ -139,13 +142,14 @@ details p{margin:0 0 24px;max-width:62ch;font-size:17px}
 
 <section class="hero" id="top">
   <div class="knock" id="knock">
-    <video id="hv" src="m/glam.mp4" poster="m/glam.jpg" muted loop playsinline autoplay></video>
+    <video id="hv" class="on" poster="m/h/bride.jpg" muted loop playsinline autoplay preload="auto"></video><video id="hv2" muted loop playsinline preload="auto"></video>
+    <script>/* start the first clip right away: small file on phones, sharper one on big screens */window.HQ=matchMedia('(min-width:900px)').matches&&!(navigator.connection&&navigator.connection.saveData)?'720':'480';document.getElementById('hv').src='m/h/bride-'+HQ+'.mp4'</script>
     <div class="mask" id="mask"><span>GOT THE</span><span>SH<em id="o" style="font-style:normal">O</em>T</span></div>
   </div>
   <div class="flash" id="flash"></div>
   <div class="meta">
-    <h1>Manney Got The Shot films real-time Reels and TikToks at weddings and events, then hands them over ready to post.</h1>
-    <a class="btn" href="https://www.manneygottheshot.com/booking" target="_blank" rel="noopener">Check your date</a>
+    <h1>Capturing your most memorable moments</h1>
+    <a class="btn" href="https://www.manneygottheshot.com/booking" target="_blank" rel="noopener">Let's Get Started</a>
   </div>
 </section>
 <div class="band" aria-hidden="true"><div class="track" id="band"></div></div>
@@ -153,9 +157,9 @@ details p{margin:0 0 24px;max-width:62ch;font-size:17px}
 <main id="more"></main>
 
 <script src="sections.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script>
 {
 renderSections(document.getElementById('more'), { pack: 'rows' }); solidHeader();
@@ -181,53 +185,72 @@ track.innerHTML = run + run + run;
   if (!reduce) requestAnimationFrame(step);
 }
 
-// hero clips: cut between them with a shutter flash
-const clips = [['glam', 'Parties'], ['bride', 'Weddings'], ['spray', 'Receptions'], ['propose', 'Proposals'], ['dance', 'Weddings']];
-const hv = document.getElementById('hv'), flash = document.getElementById('flash');
-let ci = 0;
+// hero clips: two stacked videos; the hidden one loads the next clip, and a cut only happens once it is ready
+const Q = window.HQ || '480';
+const clips = ['bride', 'glam', 'spray', 'propose', 'dance'];
+const vids = [document.getElementById('hv'), document.getElementById('hv2')], flash = document.getElementById('flash');
+let ci = 0, front = 0;
+// load a clip into a hidden video; play it once so phones buffer it, then park it on the first frame
+function load(v, n) {
+  v.poster = 'm/h/' + n + '.jpg'; v.src = 'm/h/' + n + '-' + Q + '.mp4';
+  v.addEventListener('playing', () => { if (!v.classList.contains('on')) { v.pause(); v.currentTime = 0; } }, { once: true });
+  v.play().catch(() => {});
+}
+// the next clip waits until the first one plays, so the first one gets the bandwidth
+let started = false;
+const startNext = () => { if (!started) { started = true; load(vids[1], clips[1]); } };
+vids[0].addEventListener('playing', startNext, { once: true });
+setTimeout(startNext, 4000);
+vids[0].play().catch(() => {});
 function cut() {
+  const next = vids[1 - front], cur = vids[front];
+  if (next.readyState < 3) return; // not ready yet: keep the current clip a little longer
   ci = (ci + 1) % clips.length;
-  const [n] = clips[ci];
+  next.currentTime = 0; next.play().catch(() => {});
+  next.classList.add('on'); cur.classList.remove('on');
   flash.animate([{ opacity: .9 }, { opacity: 0 }], { duration: 260, easing: 'ease-out' });
-  hv.animate([{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' });
-  hv.src = 'm/' + n + '.mp4'; hv.poster = 'm/' + n + '.jpg'; hv.play().catch(() => {});
+  next.animate([{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  front = 1 - front;
+  setTimeout(() => load(cur, clips[(ci + 1) % clips.length]), 400);
 }
 let cutTimer = reduce ? null : setInterval(cut, 2600);
-// preload the other clips
-clips.slice(1).forEach(([n]) => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = 'm/' + n + '.mp4'; document.head.appendChild(l); });
 
 // loader: MANNEY GOT THE SHOT, each letter from three slices
 const loader = document.getElementById('loader');
 let seen = false; try { seen = sessionStorage.getItem('mgts-b') === '1'; } catch (e) {}
-function endLoader() { if (window.gsap) gsap.to(loader, { clipPath: 'inset(0 0 100% 0)', duration: .8, ease: 'power4.inOut', onComplete: () => loader.remove() }); else loader.remove(); try { sessionStorage.setItem('mgts-b', '1'); } catch (e) {} }
-if (seen || reduce || !window.gsap) loader.remove();
+function endLoader() { if (!document.body.contains(loader)) return; if (window.gsap) gsap.to(loader, { clipPath: 'inset(0 0 100% 0)', duration: .7, ease: 'power4.inOut', onComplete: () => loader.remove() }); else loader.remove(); try { sessionStorage.setItem('mgts-b', '1'); } catch (e) {} }
+if (!loader) {} else if (seen || reduce || !window.gsap) loader.remove();
 else {
+  window.__mgtsIntro = true;
   const lw = document.getElementById('lw');
   lw.innerHTML = [...'MANNEY GOT THE SHOT'].map((ch, i) => ch === ' ' ? '<span class="sp"></span>' : `<span class="L${i > 10 ? ' red' : ''}"><span class="g">${ch}</span><i>${ch}</i><i>${ch}</i><i>${ch}</i></span>`).join('');
   const tl = gsap.timeline({ onComplete: endLoader });
   lw.querySelectorAll('.L').forEach((L, k) => {
-    L.querySelectorAll('i').forEach((s, j) => tl.from(s, { xPercent: (j % 2 ? 1 : -1) * (160 + j * 60), opacity: 0, duration: .7, ease: 'expo.out' }, k * .035 + j * .05));
+    L.querySelectorAll('i').forEach((s, j) => tl.from(s, { xPercent: (j % 2 ? 1 : -1) * (160 + j * 60), opacity: 0, duration: .55, ease: 'expo.out' }, k * .028 + j * .04));
   });
-  tl.to({}, { duration: .6 });
+  tl.to({}, { duration: .25 });
   document.getElementById('skip').addEventListener('click', () => { tl.kill(); endLoader(); });
   addEventListener('keydown', () => { if (document.body.contains(loader)) { tl.kill(); endLoader(); } }, { once: true });
 }
 
 if (window.gsap && window.ScrollTrigger && !reduce) {
   gsap.registerPlugin(ScrollTrigger);
-  if (window.Lenis) { const lenis = new Lenis({ lerp: .1 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+  // phones keep their own scroll (smoother on touch); smooth scrolling only with a mouse or trackpad
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  if (window.Lenis && matchMedia('(pointer:fine)').matches) { const lenis = new Lenis({ lerp: .1 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
   const knock = document.getElementById('mask'), o = document.getElementById('o');
   const setOrigin = () => { const r = o.getBoundingClientRect(), k = knock.getBoundingClientRect(); knock.style.transformOrigin = `${r.left - k.left + r.width * .13}px ${r.top - k.top + r.height * .5}px`; };
-  document.fonts.ready.then(() => {
-    setOrigin();
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=160%', pin: true, scrub: .5, invalidateOnRefresh: true, onRefreshInit: () => { gsap.set(knock, { scale: 1 }); setOrigin(); },
-      onUpdate: s => { if (s.progress > .05 && cutTimer) { clearInterval(cutTimer); cutTimer = null; } if (s.progress < .02 && !cutTimer) cutTimer = setInterval(cut, 2600); } } });
-    tl.to('.meta', { opacity: 0, duration: .15 }, 0)
-      .to(knock, { scale: 60, duration: 1, ease: 'power3.in' }, 0)
-      .to('#mask', { opacity: 0, duration: .12 }, .88)
-      .fromTo('#hv', { scale: 1.15 }, { scale: 1, duration: 1, ease: 'none' }, 0);
-    reveals();
-  });
+  // build the scroll effects right away; re-measure once the fonts and images are in
+  setOrigin();
+  const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=160%', pin: true, scrub: .4, invalidateOnRefresh: true, onRefreshInit: () => { gsap.set(knock, { scale: 1 }); setOrigin(); },
+    onUpdate: s => { if (s.progress > .05 && cutTimer) { clearInterval(cutTimer); cutTimer = null; } if (s.progress < .02 && !cutTimer && !reduce) cutTimer = setInterval(cut, 2600); } } });
+  tl.to('.meta', { opacity: 0, duration: .15 }, 0)
+    .to(knock, { scale: 60, duration: 1, ease: 'power3.in' }, 0)
+    .to('#mask', { opacity: 0, duration: .12 }, .88)
+    .fromTo(vids, { scale: 1.15 }, { scale: 1, duration: 1, ease: 'none' }, 0);
+  reveals();
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
+  addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
   // light scroll reveals below the hero: one fade and rise per block, small stagger
   function reveals() {
     const ease = 'power3.out';
