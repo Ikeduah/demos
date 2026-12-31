@@ -48,8 +48,6 @@ header .btn{background:#fff;color:var(--ink)}
 .meta{position:absolute;z-index:4;left:clamp(16px,3vw,36px);right:clamp(16px,3vw,36px);bottom:clamp(20px,4vh,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;color:#fff}
 .meta h1{font:500 clamp(17px,1.6vw,22px)/1.35 Archivo;max-width:34ch}
 .meta .btn{background:#fff;color:var(--ink)}
-.slate{position:absolute;z-index:4;top:88px;right:clamp(16px,3vw,36px);display:flex;gap:8px;align-items:center;color:#fff;font:500 13px Archivo;font-variant-numeric:tabular-nums}
-.slate i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.15}}
 @media(max-width:760px){.meta{grid-template-columns:1fr}.mask span{font-size:34vw}.mask span:first-child{font-size:21vw}}
 
@@ -145,7 +143,6 @@ details p{margin:0 0 24px;max-width:62ch;font-size:17px}
     <div class="mask" id="mask"><span>GOT THE</span><span>SH<em id="o" style="font-style:normal">O</em>T</span></div>
   </div>
   <div class="flash" id="flash"></div>
-  <div class="slate"><i></i><span id="slate">Parties, clip 1 of 5</span></div>
   <div class="meta">
     <h1>Manney Got The Shot films real-time Reels and TikToks at weddings and events, then hands them over ready to post.</h1>
     <a class="btn" href="https://www.manneygottheshot.com/booking">Check your date</a>
@@ -184,15 +181,14 @@ track.innerHTML = run + run + run;
 
 // hero clips: cut between them with a shutter flash
 const clips = [['glam', 'Parties'], ['bride', 'Weddings'], ['spray', 'Receptions'], ['propose', 'Proposals'], ['dance', 'Weddings']];
-const hv = document.getElementById('hv'), flash = document.getElementById('flash'), slate = document.getElementById('slate');
+const hv = document.getElementById('hv'), flash = document.getElementById('flash');
 let ci = 0;
 function cut() {
   ci = (ci + 1) % clips.length;
-  const [n, c] = clips[ci];
+  const [n] = clips[ci];
   flash.animate([{ opacity: .9 }, { opacity: 0 }], { duration: 260, easing: 'ease-out' });
   hv.animate([{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' });
   hv.src = 'm/' + n + '.mp4'; hv.poster = 'm/' + n + '.jpg'; hv.play().catch(() => {});
-  slate.textContent = `${c}, clip ${ci + 1} of ${clips.length}`;
 }
 let cutTimer = reduce ? null : setInterval(cut, 2600);
 // preload the other clips
@@ -224,7 +220,7 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
     setOrigin();
     const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=160%', pin: true, scrub: .5, invalidateOnRefresh: true, onRefreshInit: () => { gsap.set(knock, { scale: 1 }); setOrigin(); },
       onUpdate: s => { if (s.progress > .05 && cutTimer) { clearInterval(cutTimer); cutTimer = null; } if (s.progress < .02 && !cutTimer) cutTimer = setInterval(cut, 2600); } } });
-    tl.to('.meta,.slate', { opacity: 0, duration: .15 }, 0)
+    tl.to('.meta', { opacity: 0, duration: .15 }, 0)
       .to(knock, { scale: 60, duration: 1, ease: 'power3.in' }, 0)
       .to('#mask', { opacity: 0, duration: .12 }, .88)
       .fromTo('#hv', { scale: 1.15 }, { scale: 1, duration: 1, ease: 'none' }, 0);
