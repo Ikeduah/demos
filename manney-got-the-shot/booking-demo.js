@@ -3,30 +3,21 @@
    2) Booking on the site: pick a package, sign, pay the deposit.
    Everything runs in this page only. Nothing is sent, saved or charged. Prices come from her own site. */
 window.mountBookingDemo = function () {
+  const hashPkg = (location.hash.match(/^#pkg-([0-2])$/) || [])[1];
   const D = window.MGTS;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = n => '$' + n.toLocaleString('en-US');
   const DEPOSIT = .25; // example only: Manney would set her own
 
-  const sec = document.createElement('section');
-  sec.className = 's-try'; sec.id = 'try';
+  const sec = document.getElementById('booker');
   sec.innerHTML = `
-  <div class="thead">
-    <h2>Try it like a couple would</h2>
-    <p>Fill in the form as if you were booking. You get an instant reply, a follow-up if you go quiet, and you can book, sign and pay a deposit in one sitting.</p>
-    <p class="demo-note"><span></span>Demo only. Nothing here is sent, saved or charged.</p>
-  </div>
-  <div class="tgrid">
     <div class="tcard" id="tcard"></div>
     <div class="tphone" aria-label="Chat preview">
       <div class="tp-frame"><div class="tp-screen">
         <div class="tp-top"><i>MG</i><div><b>manneygottheshot</b><span>Usually replies instantly</span></div></div>
         <div class="tp-thread" id="thread" aria-live="polite"><p class="tp-empty">Send the form to see the reply</p></div>
       </div></div>
-    </div>
-  </div>`;
-  document.getElementById('packages').after(sec);
-
+    </div>`;
   const card = sec.querySelector('#tcard'), thread = sec.querySelector('#thread');
   const today = new Date(); const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const nice = v => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); };
@@ -72,15 +63,16 @@ window.mountBookingDemo = function () {
       <p class="step">What just happened</p>
       <h3>Replied in seconds, even mid-wedding</h3>
       <ul class="ticks">
-        <li>The reply named the package that fits ${esc(T[S.type][1])} and its starting price.</li>
+        <li>${hashPkg !== undefined ? 'The reply confirmed the package you picked' : `The reply named the package that fits ${esc(T[S.type][1])}`} and its starting price.</li>
         <li>It asked one question Manney needs before the day.</li>
         <li>Manney sees the whole chat and can step in any time.</li>
       </ul>
       <div class="acts">
         <button class="btn red" id="go-book">Book this package</button>
-        <button class="btn ghost" id="go-quiet">Skip ahead 2 days</button>
+        <button class="btn ghost" id="go-call">Talk to Manney first</button>
       </div>
-      <p class="hint">Skip ahead shows the follow-up a couple gets if they go quiet.</p>`,
+      <button class="link" id="go-quiet">Skip ahead 2 days to see the follow-up</button>
+      <p class="hint">That shows the message a couple gets if they go quiet after the first reply.</p>`,
     pick: () => `
       <p class="step">Step 2 of 2 · Booking, 1 of 3</p>
       <h3>Pick your package</h3>
@@ -140,11 +132,11 @@ window.mountBookingDemo = function () {
       e.preventDefault();
       S.name = $('f-name').value.trim(); S.type = $('f-type').value; S.date = $('f-date').value; S.venue = $('f-venue').value.trim(); S.hours = +$('f-hours').value;
       if (!S.name || !S.date || !S.venue) { $('f-err').hidden = false; return; }
-      S.pkg = fit(); render('after');
+      S.pkg = hashPkg !== undefined ? +hashPkg : fit(); render('after');
       if (innerWidth < 900) sec.querySelector('.tphone').scrollIntoView({ behavior: 'smooth', block: 'center' });
       const p = pkgs[S.pkg];
       await msg(`${S.type} · ${nice(S.date)} · ${S.venue} · ${S.hours} hours`, 'me', 'Inquiry form');
-      await msg(`Hi ${S.name}, thank you for reaching out about your ${T[S.type][0]}!\n\nThe ${p.name} package fits best: ${lc1(p.line)}. It starts at ${p.price}.${over() ? ` You asked for ${S.hours} hours, so Manney will add the extra time to your quote.` : ''}`, 'them', 'Instant reply');
+      await msg(`Hi ${S.name}, thank you for reaching out about your ${T[S.type][0]}!\n\n${hashPkg !== undefined ? `You picked the ${p.name} package` : `The ${p.name} package fits best`}: ${lc1(p.line)}. It starts at ${p.price}${p.unit === 'flat' ? '' : ' an hour'}.${over() ? ` You asked for ${S.hours} hours, so Manney will add the extra time to your quote.` : ''}`, 'them', 'Instant reply');
       await msg(`Quick question so Manney can plan: will your venue be indoors, outdoors, or both? When you're ready, you can book and save your date right here.`);
     });
     const on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
@@ -153,6 +145,11 @@ window.mountBookingDemo = function () {
       await msg(`Hi ${S.name}, just checking in about ${nice(S.date)}. Dates book 2 to 6 months out in wedding season, so I didn't want you to miss yours. Want to lock it in, or have a quick call with Manney first?`, 'them', '2 days later · Follow-up');
     });
     on('go-book', () => render('pick'));
+    on('go-call', async () => {
+      $('go-call').disabled = true;
+      await msg('Can we talk first?', 'me');
+      await msg(`Of course, ${S.name}. Manney will send you a few times for a quick call about your ${T[S.type][0]}. You can book whenever you're ready.`, 'them');
+    });
     card.querySelectorAll('input[name=pk]').forEach(r => r.addEventListener('change', () => { S.pkg = +r.value; if (S.pkg === 2) S.bts = false; render('pick'); }));
     const bts = $('f-bts'); if (bts) bts.addEventListener('change', () => { S.bts = bts.checked; render('pick'); });
     const wm = $('f-nowm'); if (wm) wm.addEventListener('change', () => { S.nowm = wm.checked; render('pick'); });
@@ -175,13 +172,4 @@ window.mountBookingDemo = function () {
   const boot = d => { if (d && d.S && d.S.step && d.S.step !== 'form') { Object.assign(S, d.S); render(S.step); } else render('form'); };
   if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 
-  // every booking link on this demo page opens the demo; package buttons preselect their package
-  document.querySelectorAll(`a[href="${D.book}"]`).forEach(a => a.setAttribute('href', '#try'));
-  document.querySelectorAll('.prow').forEach((row, i) => {
-    const b = row.querySelector('.btn'); if (!b) return;
-    b.addEventListener('click', e => {
-      if (S.step === 'form' || S.step === 'after') return; // let them start with the inquiry
-      S.pkg = i; if (i === 2) S.bts = false; render('pick');
-    });
-  });
 };

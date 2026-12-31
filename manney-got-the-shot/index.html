@@ -127,77 +127,6 @@ details p{margin:0 0 24px;max-width:62ch;font-size:17px}
 .s-foot .mark{font:400 clamp(48px,11.5vw,200px)/.85 "Bebas Neue";margin:0;color:var(--red)}
 .s-foot nav{display:flex;flex-wrap:wrap;gap:22px}.s-foot nav a{text-decoration:none}
 .concept{color:#888;font-size:13px;margin:0}
-/* booking demo */
-.s-try{background:var(--ink);color:var(--paper)}
-.thead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:44px}
-.thead h2{grid-row:span 2}
-.thead p{margin:0;font-size:17px;color:#d9d4cd;max-width:44ch}
-.demo-note{display:flex;gap:10px;align-items:center;color:var(--paper)!important;font-weight:500}
-.demo-note span{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none}
-.tgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:clamp(24px,4vw,64px);align-items:start}
-.tcard{background:var(--paper);color:var(--ink);border-radius:20px;padding:clamp(24px,3vw,40px)}
-.tcard.in{animation:cardin .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes cardin{from{opacity:0;transform:translateY(12px)}}
-.tcard h3{font-size:clamp(38px,3.6vw,56px);margin:4px 0 24px}
-.step{margin:0;font-size:14px;color:var(--red);font-weight:500}
-.tcard form,.tcard{display:grid;gap:16px}
-.tcard label{display:grid;gap:6px;font-size:14px;font-weight:500}
-.tcard input:not([type=radio]):not([type=checkbox]),.tcard select{font:16px Archivo;min-height:48px;padding:0 14px;border:1.5px solid #cfc8bd;border-radius:10px;background:#fff;color:var(--ink);width:100%}
-.tcard input:focus,.tcard select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,32,0,.18)}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.btn.red{background:var(--red);color:#fff;border:0;cursor:pointer}
-.btn.red:hover{background:var(--ink)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);border:0;cursor:pointer}
-.btn.ghost:hover{background:var(--ink);color:#fff}
-.btn:disabled{opacity:.45;cursor:default}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-.err{margin:0;color:#c21800;font-size:14px}
-.hint{margin:0;font-size:14px;color:#6b655e}
-.warn{margin:0;padding:12px 14px;border-radius:10px;background:#ffe4dd;font-size:15px}
-.ticks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.ticks li{position:relative;padding-left:28px;font-size:17px}
-.ticks li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--red)}
-.opts{display:grid;gap:10px}
-.opt{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:14px!important;align-items:center;padding:16px;border:1.5px solid #cfc8bd;border-radius:14px;cursor:pointer;transition:border-color .2s,background-color .2s}
-.opt.on{border-color:var(--ink);background:#fff}
-.opt input{accent-color:var(--red);width:18px;height:18px}
-.opt b{display:block;font:400 26px/1 "Bebas Neue"}
-.opt em{font-style:normal;font-weight:400;color:#57514b}
-.opt strong{font:400 34px/1 "Bebas Neue";font-variant-numeric:tabular-nums}
-.opt strong small{font:500 13px Archivo}
-.tog{grid-template-columns:auto minmax(0,1fr);display:grid!important;gap:12px!important;align-items:start;cursor:pointer}
-.tog input{accent-color:var(--red);width:20px;height:20px;margin-top:2px}
-.tog small{display:block;font-weight:400;color:#57514b}
-.sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:16px 0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
-.sum > b{font:400 56px/1 "Bebas Neue";font-variant-numeric:tabular-nums}
-.sum span{font-size:15px}.sum span b{font-weight:500}
-.terms{background:#fff;border-radius:14px;padding:18px 20px;display:grid;gap:10px}
-.terms p,.terms ul{margin:0}.terms ul{padding-left:18px;display:grid;gap:6px}
-.pays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.pay{min-height:52px;border-radius:12px;border:1.5px solid #cfc8bd;background:#fff;font:500 16px Archivo;color:var(--ink);cursor:pointer;transition:border-color .2s}
-.pay.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.rcpt{margin:0;display:grid;gap:0;border-top:1.5px solid var(--ink)}
-.rcpt div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #d9d2c7}
-.rcpt dt{color:#57514b}.rcpt dd{margin:0;font-weight:500;text-align:right}
-.tphone{position:sticky;top:96px;display:grid;justify-items:center}
-.tp-frame{width:min(360px,100%);aspect-ratio:9/18.5;border-radius:48px;padding:10px;background:linear-gradient(145deg,#2c2c2e,#0d0d0e 45%,#1d1d1f);box-shadow:0 0 0 1px #3a3a3c,0 30px 70px -20px rgba(0,0,0,.8)}
-.tp-screen{height:100%;border-radius:39px;overflow:hidden;background:#fff;color:#111;display:flex;flex-direction:column}
-.tp-top{display:flex;align-items:center;gap:10px;padding:44px 16px 12px;border-bottom:1px solid #eee}
-.tp-top i{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:400 16px "Bebas Neue";font-style:normal}
-.tp-top b{display:block;font-size:14px}.tp-top span{font-size:12px;color:#777}
-.tp-thread{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
-.tp-empty{margin:auto;color:#999;font-size:14px;text-align:center}
-.tp-msg{max-width:84%;padding:10px 13px;border-radius:18px;font-size:14px;line-height:1.4;animation:msgin .3s ease-out}
-.tp-msg small{display:block;font-size:11px;opacity:.7;margin-bottom:4px}
-.tp-msg.them{align-self:flex-start;background:#efefef;border-bottom-left-radius:6px}
-.tp-msg.me{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:6px}
-.tp-msg.typing{display:flex;gap:4px;padding:14px}
-.tp-msg.typing i{width:7px;height:7px;border-radius:50%;background:#999;animation:dot 1s infinite}
-.tp-msg.typing i:nth-child(2){animation-delay:.15s}.tp-msg.typing i:nth-child(3){animation-delay:.3s}
-@keyframes dot{50%{opacity:.25;transform:translateY(-2px)}}
-@keyframes msgin{from{opacity:0;transform:translateY(8px)}}
-@media(max-width:900px){.thead{grid-template-columns:1fr}.thead h2{grid-row:auto}.tgrid{grid-template-columns:1fr}.tphone{position:static}.tp-frame{width:min(340px,100%);aspect-ratio:auto;height:min(600px,78svh)}}
-@media(max-width:480px){.row2{grid-template-columns:1fr}.opt strong{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.loader{display:none}}
 </style>
 </head>
@@ -205,7 +134,7 @@ details p{margin:0 0 24px;max-width:62ch;font-size:17px}
 <div class="loader" id="loader" aria-hidden="true"><div class="lw" id="lw"></div><button class="skip" id="skip">Skip</button></div>
 <header>
   <a class="wm" href="#top">MANNEYGOTTHESHOT</a>
-  <nav><a href="#work">Work</a><a href="#packages">Packages</a><a href="#try">Try booking</a><a href="#about">About</a><a class="btn" href="https://www.manneygottheshot.com/booking">Book now</a></nav>
+  <nav><a href="#work">Work</a><a href="#packages">Packages</a><a href="#about">About</a><a class="btn" href="book.html">Book now</a></nav>
 </header>
 
 <section class="hero" id="top">
@@ -216,7 +145,7 @@ details p{margin:0 0 24px;max-width:62ch;font-size:17px}
   <div class="flash" id="flash"></div>
   <div class="meta">
     <h1>Manney Got The Shot films real-time Reels and TikToks at weddings and events, then hands them over ready to post.</h1>
-    <a class="btn" href="https://www.manneygottheshot.com/booking">Check your date</a>
+    <a class="btn" href="book.html">Check your date</a>
   </div>
 </section>
 <div class="band" aria-hidden="true"><div class="track" id="band"></div></div>
@@ -224,13 +153,15 @@ details p{margin:0 0 24px;max-width:62ch;font-size:17px}
 <main id="more"></main>
 
 <script src="sections.js"></script>
-<script src="booking-demo.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 {
-renderSections(document.getElementById('more'), { pack: 'rows' }); mountBookingDemo(); solidHeader();
+renderSections(document.getElementById('more'), { pack: 'rows' }); solidHeader();
+// every booking link on this demo opens the demo Book now page; package buttons carry their package
+document.querySelectorAll(`a[href="${MGTS.book}"]`).forEach(a => a.setAttribute('href', 'book.html'));
+document.querySelectorAll('.prow .btn').forEach((b, i) => b.setAttribute('href', 'book.html#pkg-' + i));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const words = ['WEDDINGS', 'PROPOSALS', 'BRIDAL SHOWERS', 'BABY SHOWERS', 'BIRTHDAYS', 'GRAND OPENINGS', 'MEMORIALS'];
 const run = words.map(w => `<span>${w}</span><i></i>`).join('');
