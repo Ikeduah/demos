@@ -134,7 +134,7 @@ details p{margin:0 0 24px;max-width:62ch;font-size:17px}
 <div class="loader" id="loader" aria-hidden="true"><div class="lw" id="lw"></div><button class="skip" id="skip">Skip</button></div>
 <header>
   <a class="wm" href="#top">MANNEYGOTTHESHOT</a>
-  <nav><a href="#work">Work</a><a href="#packages">Packages</a><a href="#about">About</a><a class="btn" href="book.html">Book now</a></nav>
+  <nav><a href="#work">Work</a><a href="#packages">Packages</a><a href="#about">About</a><a class="btn" href="https://www.manneygottheshot.com/booking" target="_blank" rel="noopener">Book now</a></nav>
 </header>
 
 <section class="hero" id="top">
@@ -145,7 +145,7 @@ details p{margin:0 0 24px;max-width:62ch;font-size:17px}
   <div class="flash" id="flash"></div>
   <div class="meta">
     <h1>Manney Got The Shot films real-time Reels and TikToks at weddings and events, then hands them over ready to post.</h1>
-    <a class="btn" href="book.html">Check your date</a>
+    <a class="btn" href="https://www.manneygottheshot.com/booking" target="_blank" rel="noopener">Check your date</a>
   </div>
 </section>
 <div class="band" aria-hidden="true"><div class="track" id="band"></div></div>
@@ -159,9 +159,8 @@ details p{margin:0 0 24px;max-width:62ch;font-size:17px}
 <script>
 {
 renderSections(document.getElementById('more'), { pack: 'rows' }); solidHeader();
-// every booking link on this demo opens the demo Book now page; package buttons carry their package
-document.querySelectorAll(`a[href="${MGTS.book}"]`).forEach(a => a.setAttribute('href', 'book.html'));
-document.querySelectorAll('.prow .btn').forEach((b, i) => b.setAttribute('href', 'book.html#pkg-' + i));
+// booking buttons open her real booking page (Bazaar) in a new tab
+document.querySelectorAll(`a[href="${MGTS.book}"]`).forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const words = ['WEDDINGS', 'PROPOSALS', 'BRIDAL SHOWERS', 'BABY SHOWERS', 'BIRTHDAYS', 'GRAND OPENINGS', 'MEMORIALS'];
 const run = words.map(w => `<span>${w}</span><i></i>`).join('');
