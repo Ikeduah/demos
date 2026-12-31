@@ -113,13 +113,13 @@ window.renderSections = function (el, opts) {
 window.mountDrift = function (el, D) {
   const box = el.querySelector('.drift'), tabs = el.querySelectorAll('.tabs button');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GAP = 12, SPEED = .4; // pixels per frame at 60 fps
+  const GAP = 12, SPEED = reduce ? .15 : .4; // pixels per frame at 60 fps; slower when the phone asks for less motion
   let rows = [], near = false, current = -1, lastW = 0;
   const card = n => `<figure class="clip"><video muted loop playsinline preload="none" data-poster="m/g/${n}.jpg" data-src="m/g/${n}.mp4"></video></figure>`;
   // play or pause each clip as it moves in and out of view
   const seen = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
-    if (e.isIntersecting) { fill(v, true); if (!reduce) v.play().catch(() => {}); } else v.pause();
+    if (e.isIntersecting) { fill(v, true); v.play().catch(() => {}); } else v.pause();
   }), { threshold: .25 });
   // still frame first; the video file itself starts loading when the clip is about to show
   function fill(v, load) {
@@ -162,7 +162,7 @@ window.mountDrift = function (el, D) {
       if (copyW - GAP > W) {
         const copies = Math.ceil(W / copyW) + 2;
         track.innerHTML = Array.from({ length: copies }, () => p.map(card).join('')).join('');
-        if (!reduce) { st.moving = true; st.x = st.dir > 0 ? -copyW / 2 : 0; bind(st); } else row.classList.add('scroll');
+        st.moving = true; st.x = st.dir > 0 ? -copyW / 2 : 0; bind(st);
       } else row.classList.add('static');
       track.querySelectorAll('video').forEach(v => seen.observe(v));
       return st;
@@ -185,7 +185,7 @@ window.mountDrift = function (el, D) {
   }));
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(box.clientWidth - lastW) > 40) build(current); }, 250); });
   build(-1);
-  if (!reduce) requestAnimationFrame(step);
+  requestAnimationFrame(step);
 };
 
 // clips load a screen ahead of time (still frame first, then the video), and only the ones in view play
