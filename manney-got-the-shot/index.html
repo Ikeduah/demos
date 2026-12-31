@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manney Got The Shot: Front row</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ff2000;--ink:#0b0b0b;--paper:#f4f1ec;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:.9;margin:0;letter-spacing:.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font:500 15px Archivo;transition:background-color .2s,color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* loader: sliced letters assemble, then the black lifts */
+.loader{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;clip-path:inset(0 0 0 0)}
+.lw{display:flex;font:400 clamp(44px,10.5vw,190px)/.85 "Bebas Neue";color:#fff}
+.lw .L{position:relative;display:inline-block}
+.lw .L .g{visibility:hidden}
+.lw .L i{position:absolute;inset:0;font-style:normal}
+.lw .L i:nth-child(2){clip-path:inset(0 0 66% 0)}.lw .L i:nth-child(3){clip-path:inset(33% 0 33% 0)}.lw .L i:nth-child(4){clip-path:inset(66% 0 0 0)}
+.lw .sp{width:.25em}
+.lw .L.red i{color:var(--red)}
+.skip{position:absolute;bottom:24px;right:24px;background:none;border:1px solid #444;color:#aaa;border-radius:99px;padding:8px 14px;font:500 12px Archivo;cursor:pointer}
+
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,3vw,36px);color:#fff;transition:background .3s}
+header.solid{background:var(--ink)}
+.wm{font:400 clamp(24px,2.4vw,34px)/1 "Bebas Neue";text-decoration:none}
+header nav{display:flex;gap:24px;align-items:center}
+header nav a:not(.btn){text-decoration:none;font-size:14px}
+header .btn{background:#fff;color:var(--ink)}
+@media(max-width:760px){header nav a:not(.btn){display:none}}
+
+/* hero: video inside the letters */
+.hero{position:relative;height:100svh;overflow:hidden;background:var(--red)}
+.knock{position:absolute;inset:0}
+.knock video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(1.1)}
+.mask{position:absolute;inset:0;background:var(--red);mix-blend-mode:multiply;will-change:transform;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 2vw}
+.mask span{display:block;font:400 clamp(110px,33vw,620px)/.8 "Bebas Neue";color:#fff;white-space:nowrap;letter-spacing:-.005em}
+.mask span:first-child{font-size:clamp(70px,18.5vw,340px)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3}
+.meta{position:absolute;z-index:4;left:clamp(16px,3vw,36px);right:clamp(16px,3vw,36px);bottom:clamp(20px,4vh,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;color:#fff}
+.meta h1{font:500 clamp(17px,1.6vw,22px)/1.35 Archivo;max-width:34ch}
+.meta .btn{background:#fff;color:var(--ink)}
+.slate{position:absolute;z-index:4;top:88px;right:clamp(16px,3vw,36px);display:flex;gap:8px;align-items:center;color:#fff;font:500 13px Archivo;font-variant-numeric:tabular-nums}
+.slate i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+@media(max-width:760px){.meta{grid-template-columns:1fr}.mask span{font-size:34vw}.mask span:first-child{font-size:21vw}}
+
+.band{position:relative;z-index:2;background:var(--ink);color:var(--paper);overflow:hidden;padding:20px 0;contain:paint}
+.track{display:flex;align-items:center;width:max-content;will-change:transform;transform:translate3d(0,0,0)}
+.track span{display:block;flex:none;padding:0 28px;font:400 clamp(32px,3.8vw,58px)/1.1 "Bebas Neue";color:var(--paper);white-space:nowrap}
+.track i{display:block;flex:none;width:12px;height:12px;border-radius:50%;background:var(--red)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* sections: light editorial */
+main section{padding:clamp(72px,11vw,150px) clamp(16px,4vw,56px)}
+main h2{font-size:clamp(50px,8vw,130px)}
+.kicker{margin:0 0 20px;font-weight:500;color:var(--red)}
+.s-intro{display:grid;grid-template-columns:minmax(0,1fr);max-width:1240px;margin:0 auto}
+.s-intro h2{font-size:clamp(46px,7vw,112px);max-width:16ch}
+.s-intro em{font-style:normal;color:var(--red)}
+.lede{font-size:clamp(17px,1.5vw,20px);max-width:54ch;margin:30px 0 0}
+.s-steps{background:var(--ink);color:var(--paper)}
+.s-steps ol{list-style:none;margin:40px 0 0;padding:0}
+.s-steps li{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2fr);gap:24px;border-top:1px solid #333;padding:30px 0;align-items:baseline}
+.s-steps .n{font:400 clamp(56px,8vw,128px)/.85 "Bebas Neue";color:var(--red)}
+.s-steps p{margin:0;font-size:clamp(18px,1.6vw,22px);max-width:40ch;color:#ddd}
+@media(max-width:700px){.s-steps li{grid-template-columns:1fr;gap:6px}}
+.s-work .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:34px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#e3ded6;font:500 15px Archivo;cursor:pointer;color:var(--ink);transition:background-color .2s,color .2s}
+.tabs button:hover{background:#d6d0c6}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,21vw,290px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.clip{margin:0;aspect-ratio:9/16;overflow:hidden;background:#000;scroll-snap-align:start;border-radius:12px}
+.clip video{width:100%;height:100%;object-fit:cover;display:block}
+.s-pack{background:var(--red);color:#fff}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:40px}
+.phead p{margin:0;max-width:32ch;font-size:17px;opacity:.9}
+.plist{border-top:1px solid rgba(255,255,255,.4)}
+.prow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(150px,auto) auto;gap:24px 40px;align-items:center;padding:28px 0;border-bottom:1px solid rgba(255,255,255,.4)}
+.pn{display:flex;flex-direction:column;gap:6px}
+.pn h3{font-size:clamp(40px,4vw,60px)}
+.pn span{font-size:14px;opacity:.85}
+.pd{margin:0;font-size:17px;max-width:36ch}
+.pp{margin:0;display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.pp b{font:400 clamp(56px,5.6vw,84px)/.9 "Bebas Neue"}
+.pp small{font-size:14px;opacity:.85}
+.prow .btn{background:#fff;color:var(--ink)}
+.prow .btn:hover{background:var(--ink);color:#fff}
+.prow.lead{background:var(--ink);margin:0 calc(-1 * clamp(16px,4vw,56px));padding-inline:clamp(16px,4vw,56px);border-bottom-color:var(--ink)}
+.prow.lead .pp b{color:var(--red)}
+.prow.lead .btn{background:var(--red);color:#fff}
+.prow.lead .btn:hover{background:#fff;color:var(--ink)}
+.addons{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px}
+.addons li{display:flex;flex-direction:column;gap:4px;font-size:16px}
+.addons b{font:400 30px/1 "Bebas Neue";font-weight:400}
+@media(max-width:860px){.prow{grid-template-columns:minmax(0,1fr) auto;gap:12px 20px}.pd{grid-column:1/-1;grid-row:2}.prow .btn{grid-column:1/-1;justify-self:start}.addons{grid-template-columns:1fr}}
+.quotes{display:grid;gap:56px;margin-top:40px;max-width:1100px}
+.quotes blockquote{margin:0}
+.quotes blockquote{position:relative;padding-top:56px}
+.quotes blockquote::before{content:"\201C";position:absolute;top:-6px;left:0;font:400 96px/1 "Bebas Neue";color:var(--red)}
+.quotes p{font:400 clamp(22px,2.4vw,34px)/1.3 Archivo;margin:0 0 14px;letter-spacing:-.01em}
+.quotes cite{font:400 28px "Bebas Neue";font-style:normal;color:var(--red)}
+.s-about{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.s-about img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.s-about p{font-size:18px;max-width:50ch;color:#ddd}
+.verse{color:var(--red)!important}
+@media(max-width:760px){.s-about{grid-template-columns:1fr}}
+.s-faq{max-width:1060px}
+.s-faq h2{margin-bottom:24px}
+details{border-top:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font:400 clamp(26px,2.6vw,38px)/1 "Bebas Neue";position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:16px;color:var(--red);font-size:40px;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 24px;max-width:62ch;font-size:17px}
+.s-cta{background:var(--red);color:#fff;text-align:center}
+.s-cta h2{font-size:clamp(60px,11vw,190px)}
+.s-cta .btn{margin:30px 0 14px;min-height:58px;padding:0 34px;font-size:17px}
+.s-foot{background:var(--ink);color:var(--paper);padding:56px clamp(16px,4vw,56px) 40px;display:grid;gap:18px}
+.s-foot .mark{font:400 clamp(48px,11.5vw,200px)/.85 "Bebas Neue";margin:0;color:var(--red)}
+.s-foot nav{display:flex;flex-wrap:wrap;gap:22px}.s-foot nav a{text-decoration:none}
+.concept{color:#888;font-size:13px;margin:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.loader{display:none}}
+</style>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true"><div class="lw" id="lw"></div><button class="skip" id="skip">Skip</button></div>
+<header>
+  <a class="wm" href="#top">MANNEYGOTTHESHOT</a>
+  <nav><a href="#work">Work</a><a href="#packages">Packages</a><a href="#about">About</a><a class="btn" href="https://www.manneygottheshot.com/booking">Book now</a></nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="knock" id="knock">
+    <video id="hv" src="m/glam.mp4" poster="m/glam.jpg" muted loop playsinline autoplay></video>
+    <div class="mask" id="mask"><span>GOT THE</span><span>SH<em id="o" style="font-style:normal">O</em>T</span></div>
+  </div>
+  <div class="flash" id="flash"></div>
+  <div class="slate"><i></i><span id="slate">Parties, clip 1 of 5</span></div>
+  <div class="meta">
+    <h1>Manney Got The Shot films real-time Reels and TikToks at weddings and events, then hands them over ready to post.</h1>
+    <a class="btn" href="https://www.manneygottheshot.com/booking">Check your date</a>
+  </div>
+</section>
+<div class="band" aria-hidden="true"><div class="track" id="band"></div></div>
+
+<main id="more"></main>
+
+<script src="sections.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+renderSections(document.getElementById('more'), { pack: 'rows' }); solidHeader();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const words = ['WEDDINGS', 'PROPOSALS', 'BRIDAL SHOWERS', 'BABY SHOWERS', 'BIRTHDAYS', 'GRAND OPENINGS', 'MEMORIALS'];
+const run = words.map(w => `<span>${w}</span><i></i>`).join('');
+const track = document.getElementById('band');
+track.innerHTML = run + run + run;
+// the band drifts left on its own and speeds up with scrolling; scrolling up turns it around
+{
+  let x = 0, dir = 1, boost = 0, lastY = scrollY, lastT = performance.now();
+  addEventListener('scroll', () => { const d = scrollY - lastY; lastY = scrollY; if (d) dir = d > 0 ? 1 : -1; boost = Math.min(boost + Math.abs(d) * .04, 14); }, { passive: true });
+  const step = now => {
+    const dt = Math.min(now - lastT, 50) / 16.7; lastT = now;
+    const w = track.scrollWidth / 3;
+    x -= dir * (.6 + boost) * dt; boost *= .92;
+    if (w) { if (x <= -w) x += w; if (x > 0) x -= w; }
+    track.style.transform = `translate3d(${x}px,0,0)`;
+    requestAnimationFrame(step);
+  };
+  if (!reduce) requestAnimationFrame(step);
+}
+
+// hero clips: cut between them with a shutter flash
+const clips = [['glam', 'Parties'], ['bride', 'Weddings'], ['spray', 'Receptions'], ['propose', 'Proposals'], ['dance', 'Weddings']];
+const hv = document.getElementById('hv'), flash = document.getElementById('flash'), slate = document.getElementById('slate');
+let ci = 0;
+function cut() {
+  ci = (ci + 1) % clips.length;
+  const [n, c] = clips[ci];
+  flash.animate([{ opacity: .9 }, { opacity: 0 }], { duration: 260, easing: 'ease-out' });
+  hv.animate([{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  hv.src = 'm/' + n + '.mp4'; hv.poster = 'm/' + n + '.jpg'; hv.play().catch(() => {});
+  slate.textContent = `${c}, clip ${ci + 1} of ${clips.length}`;
+}
+let cutTimer = reduce ? null : setInterval(cut, 2600);
+// preload the other clips
+clips.slice(1).forEach(([n]) => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = 'm/' + n + '.mp4'; document.head.appendChild(l); });
+
+// loader: MANNEY GOT THE SHOT, each letter from three slices
+const loader = document.getElementById('loader');
+let seen = false; try { seen = sessionStorage.getItem('mgts-b') === '1'; } catch (e) {}
+function endLoader() { if (window.gsap) gsap.to(loader, { clipPath: 'inset(0 0 100% 0)', duration: .8, ease: 'power4.inOut', onComplete: () => loader.remove() }); else loader.remove(); try { sessionStorage.setItem('mgts-b', '1'); } catch (e) {} }
+if (seen || reduce || !window.gsap) loader.remove();
+else {
+  const lw = document.getElementById('lw');
+  lw.innerHTML = [...'MANNEY GOT THE SHOT'].map((ch, i) => ch === ' ' ? '<span class="sp"></span>' : `<span class="L${i > 10 ? ' red' : ''}"><span class="g">${ch}</span><i>${ch}</i><i>${ch}</i><i>${ch}</i></span>`).join('');
+  const tl = gsap.timeline({ onComplete: endLoader });
+  lw.querySelectorAll('.L').forEach((L, k) => {
+    L.querySelectorAll('i').forEach((s, j) => tl.from(s, { xPercent: (j % 2 ? 1 : -1) * (160 + j * 60), opacity: 0, duration: .7, ease: 'expo.out' }, k * .035 + j * .05));
+  });
+  tl.to({}, { duration: .6 });
+  document.getElementById('skip').addEventListener('click', () => { tl.kill(); endLoader(); });
+  addEventListener('keydown', () => { if (document.body.contains(loader)) { tl.kill(); endLoader(); } }, { once: true });
+}
+
+if (window.gsap && window.ScrollTrigger && !reduce) {
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis) { const lenis = new Lenis({ lerp: .1 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+  const knock = document.getElementById('mask'), o = document.getElementById('o');
+  const setOrigin = () => { const r = o.getBoundingClientRect(), k = knock.getBoundingClientRect(); knock.style.transformOrigin = `${r.left - k.left + r.width * .13}px ${r.top - k.top + r.height * .5}px`; };
+  document.fonts.ready.then(() => {
+    setOrigin();
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=160%', pin: true, scrub: .5, invalidateOnRefresh: true, onRefreshInit: () => { gsap.set(knock, { scale: 1 }); setOrigin(); },
+      onUpdate: s => { if (s.progress > .05 && cutTimer) { clearInterval(cutTimer); cutTimer = null; } if (s.progress < .02 && !cutTimer) cutTimer = setInterval(cut, 2600); } } });
+    tl.to('.meta,.slate', { opacity: 0, duration: .15 }, 0)
+      .to(knock, { scale: 60, duration: 1, ease: 'power3.in' }, 0)
+      .to('#mask', { opacity: 0, duration: .12 }, .88)
+      .fromTo('#hv', { scale: 1.15 }, { scale: 1, duration: 1, ease: 'none' }, 0);
+    reveals();
+  });
+  // light scroll reveals below the hero: one fade and rise per block, small stagger
+  function reveals() {
+    const ease = 'power3.out';
+    const up = (sel, opt) => gsap.utils.toArray(sel).forEach(el => gsap.from(el, Object.assign({ y: 28, opacity: 0, duration: .8, ease, scrollTrigger: { trigger: el, start: 'top 88%', once: true } }, opt)));
+    up('main h2'); up('.s-intro .lede,.phead p', { delay: .1 });
+    ScrollTrigger.batch('.s-steps li, .prow, .addons li, .quotes blockquote, details', { start: 'top 90%', once: true,
+      onEnter: b => gsap.from(b, { y: 24, opacity: 0, duration: .7, ease, stagger: .08 }) });
+    ScrollTrigger.batch('.rail:not([hidden]) .clip', { start: 'top 92%', once: true,
+      onEnter: b => gsap.from(b, { y: 40, opacity: 0, duration: .8, ease, stagger: .06 }) });
+    gsap.from('.s-about img', { clipPath: 'inset(12% 0 12% 0 round 12px)', scale: 1.06, duration: 1.2, ease: 'power3.inOut', scrollTrigger: { trigger: '.s-about', start: 'top 75%', once: true } });
+    gsap.from('.s-cta .btn', { scale: .9, opacity: 0, duration: .7, ease, scrollTrigger: { trigger: '.s-cta', start: 'top 80%', once: true } });
+    gsap.to('.s-foot .mark', { xPercent: -6, ease: 'none', scrollTrigger: { trigger: '.s-foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  }
+}
+}
+</script>
+</body>
+</html>
